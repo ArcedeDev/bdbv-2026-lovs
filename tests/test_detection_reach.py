@@ -1,51 +1,57 @@
 """Tests for lovs.detection_reach (the detection-reach indicators artifact).
 
-  * reproducibility: the committed artifact equals a rebuild from the reviewed promotions,
-    and it covers every reviewed promotion up to the latest one (no silent drop);
+  * reproducibility: the committed artifact equals a rebuild from the reviewed promotions up to
+    the released snapshot's data date, and every promotion up to that date is accounted for;
   * explicit gaps: a share is computed only when both of its parts are printed in the same
     edition; otherwise the edition carries a reason, never a skipped value;
-  * days covered: a count reconciled from a cumulative difference across a gap is spread
-    over the days it covers, and only a basis that opens with that phrase does it (a basis
-    that mentions it to deny it, as SitRep 173's does, covers one day);
+  * alerts recorded: the alert table's alerts reported, the same column printed as alerts
+    received, or the Total row of the earlier 24-hour alert table; an alert table with a
+    recorded source conflict carries no share;
+  * days covered: declared per edition that follows a gap, never read from prose; an
+    undeclared gap stops the build;
   * one row per data date: a later SitRep on the same data date wins (the rule in
     lovs/sitrep_overlays.py), and the earlier edition is named on the row, never dropped;
   * cutoff: an artifact built for a date holds no edition dated after it;
-  * anchors: values for closed months and for SitRep 203, recomputed by hand in the
-    2026-12-05 reviews;
-  * public surface: numbers and fixed definition text only, no promotion prose, no positivity.
+  * anchors: closed months recomputed by hand, and SitRep 203;
+  * public surface: numbers, plain source ids and fixed text only; no promotion prose, no
+    positivity.
 """
 from __future__ import annotations
 
-import copy
 import json
-import pathlib
 import unittest
 
 from lovs import detection_reach as dr
 from lovs.sitrep_promotions import load_reviewed_promotions
 
+RECONCILED = "reconciled from the cumulative difference against the previous edition"
 
-def _promotion(sr: int, date: str, *, alerts=None, verified=None, validated=None, community=None,
-               cte=None, new=None, movement_basis: str = "") -> dict:
+
+def _promotion(sr: int, date: str, *, alerts=None, received=None, verified=None, verified_no_basis=None,
+               validated=None, community=None, cte=None, new=None, movement_basis: str = "",
+               alerts_24h_total=None, source_id=None) -> dict:
     alerts_total = {}
-    if alerts is not None:
-        alerts_total["alerts_reported"] = alerts
-    if verified is not None:
-        alerts_total["alerts_verified_24h"] = verified
-    if validated is not None:
-        alerts_total["validated_as_suspect"] = validated
-    alerts_total["scope_note"] = "free text that must never reach the artifact"
+    for key, value in (("alerts_reported", alerts), ("alerts_received", received),
+                       ("alerts_verified_24h", verified), ("alerts_verified", verified_no_basis),
+                       ("validated_as_suspect", validated)):
+        if value is not None:
+            alerts_total[key] = value
+    if alerts_total:
+        alerts_total["scope_note"] = "free text that must never reach the artifact"
+    tables = {"alerts_total": alerts_total}
+    if alerts_24h_total is not None:
+        tables["alerts_24h"] = {"Total": {"alerts_reported": alerts_24h_total}, "Ituri": {"alerts_reported": 1}}
     return {
         "sitrep_number": sr,
         "data_as_of": date,
-        "source_id": f"inrb-sitrep-{sr:03d}-{date}",
+        "source_id": source_id or f"inrb-sitrep-{sr:03d}-{date}",
         "source_url": f"https://example.invalid/sitrep-{sr}.pdf",
         "movement_basis": movement_basis,
         "figures": {
             "new_confirmed_24h": new,
             "community_deaths_24h": community,
             "cte_deaths_24h": cte,
-            "operational_tables": {"alerts_total": alerts_total},
+            "operational_tables": tables,
             "narrative": {"highlights": ["prose that must never reach the artifact"]},
         },
     }
@@ -73,16 +79,20 @@ class CommittedArtifact(unittest.TestCase):
 
 class Shares(unittest.TestCase):
     def test_share_needs_both_parts_in_the_same_edition(self):
-        rows = dr.edition_rows([_promotion(84, "2026-08-06", verified=1070, validated=948)])
-        row = rows[0]
-        self.assertIsNone(row["verified_same_day_share"])
-        self.assertIn("verified_same_day_share", row["gaps"])
-        self.assertEqual(row["gaps"]["verified_same_day_share"], "alerts_reported not printed")
+        row = dr.edition_rows([_promotion(150, "2026-10-11", verified=1070, validated=948)])[0]
+        self.assertIsNone(row["verified_24h_share"])
+        self.assertEqual(row["gaps"]["verified_24h_share"], "alerts reported not printed")
 
     def test_verified_above_reported_is_excluded_with_a_reason(self):
         row = dr.edition_rows([_promotion(150, "2026-10-11", alerts=100, verified=120)])[0]
-        self.assertIsNone(row["verified_same_day_share"])
-        self.assertEqual(row["gaps"]["verified_same_day_share"], "verified exceeds alerts reported")
+        self.assertIsNone(row["verified_24h_share"])
+        self.assertEqual(row["gaps"]["verified_24h_share"], "verified exceeds alerts reported")
+
+    def test_a_verified_count_without_the_24_hour_basis_is_not_combined(self):
+        row = dr.edition_rows([_promotion(162, "2026-10-23", alerts=4068, verified_no_basis=3427, validated=549)])[0]
+        self.assertIsNone(row["verified_24h_share"])
+        self.assertEqual(row["gaps"]["verified_24h_share"], "verified printed without the 24-hour basis")
+        self.assertEqual(row["validated_suspect_share"], round(549 / 4068, 4))
 
     def test_outside_center_share(self):
         row = dr.edition_rows([_promotion(203, "2026-12-03", community=30, cte=19)])[0]
@@ -99,29 +109,41 @@ class Shares(unittest.TestCase):
             _promotion(2, "2026-10-02", alerts=900, verified=900),
         ])
         month = dr.monthly(rows, as_of="2026-10-31")[0]
-        self.assertEqual(month["verified_same_day_share"], round(950 / 1000, 4))
+        self.assertEqual(month["verified_24h_share"], round(950 / 1000, 4))
+        self.assertEqual(month["editions_with"]["verified_24h_share"], 2)
         self.assertEqual((month["closes_on"], month["partial"]), ("2026-10-31", False))
-        self.assertEqual(month["editions_with"]["verified_same_day_share"], 2)
+
+
+class AlertsRecorded(unittest.TestCase):
+    def test_the_column_printed_as_alerts_received_is_the_denominator(self):
+        row = dr.edition_rows([_promotion(85, "2026-08-07", received=1318, verified=1318, validated=443)])[0]
+        self.assertEqual(row["alerts_reported"], 1318)
+        self.assertEqual((row["verified_24h_share"], row["validated_suspect_share"]), (1.0, round(443 / 1318, 4)))
+
+    def test_before_the_alert_block_the_24_hour_table_total_is_read(self):
+        row = dr.edition_rows([_promotion(19, "2026-06-02", alerts_24h_total=316)])[0]
+        self.assertEqual(row["alerts_reported"], 316)
+
+    def test_an_alert_table_with_a_recorded_conflict_carries_no_share(self):
+        row = dr.edition_rows([_promotion(84, "2026-08-06", received=1141, verified=1070, validated=948)])[0]
+        self.assertEqual(row["alerts_reported"], 1141)
+        self.assertIsNone(row["verified_24h_share"])
+        self.assertIsNone(row["validated_suspect_share"])
+        self.assertEqual(row["gaps"]["validated_suspect_share"], "alert table carries a recorded source conflict")
 
 
 class DaysCovered(unittest.TestCase):
-    def test_cumulative_difference_across_a_gap_is_spread(self):
+    def test_a_declared_cumulative_difference_across_a_gap_is_spread(self):
         rows = dr.edition_rows([
             _promotion(85, "2026-08-07", new=80),
-            _promotion(86, "2026-08-09", new=172,
-                       movement_basis="reconciled from the cumulative difference against the previous edition"),
-            _promotion(87, "2026-08-10", new=68,
-                       movement_basis="reconciled from the cumulative difference against the previous edition"),
+            _promotion(86, "2026-08-09", new=172, movement_basis=RECONCILED),
+            _promotion(87, "2026-08-10", new=68, movement_basis=RECONCILED),
         ])
         self.assertEqual([r["new_confirmed_days_covered"] for r in rows], [1, 2, 1])
         month = dr.monthly(rows, as_of="2026-08-31")[0]
         self.assertEqual(month["new_confirmed_per_day"], round((80 + 172 + 68) / 4, 1))
 
-    def test_a_24_hour_count_after_a_gap_covers_one_day(self):
-        rows = dr.edition_rows([_promotion(172, "2026-11-01", new=60), _promotion(173, "2026-11-03", new=62)])
-        self.assertEqual(rows[1]["new_confirmed_days_covered"], 1)
-
-    def test_a_basis_that_denies_a_cumulative_difference_covers_one_day(self):
+    def test_a_declared_24_hour_count_after_a_gap_covers_one_day(self):
         rows = dr.edition_rows([
             _promotion(171, "2026-11-01", new=65),
             _promotion(173, "2026-11-03", new=62, movement_basis=(
@@ -130,14 +152,27 @@ class DaysCovered(unittest.TestCase):
         ])
         self.assertEqual(rows[1]["new_confirmed_days_covered"], 1)
 
+    def test_an_undeclared_gap_stops_the_build(self):
+        with self.assertRaisesRegex(ValueError, "SitRep 999 follows a gap of 3 days"):
+            dr.edition_rows([_promotion(998, "2027-01-01", new=1), _promotion(999, "2027-01-04", new=3)])
+
+    def test_a_multi_day_declaration_needs_a_reconciled_basis(self):
+        saved = dict(dr.REVIEWED_GAP_EDITIONS)
+        try:
+            dr.REVIEWED_GAP_EDITIONS[999] = 3
+            with self.assertRaisesRegex(ValueError, "SitRep 999: declared 3 days"):
+                dr.edition_rows([_promotion(998, "2027-01-01", new=1),
+                                 _promotion(999, "2027-01-04", new=3, movement_basis="printed 24-hour columns")])
+        finally:
+            dr.REVIEWED_GAP_EDITIONS.clear()
+            dr.REVIEWED_GAP_EDITIONS.update(saved)
+
 
 class SameDataDate(unittest.TestCase):
     def test_later_sitrep_wins_and_the_earlier_is_named(self):
         rows = dr.edition_rows([
-            _promotion(86, "2026-08-09", new=172,
-                       movement_basis="reconciled from the cumulative difference against the previous edition"),
-            _promotion(87, "2026-08-10", new=68,
-                       movement_basis="reconciled from the cumulative difference against the previous edition"),
+            _promotion(86, "2026-08-09", new=172, movement_basis=RECONCILED),
+            _promotion(87, "2026-08-10", new=68, movement_basis=RECONCILED),
             _promotion(88, "2026-08-10", new=68, alerts=1605, verified=1488, community=31, cte=19),
         ])
         self.assertEqual([r["sitrep"] for r in rows], [86, 88])
@@ -156,8 +191,13 @@ class Cutoff(unittest.TestCase):
 
 
 class Anchors(unittest.TestCase):
-    """Closed months and SitRep 203, as recomputed in review rounds 6 and 7 (2026-12-05;
-    .process/2026-12-05-humans-out-of-the-loop/review-round6.md table and review-round7.md)."""
+    """Closed months and SitRep 203, recomputed by hand from the promotion files.
+
+    New confirmed per day and the September to November shares match review rounds 6 and 7
+    (.process/2026-12-05-humans-out-of-the-loop). August's shares and alert mean and June's alert
+    mean include editions those rounds missed (SitRep 85's alerts received; SitReps 19 to 21's
+    24-hour table), found in the detection-reach review, round 1.
+    """
 
     @classmethod
     def setUpClass(cls):
@@ -165,29 +205,38 @@ class Anchors(unittest.TestCase):
         cls.months = {m["month"]: m for m in art["months"]}
         cls.editions = {r["sitrep"]: r for r in art["editions"]}
 
+    def _values(self, key):
+        return {m: self.months[m][key] for m in ("2026-08", "2026-09", "2026-10", "2026-11")}
+
     def test_sitrep_203(self):
         r = self.editions[203]
-        self.assertEqual((r["alerts_reported"], r["alerts_verified_same_day"], r["validated_as_suspect"]),
+        self.assertEqual((r["alerts_reported"], r["alerts_verified_24h"], r["validated_as_suspect"]),
                          (4487, 4487, 449))
         self.assertEqual((r["deaths_outside_treatment_centers"], r["deaths_in_treatment_centers"]), (30, 19))
 
     def test_closed_months(self):
-        per_day = {m: self.months[m]["new_confirmed_per_day"] for m in ("2026-08", "2026-09", "2026-10", "2026-11")}
-        self.assertEqual(per_day, {"2026-08": 81.1, "2026-09": 70.5, "2026-10": 70.2, "2026-11": 65.0})
-        verified = {m: self.months[m]["verified_same_day_share"] for m in ("2026-08", "2026-09", "2026-10", "2026-11")}
-        self.assertEqual(verified, {"2026-08": 0.8821, "2026-09": 0.8798, "2026-10": 0.9875, "2026-11": 0.9966})
-        validated = {m: self.months[m]["validated_suspect_share"] for m in ("2026-08", "2026-09", "2026-10", "2026-11")}
-        self.assertEqual(validated, {"2026-08": 0.1999, "2026-09": 0.1919, "2026-10": 0.1548, "2026-11": 0.1196})
-        outside = {m: self.months[m]["deaths_outside_treatment_centers_share"] for m in ("2026-08", "2026-09", "2026-10", "2026-11")}
-        self.assertEqual(outside, {"2026-08": 0.6133, "2026-09": 0.6756, "2026-10": 0.639, "2026-11": 0.6328})
-        self.assertEqual(self.months["2026-08"]["alerts_per_day"], 1655.2)
-        self.assertEqual(self.months["2026-11"]["alerts_per_day"], 3983.5)
+        self.assertEqual(self._values("new_confirmed_per_day"),
+                         {"2026-08": 81.1, "2026-09": 70.5, "2026-10": 70.2, "2026-11": 65.0})
+        self.assertEqual(self._values("verified_24h_share"),
+                         {"2026-08": 0.886, "2026-09": 0.8798, "2026-10": 0.9875, "2026-11": 0.9966})
+        self.assertEqual(self._values("validated_suspect_share"),
+                         {"2026-08": 0.2045, "2026-09": 0.1919, "2026-10": 0.1548, "2026-11": 0.1196})
+        self.assertEqual(self._values("deaths_outside_treatment_centers_share"),
+                         {"2026-08": 0.6133, "2026-09": 0.6756, "2026-10": 0.639, "2026-11": 0.6328})
+        self.assertEqual(self._values("alerts_per_day"),
+                         {"2026-08": 1625.9, "2026-09": 2092.4, "2026-10": 3080.2, "2026-11": 3983.5})
+        self.assertEqual(self.months["2026-06"]["alerts_per_day"], 725.0)
 
     def test_only_sitrep_86_spreads_over_more_than_one_day(self):
         spread = {n: r["new_confirmed_days_covered"] for n, r in self.editions.items()
                   if r["new_confirmed_days_covered"] != 1}
         self.assertEqual(spread, {86: 2})
         self.assertEqual(self.editions[88]["same_date_earlier_sitreps"], [87])
+
+    def test_the_editions_set_apart_say_why(self):
+        self.assertEqual(self.editions[84]["gaps"]["verified_24h_share"], "alert table carries a recorded source conflict")
+        self.assertEqual(self.editions[162]["gaps"]["verified_24h_share"], "verified printed without the 24-hour basis")
+        self.assertEqual(self.editions[85]["verified_24h_share"], 1.0)
 
 
 class ReleaseWiring(unittest.TestCase):
@@ -210,8 +259,13 @@ class PublicSurface(unittest.TestCase):
         self.assertNotIn("positivity_share", text)
         self.assertNotIn("source_url", text)
 
+    def test_a_source_id_that_is_not_a_plain_identifier_stops_the_build(self):
+        with self.assertRaisesRegex(ValueError, "not a plain identifier"):
+            dr.edition_rows([_promotion(203, "2026-12-03", source_id="/Volumes/private/sitrep-203.pdf")])
+
     def test_edition_keys_are_a_fixed_whitelist(self):
         art = json.loads(dr.ARTIFACT_PATH.read_text(encoding="utf-8"))
+        self.assertTrue(art["editions"])
         for row in art["editions"]:
             self.assertLessEqual(set(row), dr.EDITION_KEYS, row["sitrep"])
             for reason in row["gaps"].values():

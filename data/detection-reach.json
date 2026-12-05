@@ -1,22 +1,22 @@
 {
  "as_of": "2026-12-03",
  "caveats": [
-  "These indicators describe how far detection reaches, not how fast it works: no edition prints the time from symptom onset to isolation.",
-  "The alert series is not comparable across all editions: the provinces reporting alerts and the alert table's definition changed over time.",
-  "Laboratory positivity is not included: the national positive count equals the day's new confirmed cases by construction, and its denominator is often unreconciled.",
-  "Values are as printed in the national public health institute's daily situation reports, as reviewed in this repository; nothing is imputed."
+  "These indicators describe how far detection reaches. None of them measures how long anything took: no edition prints the time from symptom onset to isolation.",
+  "Neither the alert counts nor the shares are trends in transmission: the provinces reporting alerts and the alert table's definition changed over time, and each edition's figures cover the provinces in its own table.",
+  "Laboratory positivity is not included: its denominator is often unreconciled, and in most editions that print both, the national positive count is the day's new confirmed cases.",
+  "Values are as printed in the national public health institute's daily situation reports, as reviewed in this repository. Nothing is imputed; a count that covers more than one day is divided over those days only in the monthly per-day mean."
  ],
  "definitions": {
-  "alerts_reported": "Alerts recorded in the edition's alert table for the day. Before SitRep 84 the table counted alerts of the day including alerts carried from the day before.",
+  "alerts_reported": "Alerts recorded in the edition's national alert table for the day. In July and early August the count included alerts carried from the day before (SitReps 60 and 82 print the split); the table's definition and the provinces in it changed over time.",
   "deaths_outside_treatment_centers_share": "Confirmed deaths of the day outside a treatment or transit center, divided by all confirmed deaths of the day. Confirmed deaths only; a death outside a treatment center can still be in an ordinary health facility.",
-  "new_confirmed_per_day": "New confirmed cases notified, per day covered; a count reconciled from a cumulative difference across a gap is spread over the days it covers.",
-  "validated_suspect_share": "Alerts validated as suspected cases, divided by alerts recorded. Printed from SitRep 84; earlier editions print suspected cases of the day, a different count not combined here.",
-  "verified_same_day_share": "Alerts printed as verified (checked against the case definition) within 24 hours, divided by alerts recorded; monthly values are pooled over editions that print both."
+  "new_confirmed_per_day": "New confirmed cases summed over the month and divided by the days the counts cover. A count covers one day unless it was reconciled from the cumulative difference across a gap (SitRep 86, two days). It can differ from the month's change in cumulative confirmed cases.",
+  "validated_suspect_share": "Alerts validated as suspected cases, divided by alerts recorded in the same edition. Printed from SitRep 84, left out for the same conflict; earlier editions print suspected cases of the day, a different count not combined here.",
+  "verified_24h_share": "Alerts printed as verified against the case definition within 24 hours, divided by alerts recorded in the same edition. Printed from SitRep 84 (6 August); SitRep 84's alert table carries a recorded source conflict and is left out, and SitRep 162 prints a verified count without the 24-hour basis, which is not combined here."
  },
  "editions": [
   {
    "alerts_reported": null,
-   "alerts_verified_same_day": null,
+   "alerts_verified_24h": null,
    "data_as_of": "2026-05-29",
    "deaths_in_treatment_centers": null,
    "deaths_outside_treatment_centers": null,
@@ -24,8 +24,8 @@
    "gaps": {
     "deaths_outside_treatment_centers_share": "death setting not printed",
     "new_confirmed": "new confirmed not printed",
-    "validated_suspect_share": "alerts_reported not printed",
-    "verified_same_day_share": "alerts_reported not printed"
+    "validated_suspect_share": "alerts reported not printed",
+    "verified_24h_share": "alerts reported not printed"
    },
    "new_confirmed": null,
    "new_confirmed_days_covered": 1,
@@ -33,11 +33,11 @@
    "source_id": "inrb-sitrep-015-2026-05-29",
    "validated_as_suspect": null,
    "validated_suspect_share": null,
-   "verified_same_day_share": null
+   "verified_24h_share": null
   },
   {
    "alerts_reported": null,
-   "alerts_verified_same_day": null,
+   "alerts_verified_24h": null,
    "data_as_of": "2026-05-30",
    "deaths_in_treatment_centers": null,
    "deaths_outside_treatment_centers": null,
@@ -45,8 +45,8 @@
    "gaps": {
     "deaths_outside_treatment_centers_share": "death setting not printed",
     "new_confirmed": "new confirmed not printed",
-    "validated_suspect_share": "alerts_reported not printed",
-    "verified_same_day_share": "alerts_reported not printed"
+    "validated_suspect_share": "alerts reported not printed",
+    "verified_24h_share": "alerts reported not printed"
    },
    "new_confirmed": null,
    "new_confirmed_days_covered": 1,
@@ -54,11 +54,11 @@
    "source_id": "inrb-sitrep-016-2026-05-30",
    "validated_as_suspect": null,
    "validated_suspect_share": null,
-   "verified_same_day_share": null
+   "verified_24h_share": null
   },
   {
    "alerts_reported": null,
-   "alerts_verified_same_day": null,
+   "alerts_verified_24h": null,
    "data_as_of": "2026-05-31",
    "deaths_in_treatment_centers": null,
    "deaths_outside_treatment_centers": null,
@@ -66,8 +66,8 @@
    "gaps": {
     "deaths_outside_treatment_centers_share": "death setting not printed",
     "new_confirmed": "new confirmed not printed",
-    "validated_suspect_share": "alerts_reported not printed",
-    "verified_same_day_share": "alerts_reported not printed"
+    "validated_suspect_share": "alerts reported not printed",
+    "verified_24h_share": "alerts reported not printed"
    },
    "new_confirmed": null,
    "new_confirmed_days_covered": 1,
@@ -75,11 +75,11 @@
    "source_id": "inrb-sitrep-017-2026-05-31",
    "validated_as_suspect": null,
    "validated_suspect_share": null,
-   "verified_same_day_share": null
+   "verified_24h_share": null
   },
   {
    "alerts_reported": null,
-   "alerts_verified_same_day": null,
+   "alerts_verified_24h": null,
    "data_as_of": "2026-06-01",
    "deaths_in_treatment_centers": null,
    "deaths_outside_treatment_centers": null,
@@ -87,8 +87,8 @@
    "gaps": {
     "deaths_outside_treatment_centers_share": "death setting not printed",
     "new_confirmed": "new confirmed not printed",
-    "validated_suspect_share": "alerts_reported not printed",
-    "verified_same_day_share": "alerts_reported not printed"
+    "validated_suspect_share": "alerts reported not printed",
+    "verified_24h_share": "alerts reported not printed"
    },
    "new_confirmed": null,
    "new_confirmed_days_covered": 1,
@@ -96,11 +96,11 @@
    "source_id": "inrb-sitrep-018-2026-06-01",
    "validated_as_suspect": null,
    "validated_suspect_share": null,
-   "verified_same_day_share": null
+   "verified_24h_share": null
   },
   {
-   "alerts_reported": null,
-   "alerts_verified_same_day": null,
+   "alerts_reported": 316,
+   "alerts_verified_24h": null,
    "data_as_of": "2026-06-02",
    "deaths_in_treatment_centers": null,
    "deaths_outside_treatment_centers": null,
@@ -108,8 +108,8 @@
    "gaps": {
     "deaths_outside_treatment_centers_share": "death setting not printed",
     "new_confirmed": "new confirmed not printed",
-    "validated_suspect_share": "alerts_reported not printed",
-    "verified_same_day_share": "alerts_reported not printed"
+    "validated_suspect_share": "validated count not printed",
+    "verified_24h_share": "verified count not printed"
    },
    "new_confirmed": null,
    "new_confirmed_days_covered": 1,
@@ -117,11 +117,11 @@
    "source_id": "inrb-sitrep-019-2026-06-02",
    "validated_as_suspect": null,
    "validated_suspect_share": null,
-   "verified_same_day_share": null
+   "verified_24h_share": null
   },
   {
-   "alerts_reported": null,
-   "alerts_verified_same_day": null,
+   "alerts_reported": 409,
+   "alerts_verified_24h": null,
    "data_as_of": "2026-06-03",
    "deaths_in_treatment_centers": null,
    "deaths_outside_treatment_centers": null,
@@ -129,8 +129,8 @@
    "gaps": {
     "deaths_outside_treatment_centers_share": "death setting not printed",
     "new_confirmed": "new confirmed not printed",
-    "validated_suspect_share": "alerts_reported not printed",
-    "verified_same_day_share": "alerts_reported not printed"
+    "validated_suspect_share": "validated count not printed",
+    "verified_24h_share": "verified count not printed"
    },
    "new_confirmed": null,
    "new_confirmed_days_covered": 1,
@@ -138,11 +138,11 @@
    "source_id": "inrb-sitrep-020-2026-06-03",
    "validated_as_suspect": null,
    "validated_suspect_share": null,
-   "verified_same_day_share": null
+   "verified_24h_share": null
   },
   {
-   "alerts_reported": null,
-   "alerts_verified_same_day": null,
+   "alerts_reported": 394,
+   "alerts_verified_24h": null,
    "data_as_of": "2026-06-04",
    "deaths_in_treatment_centers": null,
    "deaths_outside_treatment_centers": null,
@@ -150,8 +150,8 @@
    "gaps": {
     "deaths_outside_treatment_centers_share": "death setting not printed",
     "new_confirmed": "new confirmed not printed",
-    "validated_suspect_share": "alerts_reported not printed",
-    "verified_same_day_share": "alerts_reported not printed"
+    "validated_suspect_share": "validated count not printed",
+    "verified_24h_share": "verified count not printed"
    },
    "new_confirmed": null,
    "new_confirmed_days_covered": 1,
@@ -159,11 +159,11 @@
    "source_id": "inrb-sitrep-021-2026-06-04",
    "validated_as_suspect": null,
    "validated_suspect_share": null,
-   "verified_same_day_share": null
+   "verified_24h_share": null
   },
   {
    "alerts_reported": 445,
-   "alerts_verified_same_day": null,
+   "alerts_verified_24h": null,
    "data_as_of": "2026-06-05",
    "deaths_in_treatment_centers": null,
    "deaths_outside_treatment_centers": null,
@@ -172,7 +172,7 @@
     "deaths_outside_treatment_centers_share": "death setting not printed",
     "new_confirmed": "new confirmed not printed",
     "validated_suspect_share": "validated count not printed",
-    "verified_same_day_share": "verified count not printed"
+    "verified_24h_share": "verified count not printed"
    },
    "new_confirmed": null,
    "new_confirmed_days_covered": 1,
@@ -180,11 +180,11 @@
    "source_id": "inrb-sitrep-022-2026-06-05",
    "validated_as_suspect": null,
    "validated_suspect_share": null,
-   "verified_same_day_share": null
+   "verified_24h_share": null
   },
   {
    "alerts_reported": 345,
-   "alerts_verified_same_day": null,
+   "alerts_verified_24h": null,
    "data_as_of": "2026-06-06",
    "deaths_in_treatment_centers": null,
    "deaths_outside_treatment_centers": null,
@@ -193,7 +193,7 @@
     "deaths_outside_treatment_centers_share": "death setting not printed",
     "new_confirmed": "new confirmed not printed",
     "validated_suspect_share": "validated count not printed",
-    "verified_same_day_share": "verified count not printed"
+    "verified_24h_share": "verified count not printed"
    },
    "new_confirmed": null,
    "new_confirmed_days_covered": 1,
@@ -201,11 +201,11 @@
    "source_id": "inrb-sitrep-023-2026-06-06",
    "validated_as_suspect": null,
    "validated_suspect_share": null,
-   "verified_same_day_share": null
+   "verified_24h_share": null
   },
   {
    "alerts_reported": 450,
-   "alerts_verified_same_day": null,
+   "alerts_verified_24h": null,
    "data_as_of": "2026-06-07",
    "deaths_in_treatment_centers": null,
    "deaths_outside_treatment_centers": null,
@@ -214,7 +214,7 @@
     "deaths_outside_treatment_centers_share": "death setting not printed",
     "new_confirmed": "new confirmed not printed",
     "validated_suspect_share": "validated count not printed",
-    "verified_same_day_share": "verified count not printed"
+    "verified_24h_share": "verified count not printed"
    },
    "new_confirmed": null,
    "new_confirmed_days_covered": 1,
@@ -222,11 +222,11 @@
    "source_id": "inrb-sitrep-024-2026-06-07",
    "validated_as_suspect": null,
    "validated_suspect_share": null,
-   "verified_same_day_share": null
+   "verified_24h_share": null
   },
   {
    "alerts_reported": 430,
-   "alerts_verified_same_day": null,
+   "alerts_verified_24h": null,
    "data_as_of": "2026-06-08",
    "deaths_in_treatment_centers": null,
    "deaths_outside_treatment_centers": null,
@@ -235,7 +235,7 @@
     "deaths_outside_treatment_centers_share": "death setting not printed",
     "new_confirmed": "new confirmed not printed",
     "validated_suspect_share": "validated count not printed",
-    "verified_same_day_share": "verified count not printed"
+    "verified_24h_share": "verified count not printed"
    },
    "new_confirmed": null,
    "new_confirmed_days_covered": 1,
@@ -243,11 +243,11 @@
    "source_id": "inrb-sitrep-025-2026-06-08",
    "validated_as_suspect": null,
    "validated_suspect_share": null,
-   "verified_same_day_share": null
+   "verified_24h_share": null
   },
   {
    "alerts_reported": 616,
-   "alerts_verified_same_day": null,
+   "alerts_verified_24h": null,
    "data_as_of": "2026-06-09",
    "deaths_in_treatment_centers": null,
    "deaths_outside_treatment_centers": null,
@@ -256,7 +256,7 @@
     "deaths_outside_treatment_centers_share": "death setting not printed",
     "new_confirmed": "new confirmed not printed",
     "validated_suspect_share": "validated count not printed",
-    "verified_same_day_share": "verified count not printed"
+    "verified_24h_share": "verified count not printed"
    },
    "new_confirmed": null,
    "new_confirmed_days_covered": 1,
@@ -264,11 +264,11 @@
    "source_id": "inrb-sitrep-026-2026-06-09",
    "validated_as_suspect": null,
    "validated_suspect_share": null,
-   "verified_same_day_share": null
+   "verified_24h_share": null
   },
   {
    "alerts_reported": 257,
-   "alerts_verified_same_day": null,
+   "alerts_verified_24h": null,
    "data_as_of": "2026-06-10",
    "deaths_in_treatment_centers": null,
    "deaths_outside_treatment_centers": null,
@@ -276,7 +276,7 @@
    "gaps": {
     "deaths_outside_treatment_centers_share": "death setting not printed",
     "validated_suspect_share": "validated count not printed",
-    "verified_same_day_share": "verified count not printed"
+    "verified_24h_share": "verified count not printed"
    },
    "new_confirmed": 41,
    "new_confirmed_days_covered": 1,
@@ -284,11 +284,11 @@
    "source_id": "inrb-sitrep-027-2026-06-10",
    "validated_as_suspect": null,
    "validated_suspect_share": null,
-   "verified_same_day_share": null
+   "verified_24h_share": null
   },
   {
    "alerts_reported": 419,
-   "alerts_verified_same_day": null,
+   "alerts_verified_24h": null,
    "data_as_of": "2026-06-11",
    "deaths_in_treatment_centers": null,
    "deaths_outside_treatment_centers": null,
@@ -296,7 +296,7 @@
    "gaps": {
     "deaths_outside_treatment_centers_share": "death setting not printed",
     "validated_suspect_share": "validated count not printed",
-    "verified_same_day_share": "verified count not printed"
+    "verified_24h_share": "verified count not printed"
    },
    "new_confirmed": 17,
    "new_confirmed_days_covered": 1,
@@ -304,11 +304,11 @@
    "source_id": "inrb-sitrep-028-2026-06-11",
    "validated_as_suspect": null,
    "validated_suspect_share": null,
-   "verified_same_day_share": null
+   "verified_24h_share": null
   },
   {
    "alerts_reported": 507,
-   "alerts_verified_same_day": null,
+   "alerts_verified_24h": null,
    "data_as_of": "2026-06-13",
    "deaths_in_treatment_centers": null,
    "deaths_outside_treatment_centers": null,
@@ -316,7 +316,7 @@
    "gaps": {
     "deaths_outside_treatment_centers_share": "death setting not printed",
     "validated_suspect_share": "validated count not printed",
-    "verified_same_day_share": "verified count not printed"
+    "verified_24h_share": "verified count not printed"
    },
    "new_confirmed": 72,
    "new_confirmed_days_covered": 1,
@@ -324,11 +324,11 @@
    "source_id": "inrb-sitrep-030-2026-06-13",
    "validated_as_suspect": null,
    "validated_suspect_share": null,
-   "verified_same_day_share": null
+   "verified_24h_share": null
   },
   {
    "alerts_reported": 588,
-   "alerts_verified_same_day": null,
+   "alerts_verified_24h": null,
    "data_as_of": "2026-06-14",
    "deaths_in_treatment_centers": null,
    "deaths_outside_treatment_centers": null,
@@ -336,7 +336,7 @@
    "gaps": {
     "deaths_outside_treatment_centers_share": "death setting not printed",
     "validated_suspect_share": "validated count not printed",
-    "verified_same_day_share": "verified count not printed"
+    "verified_24h_share": "verified count not printed"
    },
    "new_confirmed": 26,
    "new_confirmed_days_covered": 1,
@@ -344,11 +344,11 @@
    "source_id": "inrb-sitrep-031-2026-06-14",
    "validated_as_suspect": null,
    "validated_suspect_share": null,
-   "verified_same_day_share": null
+   "verified_24h_share": null
   },
   {
    "alerts_reported": 766,
-   "alerts_verified_same_day": null,
+   "alerts_verified_24h": null,
    "data_as_of": "2026-06-15",
    "deaths_in_treatment_centers": null,
    "deaths_outside_treatment_centers": null,
@@ -356,7 +356,7 @@
    "gaps": {
     "deaths_outside_treatment_centers_share": "death setting not printed",
     "validated_suspect_share": "validated count not printed",
-    "verified_same_day_share": "verified count not printed"
+    "verified_24h_share": "verified count not printed"
    },
    "new_confirmed": 29,
    "new_confirmed_days_covered": 1,
@@ -364,11 +364,11 @@
    "source_id": "inrb-sitrep-032-2026-06-15",
    "validated_as_suspect": null,
    "validated_suspect_share": null,
-   "verified_same_day_share": null
+   "verified_24h_share": null
   },
   {
    "alerts_reported": 737,
-   "alerts_verified_same_day": null,
+   "alerts_verified_24h": null,
    "data_as_of": "2026-06-16",
    "deaths_in_treatment_centers": null,
    "deaths_outside_treatment_centers": null,
@@ -376,7 +376,7 @@
    "gaps": {
     "deaths_outside_treatment_centers_share": "death setting not printed",
     "validated_suspect_share": "validated count not printed",
-    "verified_same_day_share": "verified count not printed"
+    "verified_24h_share": "verified count not printed"
    },
    "new_confirmed": 40,
    "new_confirmed_days_covered": 1,
@@ -384,11 +384,11 @@
    "source_id": "inrb-sitrep-033-2026-06-16",
    "validated_as_suspect": null,
    "validated_suspect_share": null,
-   "verified_same_day_share": null
+   "verified_24h_share": null
   },
   {
    "alerts_reported": 1028,
-   "alerts_verified_same_day": null,
+   "alerts_verified_24h": null,
    "data_as_of": "2026-06-17",
    "deaths_in_treatment_centers": null,
    "deaths_outside_treatment_centers": null,
@@ -396,7 +396,7 @@
    "gaps": {
     "deaths_outside_treatment_centers_share": "death setting not printed",
     "validated_suspect_share": "validated count not printed",
-    "verified_same_day_share": "verified count not printed"
+    "verified_24h_share": "verified count not printed"
    },
    "new_confirmed": 21,
    "new_confirmed_days_covered": 1,
@@ -404,11 +404,11 @@
    "source_id": "inrb-sitrep-034-2026-06-17",
    "validated_as_suspect": null,
    "validated_suspect_share": null,
-   "verified_same_day_share": null
+   "verified_24h_share": null
   },
   {
    "alerts_reported": 1139,
-   "alerts_verified_same_day": null,
+   "alerts_verified_24h": null,
    "data_as_of": "2026-06-18",
    "deaths_in_treatment_centers": null,
    "deaths_outside_treatment_centers": null,
@@ -416,7 +416,7 @@
    "gaps": {
     "deaths_outside_treatment_centers_share": "death setting not printed",
     "validated_suspect_share": "validated count not printed",
-    "verified_same_day_share": "verified count not printed"
+    "verified_24h_share": "verified count not printed"
    },
    "new_confirmed": 36,
    "new_confirmed_days_covered": 1,
@@ -424,11 +424,11 @@
    "source_id": "inrb-sitrep-035-2026-06-18",
    "validated_as_suspect": null,
    "validated_suspect_share": null,
-   "verified_same_day_share": null
+   "verified_24h_share": null
   },
   {
    "alerts_reported": 733,
-   "alerts_verified_same_day": null,
+   "alerts_verified_24h": null,
    "data_as_of": "2026-06-19",
    "deaths_in_treatment_centers": null,
    "deaths_outside_treatment_centers": null,
@@ -436,7 +436,7 @@
    "gaps": {
     "deaths_outside_treatment_centers_share": "death setting not printed",
     "validated_suspect_share": "validated count not printed",
-    "verified_same_day_share": "verified count not printed"
+    "verified_24h_share": "verified count not printed"
    },
    "new_confirmed": 23,
    "new_confirmed_days_covered": 1,
@@ -444,11 +444,11 @@
    "source_id": "inrb-sitrep-036-2026-06-19",
    "validated_as_suspect": null,
    "validated_suspect_share": null,
-   "verified_same_day_share": null
+   "verified_24h_share": null
   },
   {
    "alerts_reported": 840,
-   "alerts_verified_same_day": null,
+   "alerts_verified_24h": null,
    "data_as_of": "2026-06-20",
    "deaths_in_treatment_centers": null,
    "deaths_outside_treatment_centers": null,
@@ -456,7 +456,7 @@
    "gaps": {
     "deaths_outside_treatment_centers_share": "death setting not printed",
     "validated_suspect_share": "validated count not printed",
-    "verified_same_day_share": "verified count not printed"
+    "verified_24h_share": "verified count not printed"
    },
    "new_confirmed": 47,
    "new_confirmed_days_covered": 1,
@@ -464,11 +464,11 @@
    "source_id": "inrb-sitrep-037-2026-06-20",
    "validated_as_suspect": null,
    "validated_suspect_share": null,
-   "verified_same_day_share": null
+   "verified_24h_share": null
   },
   {
    "alerts_reported": 831,
-   "alerts_verified_same_day": null,
+   "alerts_verified_24h": null,
    "data_as_of": "2026-06-21",
    "deaths_in_treatment_centers": null,
    "deaths_outside_treatment_centers": null,
@@ -476,7 +476,7 @@
    "gaps": {
     "deaths_outside_treatment_centers_share": "death setting not printed",
     "validated_suspect_share": "validated count not printed",
-    "verified_same_day_share": "verified count not printed"
+    "verified_24h_share": "verified count not printed"
    },
    "new_confirmed": 45,
    "new_confirmed_days_covered": 1,
@@ -484,11 +484,11 @@
    "source_id": "inrb-sitrep-038-2026-06-21",
    "validated_as_suspect": null,
    "validated_suspect_share": null,
-   "verified_same_day_share": null
+   "verified_24h_share": null
   },
   {
    "alerts_reported": 891,
-   "alerts_verified_same_day": null,
+   "alerts_verified_24h": null,
    "data_as_of": "2026-06-22",
    "deaths_in_treatment_centers": null,
    "deaths_outside_treatment_centers": null,
@@ -496,7 +496,7 @@
    "gaps": {
     "deaths_outside_treatment_centers_share": "death setting not printed",
     "validated_suspect_share": "validated count not printed",
-    "verified_same_day_share": "verified count not printed"
+    "verified_24h_share": "verified count not printed"
    },
    "new_confirmed": 46,
    "new_confirmed_days_covered": 1,
@@ -504,11 +504,11 @@
    "source_id": "inrb-sitrep-039-2026-06-22",
    "validated_as_suspect": null,
    "validated_suspect_share": null,
-   "verified_same_day_share": null
+   "verified_24h_share": null
   },
   {
    "alerts_reported": 699,
-   "alerts_verified_same_day": null,
+   "alerts_verified_24h": null,
    "data_as_of": "2026-06-23",
    "deaths_in_treatment_centers": null,
    "deaths_outside_treatment_centers": null,
@@ -516,7 +516,7 @@
    "gaps": {
     "deaths_outside_treatment_centers_share": "death setting not printed",
     "validated_suspect_share": "validated count not printed",
-    "verified_same_day_share": "verified count not printed"
+    "verified_24h_share": "verified count not printed"
    },
    "new_confirmed": 24,
    "new_confirmed_days_covered": 1,
@@ -524,11 +524,11 @@
    "source_id": "inrb-sitrep-040-2026-06-23",
    "validated_as_suspect": null,
    "validated_suspect_share": null,
-   "verified_same_day_share": null
+   "verified_24h_share": null
   },
   {
    "alerts_reported": 903,
-   "alerts_verified_same_day": null,
+   "alerts_verified_24h": null,
    "data_as_of": "2026-06-24",
    "deaths_in_treatment_centers": null,
    "deaths_outside_treatment_centers": null,
@@ -536,7 +536,7 @@
    "gaps": {
     "deaths_outside_treatment_centers_share": "death setting not printed",
     "validated_suspect_share": "validated count not printed",
-    "verified_same_day_share": "verified count not printed"
+    "verified_24h_share": "verified count not printed"
    },
    "new_confirmed": 37,
    "new_confirmed_days_covered": 1,
@@ -544,11 +544,11 @@
    "source_id": "inrb-sitrep-041-2026-06-24",
    "validated_as_suspect": null,
    "validated_suspect_share": null,
-   "verified_same_day_share": null
+   "verified_24h_share": null
   },
   {
    "alerts_reported": 1176,
-   "alerts_verified_same_day": null,
+   "alerts_verified_24h": null,
    "data_as_of": "2026-06-25",
    "deaths_in_treatment_centers": null,
    "deaths_outside_treatment_centers": null,
@@ -556,7 +556,7 @@
    "gaps": {
     "deaths_outside_treatment_centers_share": "death setting not printed",
     "validated_suspect_share": "validated count not printed",
-    "verified_same_day_share": "verified count not printed"
+    "verified_24h_share": "verified count not printed"
    },
    "new_confirmed": 48,
    "new_confirmed_days_covered": 1,
@@ -564,11 +564,11 @@
    "source_id": "inrb-sitrep-042-2026-06-25",
    "validated_as_suspect": null,
    "validated_suspect_share": null,
-   "verified_same_day_share": null
+   "verified_24h_share": null
   },
   {
    "alerts_reported": 1283,
-   "alerts_verified_same_day": null,
+   "alerts_verified_24h": null,
    "data_as_of": "2026-06-27",
    "deaths_in_treatment_centers": null,
    "deaths_outside_treatment_centers": null,
@@ -576,7 +576,7 @@
    "gaps": {
     "deaths_outside_treatment_centers_share": "death setting not printed",
     "validated_suspect_share": "validated count not printed",
-    "verified_same_day_share": "verified count not printed"
+    "verified_24h_share": "verified count not printed"
    },
    "new_confirmed": 47,
    "new_confirmed_days_covered": 1,
@@ -584,11 +584,11 @@
    "source_id": "inrb-sitrep-044-2026-06-27",
    "validated_as_suspect": null,
    "validated_suspect_share": null,
-   "verified_same_day_share": null
+   "verified_24h_share": null
   },
   {
    "alerts_reported": 1413,
-   "alerts_verified_same_day": null,
+   "alerts_verified_24h": null,
    "data_as_of": "2026-06-29",
    "deaths_in_treatment_centers": null,
    "deaths_outside_treatment_centers": null,
@@ -596,7 +596,7 @@
    "gaps": {
     "deaths_outside_treatment_centers_share": "death setting not printed",
     "validated_suspect_share": "validated count not printed",
-    "verified_same_day_share": "verified count not printed"
+    "verified_24h_share": "verified count not printed"
    },
    "new_confirmed": 26,
    "new_confirmed_days_covered": 1,
@@ -604,11 +604,11 @@
    "source_id": "inrb-sitrep-046-2026-06-29",
    "validated_as_suspect": null,
    "validated_suspect_share": null,
-   "verified_same_day_share": null
+   "verified_24h_share": null
   },
   {
    "alerts_reported": 1234,
-   "alerts_verified_same_day": null,
+   "alerts_verified_24h": null,
    "data_as_of": "2026-06-30",
    "deaths_in_treatment_centers": null,
    "deaths_outside_treatment_centers": null,
@@ -616,7 +616,7 @@
    "gaps": {
     "deaths_outside_treatment_centers_share": "death setting not printed",
     "validated_suspect_share": "validated count not printed",
-    "verified_same_day_share": "verified count not printed"
+    "verified_24h_share": "verified count not printed"
    },
    "new_confirmed": 73,
    "new_confirmed_days_covered": 1,
@@ -624,11 +624,11 @@
    "source_id": "inrb-sitrep-047-2026-06-30",
    "validated_as_suspect": null,
    "validated_suspect_share": null,
-   "verified_same_day_share": null
+   "verified_24h_share": null
   },
   {
    "alerts_reported": 958,
-   "alerts_verified_same_day": null,
+   "alerts_verified_24h": null,
    "data_as_of": "2026-07-01",
    "deaths_in_treatment_centers": null,
    "deaths_outside_treatment_centers": null,
@@ -636,7 +636,7 @@
    "gaps": {
     "deaths_outside_treatment_centers_share": "death setting not printed",
     "validated_suspect_share": "validated count not printed",
-    "verified_same_day_share": "verified count not printed"
+    "verified_24h_share": "verified count not printed"
    },
    "new_confirmed": 54,
    "new_confirmed_days_covered": 1,
@@ -644,11 +644,11 @@
    "source_id": "inrb-sitrep-048-2026-07-01",
    "validated_as_suspect": null,
    "validated_suspect_share": null,
-   "verified_same_day_share": null
+   "verified_24h_share": null
   },
   {
    "alerts_reported": 1078,
-   "alerts_verified_same_day": null,
+   "alerts_verified_24h": null,
    "data_as_of": "2026-07-02",
    "deaths_in_treatment_centers": null,
    "deaths_outside_treatment_centers": null,
@@ -656,7 +656,7 @@
    "gaps": {
     "deaths_outside_treatment_centers_share": "death setting not printed",
     "validated_suspect_share": "validated count not printed",
-    "verified_same_day_share": "verified count not printed"
+    "verified_24h_share": "verified count not printed"
    },
    "new_confirmed": 42,
    "new_confirmed_days_covered": 1,
@@ -664,11 +664,11 @@
    "source_id": "inrb-sitrep-049-2026-07-02",
    "validated_as_suspect": null,
    "validated_suspect_share": null,
-   "verified_same_day_share": null
+   "verified_24h_share": null
   },
   {
    "alerts_reported": 1131,
-   "alerts_verified_same_day": null,
+   "alerts_verified_24h": null,
    "data_as_of": "2026-07-03",
    "deaths_in_treatment_centers": null,
    "deaths_outside_treatment_centers": null,
@@ -676,7 +676,7 @@
    "gaps": {
     "deaths_outside_treatment_centers_share": "death setting not printed",
     "validated_suspect_share": "validated count not printed",
-    "verified_same_day_share": "verified count not printed"
+    "verified_24h_share": "verified count not printed"
    },
    "new_confirmed": 26,
    "new_confirmed_days_covered": 1,
@@ -684,11 +684,11 @@
    "source_id": "inrb-sitrep-050-2026-07-03",
    "validated_as_suspect": null,
    "validated_suspect_share": null,
-   "verified_same_day_share": null
+   "verified_24h_share": null
   },
   {
    "alerts_reported": 1244,
-   "alerts_verified_same_day": null,
+   "alerts_verified_24h": null,
    "data_as_of": "2026-07-04",
    "deaths_in_treatment_centers": null,
    "deaths_outside_treatment_centers": null,
@@ -696,7 +696,7 @@
    "gaps": {
     "deaths_outside_treatment_centers_share": "death setting not printed",
     "validated_suspect_share": "validated count not printed",
-    "verified_same_day_share": "verified count not printed"
+    "verified_24h_share": "verified count not printed"
    },
    "new_confirmed": 33,
    "new_confirmed_days_covered": 1,
@@ -704,11 +704,11 @@
    "source_id": "inrb-sitrep-051-2026-07-04",
    "validated_as_suspect": null,
    "validated_suspect_share": null,
-   "verified_same_day_share": null
+   "verified_24h_share": null
   },
   {
    "alerts_reported": 927,
-   "alerts_verified_same_day": null,
+   "alerts_verified_24h": null,
    "data_as_of": "2026-07-05",
    "deaths_in_treatment_centers": null,
    "deaths_outside_treatment_centers": null,
@@ -716,7 +716,7 @@
    "gaps": {
     "deaths_outside_treatment_centers_share": "death setting not printed",
     "validated_suspect_share": "validated count not printed",
-    "verified_same_day_share": "verified count not printed"
+    "verified_24h_share": "verified count not printed"
    },
    "new_confirmed": 63,
    "new_confirmed_days_covered": 1,
@@ -724,11 +724,11 @@
    "source_id": "inrb-sitrep-052-2026-07-05",
    "validated_as_suspect": null,
    "validated_suspect_share": null,
-   "verified_same_day_share": null
+   "verified_24h_share": null
   },
   {
    "alerts_reported": 1216,
-   "alerts_verified_same_day": null,
+   "alerts_verified_24h": null,
    "data_as_of": "2026-07-06",
    "deaths_in_treatment_centers": null,
    "deaths_outside_treatment_centers": null,
@@ -736,7 +736,7 @@
    "gaps": {
     "deaths_outside_treatment_centers_share": "death setting not printed",
     "validated_suspect_share": "validated count not printed",
-    "verified_same_day_share": "verified count not printed"
+    "verified_24h_share": "verified count not printed"
    },
    "new_confirmed": 84,
    "new_confirmed_days_covered": 1,
@@ -744,11 +744,11 @@
    "source_id": "inrb-sitrep-053-2026-07-06",
    "validated_as_suspect": null,
    "validated_suspect_share": null,
-   "verified_same_day_share": null
+   "verified_24h_share": null
   },
   {
    "alerts_reported": 1220,
-   "alerts_verified_same_day": null,
+   "alerts_verified_24h": null,
    "data_as_of": "2026-07-07",
    "deaths_in_treatment_centers": null,
    "deaths_outside_treatment_centers": null,
@@ -756,7 +756,7 @@
    "gaps": {
     "deaths_outside_treatment_centers_share": "death setting not printed",
     "validated_suspect_share": "validated count not printed",
-    "verified_same_day_share": "verified count not printed"
+    "verified_24h_share": "verified count not printed"
    },
    "new_confirmed": 51,
    "new_confirmed_days_covered": 1,
@@ -764,11 +764,11 @@
    "source_id": "inrb-sitrep-054-2026-07-07",
    "validated_as_suspect": null,
    "validated_suspect_share": null,
-   "verified_same_day_share": null
+   "verified_24h_share": null
   },
   {
    "alerts_reported": 898,
-   "alerts_verified_same_day": null,
+   "alerts_verified_24h": null,
    "data_as_of": "2026-07-08",
    "deaths_in_treatment_centers": null,
    "deaths_outside_treatment_centers": null,
@@ -776,7 +776,7 @@
    "gaps": {
     "deaths_outside_treatment_centers_share": "death setting not printed",
     "validated_suspect_share": "validated count not printed",
-    "verified_same_day_share": "verified count not printed"
+    "verified_24h_share": "verified count not printed"
    },
    "new_confirmed": 33,
    "new_confirmed_days_covered": 1,
@@ -784,11 +784,11 @@
    "source_id": "inrb-sitrep-055-2026-07-08",
    "validated_as_suspect": null,
    "validated_suspect_share": null,
-   "verified_same_day_share": null
+   "verified_24h_share": null
   },
   {
    "alerts_reported": 1351,
-   "alerts_verified_same_day": null,
+   "alerts_verified_24h": null,
    "data_as_of": "2026-07-09",
    "deaths_in_treatment_centers": null,
    "deaths_outside_treatment_centers": null,
@@ -796,7 +796,7 @@
    "gaps": {
     "deaths_outside_treatment_centers_share": "death setting not printed",
     "validated_suspect_share": "validated count not printed",
-    "verified_same_day_share": "verified count not printed"
+    "verified_24h_share": "verified count not printed"
    },
    "new_confirmed": 38,
    "new_confirmed_days_covered": 1,
@@ -804,11 +804,11 @@
    "source_id": "inrb-sitrep-056-2026-07-09",
    "validated_as_suspect": null,
    "validated_suspect_share": null,
-   "verified_same_day_share": null
+   "verified_24h_share": null
   },
   {
    "alerts_reported": 1516,
-   "alerts_verified_same_day": null,
+   "alerts_verified_24h": null,
    "data_as_of": "2026-07-10",
    "deaths_in_treatment_centers": null,
    "deaths_outside_treatment_centers": null,
@@ -816,7 +816,7 @@
    "gaps": {
     "deaths_outside_treatment_centers_share": "death setting not printed",
     "validated_suspect_share": "validated count not printed",
-    "verified_same_day_share": "verified count not printed"
+    "verified_24h_share": "verified count not printed"
    },
    "new_confirmed": 43,
    "new_confirmed_days_covered": 1,
@@ -824,11 +824,11 @@
    "source_id": "inrb-sitrep-057-2026-07-10",
    "validated_as_suspect": null,
    "validated_suspect_share": null,
-   "verified_same_day_share": null
+   "verified_24h_share": null
   },
   {
    "alerts_reported": 1345,
-   "alerts_verified_same_day": null,
+   "alerts_verified_24h": null,
    "data_as_of": "2026-07-11",
    "deaths_in_treatment_centers": null,
    "deaths_outside_treatment_centers": null,
@@ -836,7 +836,7 @@
    "gaps": {
     "deaths_outside_treatment_centers_share": "death setting not printed",
     "validated_suspect_share": "validated count not printed",
-    "verified_same_day_share": "verified count not printed"
+    "verified_24h_share": "verified count not printed"
    },
    "new_confirmed": 53,
    "new_confirmed_days_covered": 1,
@@ -844,11 +844,11 @@
    "source_id": "inrb-sitrep-058-2026-07-11",
    "validated_as_suspect": null,
    "validated_suspect_share": null,
-   "verified_same_day_share": null
+   "verified_24h_share": null
   },
   {
    "alerts_reported": 1156,
-   "alerts_verified_same_day": null,
+   "alerts_verified_24h": null,
    "data_as_of": "2026-07-12",
    "deaths_in_treatment_centers": null,
    "deaths_outside_treatment_centers": null,
@@ -856,7 +856,7 @@
    "gaps": {
     "deaths_outside_treatment_centers_share": "death setting not printed",
     "validated_suspect_share": "validated count not printed",
-    "verified_same_day_share": "verified count not printed"
+    "verified_24h_share": "verified count not printed"
    },
    "new_confirmed": 31,
    "new_confirmed_days_covered": 1,
@@ -864,11 +864,11 @@
    "source_id": "inrb-sitrep-059-2026-07-12",
    "validated_as_suspect": null,
    "validated_suspect_share": null,
-   "verified_same_day_share": null
+   "verified_24h_share": null
   },
   {
    "alerts_reported": 1156,
-   "alerts_verified_same_day": null,
+   "alerts_verified_24h": null,
    "data_as_of": "2026-07-13",
    "deaths_in_treatment_centers": null,
    "deaths_outside_treatment_centers": null,
@@ -876,7 +876,7 @@
    "gaps": {
     "deaths_outside_treatment_centers_share": "death setting not printed",
     "validated_suspect_share": "validated count not printed",
-    "verified_same_day_share": "verified count not printed"
+    "verified_24h_share": "verified count not printed"
    },
    "new_confirmed": 54,
    "new_confirmed_days_covered": 1,
@@ -884,11 +884,11 @@
    "source_id": "inrb-sitrep-060-2026-07-13",
    "validated_as_suspect": null,
    "validated_suspect_share": null,
-   "verified_same_day_share": null
+   "verified_24h_share": null
   },
   {
    "alerts_reported": 1151,
-   "alerts_verified_same_day": null,
+   "alerts_verified_24h": null,
    "data_as_of": "2026-07-14",
    "deaths_in_treatment_centers": null,
    "deaths_outside_treatment_centers": null,
@@ -896,7 +896,7 @@
    "gaps": {
     "deaths_outside_treatment_centers_share": "death setting not printed",
     "validated_suspect_share": "validated count not printed",
-    "verified_same_day_share": "verified count not printed"
+    "verified_24h_share": "verified count not printed"
    },
    "new_confirmed": 62,
    "new_confirmed_days_covered": 1,
@@ -904,11 +904,11 @@
    "source_id": "inrb-sitrep-061-2026-07-14",
    "validated_as_suspect": null,
    "validated_suspect_share": null,
-   "verified_same_day_share": null
+   "verified_24h_share": null
   },
   {
    "alerts_reported": 1270,
-   "alerts_verified_same_day": null,
+   "alerts_verified_24h": null,
    "data_as_of": "2026-07-15",
    "deaths_in_treatment_centers": null,
    "deaths_outside_treatment_centers": null,
@@ -916,7 +916,7 @@
    "gaps": {
     "deaths_outside_treatment_centers_share": "death setting not printed",
     "validated_suspect_share": "validated count not printed",
-    "verified_same_day_share": "verified count not printed"
+    "verified_24h_share": "verified count not printed"
    },
    "new_confirmed": 51,
    "new_confirmed_days_covered": 1,
@@ -924,11 +924,11 @@
    "source_id": "inrb-sitrep-062-2026-07-15",
    "validated_as_suspect": null,
    "validated_suspect_share": null,
-   "verified_same_day_share": null
+   "verified_24h_share": null
   },
   {
    "alerts_reported": 1292,
-   "alerts_verified_same_day": null,
+   "alerts_verified_24h": null,
    "data_as_of": "2026-07-16",
    "deaths_in_treatment_centers": null,
    "deaths_outside_treatment_centers": null,
@@ -936,7 +936,7 @@
    "gaps": {
     "deaths_outside_treatment_centers_share": "death setting not printed",
     "validated_suspect_share": "validated count not printed",
-    "verified_same_day_share": "verified count not printed"
+    "verified_24h_share": "verified count not printed"
    },
    "new_confirmed": 56,
    "new_confirmed_days_covered": 1,
@@ -944,11 +944,11 @@
    "source_id": "inrb-sitrep-063-2026-07-16",
    "validated_as_suspect": null,
    "validated_suspect_share": null,
-   "verified_same_day_share": null
+   "verified_24h_share": null
   },
   {
    "alerts_reported": 1227,
-   "alerts_verified_same_day": null,
+   "alerts_verified_24h": null,
    "data_as_of": "2026-07-17",
    "deaths_in_treatment_centers": null,
    "deaths_outside_treatment_centers": null,
@@ -956,7 +956,7 @@
    "gaps": {
     "deaths_outside_treatment_centers_share": "death setting not printed",
     "validated_suspect_share": "validated count not printed",
-    "verified_same_day_share": "verified count not printed"
+    "verified_24h_share": "verified count not printed"
    },
    "new_confirmed": 86,
    "new_confirmed_days_covered": 1,
@@ -964,11 +964,11 @@
    "source_id": "inrb-sitrep-064-2026-07-17",
    "validated_as_suspect": null,
    "validated_suspect_share": null,
-   "verified_same_day_share": null
+   "verified_24h_share": null
   },
   {
    "alerts_reported": 872,
-   "alerts_verified_same_day": null,
+   "alerts_verified_24h": null,
    "data_as_of": "2026-07-18",
    "deaths_in_treatment_centers": null,
    "deaths_outside_treatment_centers": null,
@@ -976,7 +976,7 @@
    "gaps": {
     "deaths_outside_treatment_centers_share": "death setting not printed",
     "validated_suspect_share": "validated count not printed",
-    "verified_same_day_share": "verified count not printed"
+    "verified_24h_share": "verified count not printed"
    },
    "new_confirmed": 83,
    "new_confirmed_days_covered": 1,
@@ -984,11 +984,11 @@
    "source_id": "inrb-sitrep-065-2026-07-18",
    "validated_as_suspect": null,
    "validated_suspect_share": null,
-   "verified_same_day_share": null
+   "verified_24h_share": null
   },
   {
    "alerts_reported": 1103,
-   "alerts_verified_same_day": null,
+   "alerts_verified_24h": null,
    "data_as_of": "2026-07-19",
    "deaths_in_treatment_centers": null,
    "deaths_outside_treatment_centers": null,
@@ -996,7 +996,7 @@
    "gaps": {
     "deaths_outside_treatment_centers_share": "death setting not printed",
     "validated_suspect_share": "validated count not printed",
-    "verified_same_day_share": "verified count not printed"
+    "verified_24h_share": "verified count not printed"
    },
    "new_confirmed": 79,
    "new_confirmed_days_covered": 1,
@@ -1004,11 +1004,11 @@
    "source_id": "inrb-sitrep-066-2026-07-19",
    "validated_as_suspect": null,
    "validated_suspect_share": null,
-   "verified_same_day_share": null
+   "verified_24h_share": null
   },
   {
    "alerts_reported": 1310,
-   "alerts_verified_same_day": null,
+   "alerts_verified_24h": null,
    "data_as_of": "2026-07-20",
    "deaths_in_treatment_centers": null,
    "deaths_outside_treatment_centers": null,
@@ -1016,7 +1016,7 @@
    "gaps": {
     "deaths_outside_treatment_centers_share": "death setting not printed",
     "validated_suspect_share": "validated count not printed",
-    "verified_same_day_share": "verified count not printed"
+    "verified_24h_share": "verified count not printed"
    },
    "new_confirmed": 50,
    "new_confirmed_days_covered": 1,
@@ -1024,11 +1024,11 @@
    "source_id": "inrb-sitrep-067-2026-07-20",
    "validated_as_suspect": null,
    "validated_suspect_share": null,
-   "verified_same_day_share": null
+   "verified_24h_share": null
   },
   {
    "alerts_reported": 1415,
-   "alerts_verified_same_day": null,
+   "alerts_verified_24h": null,
    "data_as_of": "2026-07-21",
    "deaths_in_treatment_centers": null,
    "deaths_outside_treatment_centers": null,
@@ -1036,7 +1036,7 @@
    "gaps": {
     "deaths_outside_treatment_centers_share": "death setting not printed",
     "validated_suspect_share": "validated count not printed",
-    "verified_same_day_share": "verified count not printed"
+    "verified_24h_share": "verified count not printed"
    },
    "new_confirmed": 63,
    "new_confirmed_days_covered": 1,
@@ -1044,11 +1044,11 @@
    "source_id": "inrb-sitrep-068-2026-07-21",
    "validated_as_suspect": null,
    "validated_suspect_share": null,
-   "verified_same_day_share": null
+   "verified_24h_share": null
   },
   {
    "alerts_reported": 1484,
-   "alerts_verified_same_day": null,
+   "alerts_verified_24h": null,
    "data_as_of": "2026-07-22",
    "deaths_in_treatment_centers": null,
    "deaths_outside_treatment_centers": null,
@@ -1056,7 +1056,7 @@
    "gaps": {
     "deaths_outside_treatment_centers_share": "death setting not printed",
     "validated_suspect_share": "validated count not printed",
-    "verified_same_day_share": "verified count not printed"
+    "verified_24h_share": "verified count not printed"
    },
    "new_confirmed": 97,
    "new_confirmed_days_covered": 1,
@@ -1064,11 +1064,11 @@
    "source_id": "inrb-sitrep-069-2026-07-22",
    "validated_as_suspect": null,
    "validated_suspect_share": null,
-   "verified_same_day_share": null
+   "verified_24h_share": null
   },
   {
    "alerts_reported": 1531,
-   "alerts_verified_same_day": null,
+   "alerts_verified_24h": null,
    "data_as_of": "2026-07-23",
    "deaths_in_treatment_centers": null,
    "deaths_outside_treatment_centers": null,
@@ -1076,7 +1076,7 @@
    "gaps": {
     "deaths_outside_treatment_centers_share": "death setting not printed",
     "validated_suspect_share": "validated count not printed",
-    "verified_same_day_share": "verified count not printed"
+    "verified_24h_share": "verified count not printed"
    },
    "new_confirmed": 68,
    "new_confirmed_days_covered": 1,
@@ -1084,11 +1084,11 @@
    "source_id": "inrb-sitrep-070-2026-07-23",
    "validated_as_suspect": null,
    "validated_suspect_share": null,
-   "verified_same_day_share": null
+   "verified_24h_share": null
   },
   {
    "alerts_reported": 1937,
-   "alerts_verified_same_day": null,
+   "alerts_verified_24h": null,
    "data_as_of": "2026-07-24",
    "deaths_in_treatment_centers": null,
    "deaths_outside_treatment_centers": null,
@@ -1096,7 +1096,7 @@
    "gaps": {
     "deaths_outside_treatment_centers_share": "death setting not printed",
     "validated_suspect_share": "validated count not printed",
-    "verified_same_day_share": "verified count not printed"
+    "verified_24h_share": "verified count not printed"
    },
    "new_confirmed": 102,
    "new_confirmed_days_covered": 1,
@@ -1104,11 +1104,11 @@
    "source_id": "inrb-sitrep-071-2026-07-24",
    "validated_as_suspect": null,
    "validated_suspect_share": null,
-   "verified_same_day_share": null
+   "verified_24h_share": null
   },
   {
    "alerts_reported": 1417,
-   "alerts_verified_same_day": null,
+   "alerts_verified_24h": null,
    "data_as_of": "2026-07-25",
    "deaths_in_treatment_centers": null,
    "deaths_outside_treatment_centers": null,
@@ -1116,7 +1116,7 @@
    "gaps": {
     "deaths_outside_treatment_centers_share": "death setting not printed",
     "validated_suspect_share": "validated count not printed",
-    "verified_same_day_share": "verified count not printed"
+    "verified_24h_share": "verified count not printed"
    },
    "new_confirmed": 125,
    "new_confirmed_days_covered": 1,
@@ -1124,11 +1124,11 @@
    "source_id": "inrb-sitrep-072-2026-07-25",
    "validated_as_suspect": null,
    "validated_suspect_share": null,
-   "verified_same_day_share": null
+   "verified_24h_share": null
   },
   {
    "alerts_reported": 1303,
-   "alerts_verified_same_day": null,
+   "alerts_verified_24h": null,
    "data_as_of": "2026-07-26",
    "deaths_in_treatment_centers": null,
    "deaths_outside_treatment_centers": null,
@@ -1136,7 +1136,7 @@
    "gaps": {
     "deaths_outside_treatment_centers_share": "death setting not printed",
     "validated_suspect_share": "validated count not printed",
-    "verified_same_day_share": "verified count not printed"
+    "verified_24h_share": "verified count not printed"
    },
    "new_confirmed": 62,
    "new_confirmed_days_covered": 1,
@@ -1144,11 +1144,11 @@
    "source_id": "inrb-sitrep-073-2026-07-26",
    "validated_as_suspect": null,
    "validated_suspect_share": null,
-   "verified_same_day_share": null
+   "verified_24h_share": null
   },
   {
    "alerts_reported": 1425,
-   "alerts_verified_same_day": null,
+   "alerts_verified_24h": null,
    "data_as_of": "2026-07-27",
    "deaths_in_treatment_centers": null,
    "deaths_outside_treatment_centers": null,
@@ -1156,7 +1156,7 @@
    "gaps": {
     "deaths_outside_treatment_centers_share": "death setting not printed",
     "validated_suspect_share": "validated count not printed",
-    "verified_same_day_share": "verified count not printed"
+    "verified_24h_share": "verified count not printed"
    },
    "new_confirmed": 98,
    "new_confirmed_days_covered": 1,
@@ -1164,11 +1164,11 @@
    "source_id": "inrb-sitrep-074-2026-07-27",
    "validated_as_suspect": null,
    "validated_suspect_share": null,
-   "verified_same_day_share": null
+   "verified_24h_share": null
   },
   {
    "alerts_reported": 1535,
-   "alerts_verified_same_day": null,
+   "alerts_verified_24h": null,
    "data_as_of": "2026-07-30",
    "deaths_in_treatment_centers": null,
    "deaths_outside_treatment_centers": null,
@@ -1176,7 +1176,7 @@
    "gaps": {
     "deaths_outside_treatment_centers_share": "death setting not printed",
     "validated_suspect_share": "validated count not printed",
-    "verified_same_day_share": "verified count not printed"
+    "verified_24h_share": "verified count not printed"
    },
    "new_confirmed": 73,
    "new_confirmed_days_covered": 1,
@@ -1184,11 +1184,11 @@
    "source_id": "inrb-sitrep-077-2026-07-30",
    "validated_as_suspect": null,
    "validated_suspect_share": null,
-   "verified_same_day_share": null
+   "verified_24h_share": null
   },
   {
    "alerts_reported": 1641,
-   "alerts_verified_same_day": null,
+   "alerts_verified_24h": null,
    "data_as_of": "2026-07-31",
    "deaths_in_treatment_centers": null,
    "deaths_outside_treatment_centers": null,
@@ -1196,7 +1196,7 @@
    "gaps": {
     "deaths_outside_treatment_centers_share": "death setting not printed",
     "validated_suspect_share": "validated count not printed",
-    "verified_same_day_share": "verified count not printed"
+    "verified_24h_share": "verified count not printed"
    },
    "new_confirmed": 69,
    "new_confirmed_days_covered": 1,
@@ -1204,11 +1204,11 @@
    "source_id": "inrb-sitrep-078-2026-07-31",
    "validated_as_suspect": null,
    "validated_suspect_share": null,
-   "verified_same_day_share": null
+   "verified_24h_share": null
   },
   {
    "alerts_reported": 1157,
-   "alerts_verified_same_day": null,
+   "alerts_verified_24h": null,
    "data_as_of": "2026-08-01",
    "deaths_in_treatment_centers": null,
    "deaths_outside_treatment_centers": null,
@@ -1216,7 +1216,7 @@
    "gaps": {
     "deaths_outside_treatment_centers_share": "death setting not printed",
     "validated_suspect_share": "validated count not printed",
-    "verified_same_day_share": "verified count not printed"
+    "verified_24h_share": "verified count not printed"
    },
    "new_confirmed": 74,
    "new_confirmed_days_covered": 1,
@@ -1224,11 +1224,11 @@
    "source_id": "inrb-sitrep-079-2026-08-01",
    "validated_as_suspect": null,
    "validated_suspect_share": null,
-   "verified_same_day_share": null
+   "verified_24h_share": null
   },
   {
    "alerts_reported": 1265,
-   "alerts_verified_same_day": null,
+   "alerts_verified_24h": null,
    "data_as_of": "2026-08-02",
    "deaths_in_treatment_centers": null,
    "deaths_outside_treatment_centers": null,
@@ -1236,7 +1236,7 @@
    "gaps": {
     "deaths_outside_treatment_centers_share": "death setting not printed",
     "validated_suspect_share": "validated count not printed",
-    "verified_same_day_share": "verified count not printed"
+    "verified_24h_share": "verified count not printed"
    },
    "new_confirmed": 58,
    "new_confirmed_days_covered": 1,
@@ -1244,11 +1244,11 @@
    "source_id": "inrb-sitrep-080-2026-08-02",
    "validated_as_suspect": null,
    "validated_suspect_share": null,
-   "verified_same_day_share": null
+   "verified_24h_share": null
   },
   {
    "alerts_reported": 1290,
-   "alerts_verified_same_day": null,
+   "alerts_verified_24h": null,
    "data_as_of": "2026-08-03",
    "deaths_in_treatment_centers": null,
    "deaths_outside_treatment_centers": null,
@@ -1256,7 +1256,7 @@
    "gaps": {
     "deaths_outside_treatment_centers_share": "death setting not printed",
     "validated_suspect_share": "validated count not printed",
-    "verified_same_day_share": "verified count not printed"
+    "verified_24h_share": "verified count not printed"
    },
    "new_confirmed": 72,
    "new_confirmed_days_covered": 1,
@@ -1264,11 +1264,11 @@
    "source_id": "inrb-sitrep-081-2026-08-03",
    "validated_as_suspect": null,
    "validated_suspect_share": null,
-   "verified_same_day_share": null
+   "verified_24h_share": null
   },
   {
    "alerts_reported": 1335,
-   "alerts_verified_same_day": null,
+   "alerts_verified_24h": null,
    "data_as_of": "2026-08-04",
    "deaths_in_treatment_centers": null,
    "deaths_outside_treatment_centers": null,
@@ -1276,7 +1276,7 @@
    "gaps": {
     "deaths_outside_treatment_centers_share": "death setting not printed",
     "validated_suspect_share": "validated count not printed",
-    "verified_same_day_share": "verified count not printed"
+    "verified_24h_share": "verified count not printed"
    },
    "new_confirmed": 99,
    "new_confirmed_days_covered": 1,
@@ -1284,11 +1284,11 @@
    "source_id": "inrb-sitrep-082-2026-08-04",
    "validated_as_suspect": null,
    "validated_suspect_share": null,
-   "verified_same_day_share": null
+   "verified_24h_share": null
   },
   {
    "alerts_reported": 1288,
-   "alerts_verified_same_day": null,
+   "alerts_verified_24h": null,
    "data_as_of": "2026-08-05",
    "deaths_in_treatment_centers": null,
    "deaths_outside_treatment_centers": null,
@@ -1296,7 +1296,7 @@
    "gaps": {
     "deaths_outside_treatment_centers_share": "death setting not printed",
     "validated_suspect_share": "validated count not printed",
-    "verified_same_day_share": "verified count not printed"
+    "verified_24h_share": "verified count not printed"
    },
    "new_confirmed": 80,
    "new_confirmed_days_covered": 1,
@@ -1304,19 +1304,19 @@
    "source_id": "inrb-sitrep-083-2026-08-05",
    "validated_as_suspect": null,
    "validated_suspect_share": null,
-   "verified_same_day_share": null
+   "verified_24h_share": null
   },
   {
-   "alerts_reported": null,
-   "alerts_verified_same_day": 1070,
+   "alerts_reported": 1141,
+   "alerts_verified_24h": 1070,
    "data_as_of": "2026-08-06",
    "deaths_in_treatment_centers": null,
    "deaths_outside_treatment_centers": null,
    "deaths_outside_treatment_centers_share": null,
    "gaps": {
     "deaths_outside_treatment_centers_share": "death setting not printed",
-    "validated_suspect_share": "alerts_reported not printed",
-    "verified_same_day_share": "alerts_reported not printed"
+    "validated_suspect_share": "alert table carries a recorded source conflict",
+    "verified_24h_share": "alert table carries a recorded source conflict"
    },
    "new_confirmed": 67,
    "new_confirmed_days_covered": 1,
@@ -1324,39 +1324,37 @@
    "source_id": "inrb-sitrep-084-2026-08-06",
    "validated_as_suspect": 948,
    "validated_suspect_share": null,
-   "verified_same_day_share": null
+   "verified_24h_share": null
   },
   {
-   "alerts_reported": null,
-   "alerts_verified_same_day": 1318,
+   "alerts_reported": 1318,
+   "alerts_verified_24h": 1318,
    "data_as_of": "2026-08-07",
    "deaths_in_treatment_centers": null,
    "deaths_outside_treatment_centers": null,
    "deaths_outside_treatment_centers_share": null,
    "gaps": {
-    "deaths_outside_treatment_centers_share": "death setting not printed",
-    "validated_suspect_share": "alerts_reported not printed",
-    "verified_same_day_share": "alerts_reported not printed"
+    "deaths_outside_treatment_centers_share": "death setting not printed"
    },
    "new_confirmed": 89,
    "new_confirmed_days_covered": 1,
    "sitrep": 85,
    "source_id": "inrb-sitrep-085-2026-08-07",
    "validated_as_suspect": 443,
-   "validated_suspect_share": null,
-   "verified_same_day_share": null
+   "validated_suspect_share": 0.3361,
+   "verified_24h_share": 1.0
   },
   {
    "alerts_reported": null,
-   "alerts_verified_same_day": null,
+   "alerts_verified_24h": null,
    "data_as_of": "2026-08-09",
    "deaths_in_treatment_centers": null,
    "deaths_outside_treatment_centers": null,
    "deaths_outside_treatment_centers_share": null,
    "gaps": {
     "deaths_outside_treatment_centers_share": "death setting not printed",
-    "validated_suspect_share": "alerts_reported not printed",
-    "verified_same_day_share": "alerts_reported not printed"
+    "validated_suspect_share": "alerts reported not printed",
+    "verified_24h_share": "alerts reported not printed"
    },
    "new_confirmed": 172,
    "new_confirmed_days_covered": 2,
@@ -1364,11 +1362,11 @@
    "source_id": "insp-linkedin-sitrep-086-2026-08-09",
    "validated_as_suspect": null,
    "validated_suspect_share": null,
-   "verified_same_day_share": null
+   "verified_24h_share": null
   },
   {
    "alerts_reported": 1605,
-   "alerts_verified_same_day": 1488,
+   "alerts_verified_24h": 1488,
    "data_as_of": "2026-08-10",
    "deaths_in_treatment_centers": 19,
    "deaths_outside_treatment_centers": 31,
@@ -1383,11 +1381,11 @@
    "source_id": "inrb-sitrep-088-2026-08-10",
    "validated_as_suspect": 389,
    "validated_suspect_share": 0.2424,
-   "verified_same_day_share": 0.9271
+   "verified_24h_share": 0.9271
   },
   {
    "alerts_reported": 1542,
-   "alerts_verified_same_day": 1423,
+   "alerts_verified_24h": 1423,
    "data_as_of": "2026-08-11",
    "deaths_in_treatment_centers": 17,
    "deaths_outside_treatment_centers": 50,
@@ -1399,11 +1397,11 @@
    "source_id": "inrb-sitrep-089-2026-08-11",
    "validated_as_suspect": 324,
    "validated_suspect_share": 0.2101,
-   "verified_same_day_share": 0.9228
+   "verified_24h_share": 0.9228
   },
   {
    "alerts_reported": 1531,
-   "alerts_verified_same_day": 1388,
+   "alerts_verified_24h": 1388,
    "data_as_of": "2026-08-12",
    "deaths_in_treatment_centers": 25,
    "deaths_outside_treatment_centers": 28,
@@ -1415,11 +1413,11 @@
    "source_id": "inrb-sitrep-090-2026-08-12",
    "validated_as_suspect": 328,
    "validated_suspect_share": 0.2142,
-   "verified_same_day_share": 0.9066
+   "verified_24h_share": 0.9066
   },
   {
    "alerts_reported": 1679,
-   "alerts_verified_same_day": 1630,
+   "alerts_verified_24h": 1630,
    "data_as_of": "2026-08-13",
    "deaths_in_treatment_centers": 16,
    "deaths_outside_treatment_centers": 14,
@@ -1431,11 +1429,11 @@
    "source_id": "inrb-sitrep-091-2026-08-13",
    "validated_as_suspect": 330,
    "validated_suspect_share": 0.1965,
-   "verified_same_day_share": 0.9708
+   "verified_24h_share": 0.9708
   },
   {
    "alerts_reported": 1699,
-   "alerts_verified_same_day": 1549,
+   "alerts_verified_24h": 1549,
    "data_as_of": "2026-08-14",
    "deaths_in_treatment_centers": 20,
    "deaths_outside_treatment_centers": 38,
@@ -1447,11 +1445,11 @@
    "source_id": "inrb-sitrep-092-2026-08-14",
    "validated_as_suspect": 403,
    "validated_suspect_share": 0.2372,
-   "verified_same_day_share": 0.9117
+   "verified_24h_share": 0.9117
   },
   {
    "alerts_reported": 1730,
-   "alerts_verified_same_day": 1575,
+   "alerts_verified_24h": 1575,
    "data_as_of": "2026-08-15",
    "deaths_in_treatment_centers": 20,
    "deaths_outside_treatment_centers": 33,
@@ -1463,11 +1461,11 @@
    "source_id": "inrb-sitrep-093-2026-08-15",
    "validated_as_suspect": 380,
    "validated_suspect_share": 0.2197,
-   "verified_same_day_share": 0.9104
+   "verified_24h_share": 0.9104
   },
   {
    "alerts_reported": 1067,
-   "alerts_verified_same_day": 957,
+   "alerts_verified_24h": 957,
    "data_as_of": "2026-08-16",
    "deaths_in_treatment_centers": 23,
    "deaths_outside_treatment_centers": 30,
@@ -1479,11 +1477,11 @@
    "source_id": "inrb-sitrep-094-2026-08-16",
    "validated_as_suspect": 272,
    "validated_suspect_share": 0.2549,
-   "verified_same_day_share": 0.8969
+   "verified_24h_share": 0.8969
   },
   {
    "alerts_reported": 1654,
-   "alerts_verified_same_day": 1239,
+   "alerts_verified_24h": 1239,
    "data_as_of": "2026-08-17",
    "deaths_in_treatment_centers": 13,
    "deaths_outside_treatment_centers": 29,
@@ -1495,11 +1493,11 @@
    "source_id": "inrb-sitrep-095-2026-08-17",
    "validated_as_suspect": 394,
    "validated_suspect_share": 0.2382,
-   "verified_same_day_share": 0.7491
+   "verified_24h_share": 0.7491
   },
   {
    "alerts_reported": 1840,
-   "alerts_verified_same_day": 1636,
+   "alerts_verified_24h": 1636,
    "data_as_of": "2026-08-18",
    "deaths_in_treatment_centers": 21,
    "deaths_outside_treatment_centers": 35,
@@ -1511,11 +1509,11 @@
    "source_id": "inrb-sitrep-096-2026-08-18",
    "validated_as_suspect": 389,
    "validated_suspect_share": 0.2114,
-   "verified_same_day_share": 0.8891
+   "verified_24h_share": 0.8891
   },
   {
    "alerts_reported": 1904,
-   "alerts_verified_same_day": 1752,
+   "alerts_verified_24h": 1752,
    "data_as_of": "2026-08-19",
    "deaths_in_treatment_centers": 17,
    "deaths_outside_treatment_centers": 23,
@@ -1527,11 +1525,11 @@
    "source_id": "inrb-sitrep-097-2026-08-19",
    "validated_as_suspect": 366,
    "validated_suspect_share": 0.1922,
-   "verified_same_day_share": 0.9202
+   "verified_24h_share": 0.9202
   },
   {
    "alerts_reported": 1588,
-   "alerts_verified_same_day": 1340,
+   "alerts_verified_24h": 1340,
    "data_as_of": "2026-08-20",
    "deaths_in_treatment_centers": 23,
    "deaths_outside_treatment_centers": 18,
@@ -1543,11 +1541,11 @@
    "source_id": "inrb-sitrep-098-2026-08-20",
    "validated_as_suspect": 301,
    "validated_suspect_share": 0.1895,
-   "verified_same_day_share": 0.8438
+   "verified_24h_share": 0.8438
   },
   {
    "alerts_reported": 1656,
-   "alerts_verified_same_day": 1488,
+   "alerts_verified_24h": 1488,
    "data_as_of": "2026-08-21",
    "deaths_in_treatment_centers": 22,
    "deaths_outside_treatment_centers": 27,
@@ -1559,11 +1557,11 @@
    "source_id": "inrb-sitrep-099-2026-08-21",
    "validated_as_suspect": 345,
    "validated_suspect_share": 0.2083,
-   "verified_same_day_share": 0.8986
+   "verified_24h_share": 0.8986
   },
   {
    "alerts_reported": 1164,
-   "alerts_verified_same_day": 1109,
+   "alerts_verified_24h": 1109,
    "data_as_of": "2026-08-22",
    "deaths_in_treatment_centers": 13,
    "deaths_outside_treatment_centers": 23,
@@ -1575,11 +1573,11 @@
    "source_id": "inrb-sitrep-100-2026-08-22",
    "validated_as_suspect": 212,
    "validated_suspect_share": 0.1821,
-   "verified_same_day_share": 0.9527
+   "verified_24h_share": 0.9527
   },
   {
    "alerts_reported": 1539,
-   "alerts_verified_same_day": 1337,
+   "alerts_verified_24h": 1337,
    "data_as_of": "2026-08-23",
    "deaths_in_treatment_centers": 22,
    "deaths_outside_treatment_centers": 16,
@@ -1591,11 +1589,11 @@
    "source_id": "inrb-sitrep-101-2026-08-23",
    "validated_as_suspect": 277,
    "validated_suspect_share": 0.18,
-   "verified_same_day_share": 0.8687
+   "verified_24h_share": 0.8687
   },
   {
    "alerts_reported": 1800,
-   "alerts_verified_same_day": 1663,
+   "alerts_verified_24h": 1663,
    "data_as_of": "2026-08-24",
    "deaths_in_treatment_centers": 17,
    "deaths_outside_treatment_centers": 18,
@@ -1607,11 +1605,11 @@
    "source_id": "inrb-sitrep-102-2026-08-24",
    "validated_as_suspect": 311,
    "validated_suspect_share": 0.1728,
-   "verified_same_day_share": 0.9239
+   "verified_24h_share": 0.9239
   },
   {
    "alerts_reported": 2371,
-   "alerts_verified_same_day": 2174,
+   "alerts_verified_24h": 2174,
    "data_as_of": "2026-08-25",
    "deaths_in_treatment_centers": 18,
    "deaths_outside_treatment_centers": 11,
@@ -1623,11 +1621,11 @@
    "source_id": "inrb-sitrep-103-2026-08-25",
    "validated_as_suspect": 390,
    "validated_suspect_share": 0.1645,
-   "verified_same_day_share": 0.9169
+   "verified_24h_share": 0.9169
   },
   {
    "alerts_reported": 2026,
-   "alerts_verified_same_day": 1678,
+   "alerts_verified_24h": 1678,
    "data_as_of": "2026-08-26",
    "deaths_in_treatment_centers": 7,
    "deaths_outside_treatment_centers": 35,
@@ -1639,11 +1637,11 @@
    "source_id": "inrb-sitrep-104-2026-08-26",
    "validated_as_suspect": 431,
    "validated_suspect_share": 0.2127,
-   "verified_same_day_share": 0.8282
+   "verified_24h_share": 0.8282
   },
   {
    "alerts_reported": 2033,
-   "alerts_verified_same_day": 1755,
+   "alerts_verified_24h": 1755,
    "data_as_of": "2026-08-27",
    "deaths_in_treatment_centers": 15,
    "deaths_outside_treatment_centers": 23,
@@ -1655,11 +1653,11 @@
    "source_id": "inrb-sitrep-105-2026-08-27",
    "validated_as_suspect": 400,
    "validated_suspect_share": 0.1968,
-   "verified_same_day_share": 0.8633
+   "verified_24h_share": 0.8633
   },
   {
    "alerts_reported": 2025,
-   "alerts_verified_same_day": 1639,
+   "alerts_verified_24h": 1639,
    "data_as_of": "2026-08-28",
    "deaths_in_treatment_centers": 14,
    "deaths_outside_treatment_centers": 24,
@@ -1671,11 +1669,11 @@
    "source_id": "inrb-sitrep-106-2026-08-28",
    "validated_as_suspect": 395,
    "validated_suspect_share": 0.1951,
-   "verified_same_day_share": 0.8094
+   "verified_24h_share": 0.8094
   },
   {
    "alerts_reported": 1830,
-   "alerts_verified_same_day": 1416,
+   "alerts_verified_24h": 1416,
    "data_as_of": "2026-08-29",
    "deaths_in_treatment_centers": 8,
    "deaths_outside_treatment_centers": 41,
@@ -1687,11 +1685,11 @@
    "source_id": "inrb-sitrep-107-2026-08-29",
    "validated_as_suspect": 320,
    "validated_suspect_share": 0.1749,
-   "verified_same_day_share": 0.7738
+   "verified_24h_share": 0.7738
   },
   {
    "alerts_reported": 1628,
-   "alerts_verified_same_day": 1541,
+   "alerts_verified_24h": 1541,
    "data_as_of": "2026-08-30",
    "deaths_in_treatment_centers": 20,
    "deaths_outside_treatment_centers": 19,
@@ -1703,11 +1701,11 @@
    "source_id": "inrb-sitrep-108-2026-08-30",
    "validated_as_suspect": 258,
    "validated_suspect_share": 0.1585,
-   "verified_same_day_share": 0.9466
+   "verified_24h_share": 0.9466
   },
   {
    "alerts_reported": 2445,
-   "alerts_verified_same_day": 2056,
+   "alerts_verified_24h": 2056,
    "data_as_of": "2026-08-31",
    "deaths_in_treatment_centers": 14,
    "deaths_outside_treatment_centers": 43,
@@ -1719,11 +1717,11 @@
    "source_id": "inrb-sitrep-109-2026-08-31",
    "validated_as_suspect": 454,
    "validated_suspect_share": 0.1857,
-   "verified_same_day_share": 0.8409
+   "verified_24h_share": 0.8409
   },
   {
    "alerts_reported": 1705,
-   "alerts_verified_same_day": 1632,
+   "alerts_verified_24h": 1632,
    "data_as_of": "2026-09-01",
    "deaths_in_treatment_centers": 7,
    "deaths_outside_treatment_centers": 25,
@@ -1735,11 +1733,11 @@
    "source_id": "inrb-sitrep-110-2026-09-01",
    "validated_as_suspect": 348,
    "validated_suspect_share": 0.2041,
-   "verified_same_day_share": 0.9572
+   "verified_24h_share": 0.9572
   },
   {
    "alerts_reported": 2610,
-   "alerts_verified_same_day": 2585,
+   "alerts_verified_24h": 2585,
    "data_as_of": "2026-09-02",
    "deaths_in_treatment_centers": 9,
    "deaths_outside_treatment_centers": 24,
@@ -1751,11 +1749,11 @@
    "source_id": "inrb-sitrep-111-2026-09-02",
    "validated_as_suspect": 433,
    "validated_suspect_share": 0.1659,
-   "verified_same_day_share": 0.9904
+   "verified_24h_share": 0.9904
   },
   {
    "alerts_reported": 1792,
-   "alerts_verified_same_day": 1512,
+   "alerts_verified_24h": 1512,
    "data_as_of": "2026-09-03",
    "deaths_in_treatment_centers": 6,
    "deaths_outside_treatment_centers": 17,
@@ -1767,11 +1765,11 @@
    "source_id": "inrb-sitrep-112-2026-09-03",
    "validated_as_suspect": 345,
    "validated_suspect_share": 0.1925,
-   "verified_same_day_share": 0.8438
+   "verified_24h_share": 0.8438
   },
   {
    "alerts_reported": 2144,
-   "alerts_verified_same_day": 1955,
+   "alerts_verified_24h": 1955,
    "data_as_of": "2026-09-04",
    "deaths_in_treatment_centers": 9,
    "deaths_outside_treatment_centers": 30,
@@ -1783,11 +1781,11 @@
    "source_id": "inrb-sitrep-113-2026-09-04",
    "validated_as_suspect": 399,
    "validated_suspect_share": 0.1861,
-   "verified_same_day_share": 0.9118
+   "verified_24h_share": 0.9118
   },
   {
    "alerts_reported": 1628,
-   "alerts_verified_same_day": 1369,
+   "alerts_verified_24h": 1369,
    "data_as_of": "2026-09-05",
    "deaths_in_treatment_centers": 9,
    "deaths_outside_treatment_centers": 32,
@@ -1799,11 +1797,11 @@
    "source_id": "inrb-sitrep-114-2026-09-05",
    "validated_as_suspect": 286,
    "validated_suspect_share": 0.1757,
-   "verified_same_day_share": 0.8409
+   "verified_24h_share": 0.8409
   },
   {
    "alerts_reported": 1406,
-   "alerts_verified_same_day": 1159,
+   "alerts_verified_24h": 1159,
    "data_as_of": "2026-09-06",
    "deaths_in_treatment_centers": 15,
    "deaths_outside_treatment_centers": 36,
@@ -1815,11 +1813,11 @@
    "source_id": "inrb-sitrep-115-2026-09-06",
    "validated_as_suspect": 215,
    "validated_suspect_share": 0.1529,
-   "verified_same_day_share": 0.8243
+   "verified_24h_share": 0.8243
   },
   {
    "alerts_reported": 1508,
-   "alerts_verified_same_day": 1240,
+   "alerts_verified_24h": 1240,
    "data_as_of": "2026-09-07",
    "deaths_in_treatment_centers": 10,
    "deaths_outside_treatment_centers": 31,
@@ -1831,11 +1829,11 @@
    "source_id": "inrb-sitrep-116-2026-09-07",
    "validated_as_suspect": 329,
    "validated_suspect_share": 0.2182,
-   "verified_same_day_share": 0.8223
+   "verified_24h_share": 0.8223
   },
   {
    "alerts_reported": 2140,
-   "alerts_verified_same_day": 1389,
+   "alerts_verified_24h": 1389,
    "data_as_of": "2026-09-08",
    "deaths_in_treatment_centers": 24,
    "deaths_outside_treatment_centers": 19,
@@ -1847,11 +1845,11 @@
    "source_id": "inrb-sitrep-117-2026-09-08",
    "validated_as_suspect": 408,
    "validated_suspect_share": 0.1907,
-   "verified_same_day_share": 0.6491
+   "verified_24h_share": 0.6491
   },
   {
    "alerts_reported": 1941,
-   "alerts_verified_same_day": 1666,
+   "alerts_verified_24h": 1666,
    "data_as_of": "2026-09-09",
    "deaths_in_treatment_centers": 10,
    "deaths_outside_treatment_centers": 29,
@@ -1863,11 +1861,11 @@
    "source_id": "inrb-sitrep-118-2026-09-09",
    "validated_as_suspect": 386,
    "validated_suspect_share": 0.1989,
-   "verified_same_day_share": 0.8583
+   "verified_24h_share": 0.8583
   },
   {
    "alerts_reported": 2254,
-   "alerts_verified_same_day": 1846,
+   "alerts_verified_24h": 1846,
    "data_as_of": "2026-09-10",
    "deaths_in_treatment_centers": 18,
    "deaths_outside_treatment_centers": 31,
@@ -1879,11 +1877,11 @@
    "source_id": "inrb-sitrep-119-2026-09-10",
    "validated_as_suspect": 429,
    "validated_suspect_share": 0.1903,
-   "verified_same_day_share": 0.819
+   "verified_24h_share": 0.819
   },
   {
    "alerts_reported": 1923,
-   "alerts_verified_same_day": 1658,
+   "alerts_verified_24h": 1658,
    "data_as_of": "2026-09-11",
    "deaths_in_treatment_centers": 7,
    "deaths_outside_treatment_centers": 32,
@@ -1895,11 +1893,11 @@
    "source_id": "inrb-sitrep-120-2026-09-11",
    "validated_as_suspect": 372,
    "validated_suspect_share": 0.1934,
-   "verified_same_day_share": 0.8622
+   "verified_24h_share": 0.8622
   },
   {
    "alerts_reported": 1978,
-   "alerts_verified_same_day": 1801,
+   "alerts_verified_24h": 1801,
    "data_as_of": "2026-09-12",
    "deaths_in_treatment_centers": 10,
    "deaths_outside_treatment_centers": 28,
@@ -1911,11 +1909,11 @@
    "source_id": "inrb-sitrep-121-2026-09-12",
    "validated_as_suspect": 445,
    "validated_suspect_share": 0.225,
-   "verified_same_day_share": 0.9105
+   "verified_24h_share": 0.9105
   },
   {
    "alerts_reported": 1965,
-   "alerts_verified_same_day": 1766,
+   "alerts_verified_24h": 1766,
    "data_as_of": "2026-09-13",
    "deaths_in_treatment_centers": 12,
    "deaths_outside_treatment_centers": 23,
@@ -1927,11 +1925,11 @@
    "source_id": "inrb-sitrep-122-2026-09-13",
    "validated_as_suspect": 351,
    "validated_suspect_share": 0.1786,
-   "verified_same_day_share": 0.8987
+   "verified_24h_share": 0.8987
   },
   {
    "alerts_reported": 2022,
-   "alerts_verified_same_day": 1568,
+   "alerts_verified_24h": 1568,
    "data_as_of": "2026-09-14",
    "deaths_in_treatment_centers": 9,
    "deaths_outside_treatment_centers": 26,
@@ -1943,11 +1941,11 @@
    "source_id": "inrb-sitrep-123-2026-09-14",
    "validated_as_suspect": 413,
    "validated_suspect_share": 0.2043,
-   "verified_same_day_share": 0.7755
+   "verified_24h_share": 0.7755
   },
   {
    "alerts_reported": 2590,
-   "alerts_verified_same_day": 1963,
+   "alerts_verified_24h": 1963,
    "data_as_of": "2026-09-15",
    "deaths_in_treatment_centers": 16,
    "deaths_outside_treatment_centers": 16,
@@ -1959,11 +1957,11 @@
    "source_id": "inrb-sitrep-124-2026-09-15",
    "validated_as_suspect": 423,
    "validated_suspect_share": 0.1633,
-   "verified_same_day_share": 0.7579
+   "verified_24h_share": 0.7579
   },
   {
    "alerts_reported": 2222,
-   "alerts_verified_same_day": 1922,
+   "alerts_verified_24h": 1922,
    "data_as_of": "2026-09-16",
    "deaths_in_treatment_centers": 10,
    "deaths_outside_treatment_centers": 18,
@@ -1975,11 +1973,11 @@
    "source_id": "inrb-sitrep-125-2026-09-16",
    "validated_as_suspect": 417,
    "validated_suspect_share": 0.1877,
-   "verified_same_day_share": 0.865
+   "verified_24h_share": 0.865
   },
   {
    "alerts_reported": 2819,
-   "alerts_verified_same_day": 2507,
+   "alerts_verified_24h": 2507,
    "data_as_of": "2026-09-17",
    "deaths_in_treatment_centers": 18,
    "deaths_outside_treatment_centers": 16,
@@ -1991,11 +1989,11 @@
    "source_id": "inrb-sitrep-126-2026-09-17",
    "validated_as_suspect": 1329,
    "validated_suspect_share": 0.4714,
-   "verified_same_day_share": 0.8893
+   "verified_24h_share": 0.8893
   },
   {
    "alerts_reported": 1852,
-   "alerts_verified_same_day": 1447,
+   "alerts_verified_24h": 1447,
    "data_as_of": "2026-09-18",
    "deaths_in_treatment_centers": 12,
    "deaths_outside_treatment_centers": 25,
@@ -2007,11 +2005,11 @@
    "source_id": "inrb-sitrep-127-2026-09-18",
    "validated_as_suspect": 360,
    "validated_suspect_share": 0.1944,
-   "verified_same_day_share": 0.7813
+   "verified_24h_share": 0.7813
   },
   {
    "alerts_reported": 2399,
-   "alerts_verified_same_day": 2132,
+   "alerts_verified_24h": 2132,
    "data_as_of": "2026-09-19",
    "deaths_in_treatment_centers": 10,
    "deaths_outside_treatment_centers": 13,
@@ -2023,11 +2021,11 @@
    "source_id": "inrb-sitrep-128-2026-09-19",
    "validated_as_suspect": 427,
    "validated_suspect_share": 0.178,
-   "verified_same_day_share": 0.8887
+   "verified_24h_share": 0.8887
   },
   {
    "alerts_reported": 1764,
-   "alerts_verified_same_day": 1746,
+   "alerts_verified_24h": 1746,
    "data_as_of": "2026-09-20",
    "deaths_in_treatment_centers": 11,
    "deaths_outside_treatment_centers": 22,
@@ -2039,11 +2037,11 @@
    "source_id": "inrb-sitrep-129-2026-09-20",
    "validated_as_suspect": 318,
    "validated_suspect_share": 0.1803,
-   "verified_same_day_share": 0.9898
+   "verified_24h_share": 0.9898
   },
   {
    "alerts_reported": 1898,
-   "alerts_verified_same_day": 1872,
+   "alerts_verified_24h": 1872,
    "data_as_of": "2026-09-21",
    "deaths_in_treatment_centers": 13,
    "deaths_outside_treatment_centers": 14,
@@ -2055,11 +2053,11 @@
    "source_id": "inrb-sitrep-130-2026-09-21",
    "validated_as_suspect": 359,
    "validated_suspect_share": 0.1891,
-   "verified_same_day_share": 0.9863
+   "verified_24h_share": 0.9863
   },
   {
    "alerts_reported": 2806,
-   "alerts_verified_same_day": 2687,
+   "alerts_verified_24h": 2687,
    "data_as_of": "2026-09-22",
    "deaths_in_treatment_centers": 7,
    "deaths_outside_treatment_centers": 13,
@@ -2071,11 +2069,11 @@
    "source_id": "inrb-sitrep-131-2026-09-22",
    "validated_as_suspect": 449,
    "validated_suspect_share": 0.16,
-   "verified_same_day_share": 0.9576
+   "verified_24h_share": 0.9576
   },
   {
    "alerts_reported": 2173,
-   "alerts_verified_same_day": 2133,
+   "alerts_verified_24h": 2133,
    "data_as_of": "2026-09-23",
    "deaths_in_treatment_centers": 9,
    "deaths_outside_treatment_centers": 11,
@@ -2087,11 +2085,11 @@
    "source_id": "inrb-sitrep-132-2026-09-23",
    "validated_as_suspect": 353,
    "validated_suspect_share": 0.1624,
-   "verified_same_day_share": 0.9816
+   "verified_24h_share": 0.9816
   },
   {
    "alerts_reported": 1877,
-   "alerts_verified_same_day": 1851,
+   "alerts_verified_24h": 1851,
    "data_as_of": "2026-09-24",
    "deaths_in_treatment_centers": 11,
    "deaths_outside_treatment_centers": 23,
@@ -2103,11 +2101,11 @@
    "source_id": "inrb-sitrep-133-2026-09-24",
    "validated_as_suspect": 300,
    "validated_suspect_share": 0.1598,
-   "verified_same_day_share": 0.9861
+   "verified_24h_share": 0.9861
   },
   {
    "alerts_reported": 1924,
-   "alerts_verified_same_day": 1892,
+   "alerts_verified_24h": 1892,
    "data_as_of": "2026-09-25",
    "deaths_in_treatment_centers": 9,
    "deaths_outside_treatment_centers": 10,
@@ -2119,11 +2117,11 @@
    "source_id": "inrb-sitrep-134-2026-09-25",
    "validated_as_suspect": 321,
    "validated_suspect_share": 0.1668,
-   "verified_same_day_share": 0.9834
+   "verified_24h_share": 0.9834
   },
   {
    "alerts_reported": 2340,
-   "alerts_verified_same_day": 2084,
+   "alerts_verified_24h": 2084,
    "data_as_of": "2026-09-26",
    "deaths_in_treatment_centers": 15,
    "deaths_outside_treatment_centers": 34,
@@ -2135,11 +2133,11 @@
    "source_id": "inrb-sitrep-135-2026-09-26",
    "validated_as_suspect": 355,
    "validated_suspect_share": 0.1517,
-   "verified_same_day_share": 0.8906
+   "verified_24h_share": 0.8906
   },
   {
    "alerts_reported": 1812,
-   "alerts_verified_same_day": 1779,
+   "alerts_verified_24h": 1779,
    "data_as_of": "2026-09-27",
    "deaths_in_treatment_centers": 5,
    "deaths_outside_treatment_centers": 18,
@@ -2151,11 +2149,11 @@
    "source_id": "inrb-sitrep-136-2026-09-27",
    "validated_as_suspect": 283,
    "validated_suspect_share": 0.1562,
-   "verified_same_day_share": 0.9818
+   "verified_24h_share": 0.9818
   },
   {
    "alerts_reported": 2621,
-   "alerts_verified_same_day": 2539,
+   "alerts_verified_24h": 2539,
    "data_as_of": "2026-09-28",
    "deaths_in_treatment_centers": 13,
    "deaths_outside_treatment_centers": 17,
@@ -2167,11 +2165,11 @@
    "source_id": "inrb-sitrep-137-2026-09-28",
    "validated_as_suspect": 420,
    "validated_suspect_share": 0.1602,
-   "verified_same_day_share": 0.9687
+   "verified_24h_share": 0.9687
   },
   {
    "alerts_reported": 1971,
-   "alerts_verified_same_day": 1971,
+   "alerts_verified_24h": 1971,
    "data_as_of": "2026-09-29",
    "deaths_in_treatment_centers": 6,
    "deaths_outside_treatment_centers": 22,
@@ -2183,11 +2181,11 @@
    "source_id": "inrb-sitrep-138-2026-09-29",
    "validated_as_suspect": 347,
    "validated_suspect_share": 0.1761,
-   "verified_same_day_share": 1.0
+   "verified_24h_share": 1.0
   },
   {
    "alerts_reported": 2688,
-   "alerts_verified_same_day": 1556,
+   "alerts_verified_24h": 1556,
    "data_as_of": "2026-09-30",
    "deaths_in_treatment_centers": 8,
    "deaths_outside_treatment_centers": 28,
@@ -2199,11 +2197,11 @@
    "source_id": "inrb-sitrep-139-2026-09-30",
    "validated_as_suspect": 425,
    "validated_suspect_share": 0.1581,
-   "verified_same_day_share": 0.5789
+   "verified_24h_share": 0.5789
   },
   {
    "alerts_reported": 2441,
-   "alerts_verified_same_day": 2393,
+   "alerts_verified_24h": 2393,
    "data_as_of": "2026-10-01",
    "deaths_in_treatment_centers": 5,
    "deaths_outside_treatment_centers": 19,
@@ -2215,11 +2213,11 @@
    "source_id": "inrb-sitrep-140-2026-10-01",
    "validated_as_suspect": 514,
    "validated_suspect_share": 0.2106,
-   "verified_same_day_share": 0.9803
+   "verified_24h_share": 0.9803
   },
   {
    "alerts_reported": 2493,
-   "alerts_verified_same_day": 2492,
+   "alerts_verified_24h": 2492,
    "data_as_of": "2026-10-02",
    "deaths_in_treatment_centers": 16,
    "deaths_outside_treatment_centers": 22,
@@ -2231,11 +2229,11 @@
    "source_id": "inrb-sitrep-141-2026-10-02",
    "validated_as_suspect": 405,
    "validated_suspect_share": 0.1625,
-   "verified_same_day_share": 0.9996
+   "verified_24h_share": 0.9996
   },
   {
    "alerts_reported": 2800,
-   "alerts_verified_same_day": 2800,
+   "alerts_verified_24h": 2800,
    "data_as_of": "2026-10-03",
    "deaths_in_treatment_centers": 15,
    "deaths_outside_treatment_centers": 19,
@@ -2247,11 +2245,11 @@
    "source_id": "inrb-sitrep-142-2026-10-03",
    "validated_as_suspect": 490,
    "validated_suspect_share": 0.175,
-   "verified_same_day_share": 1.0
+   "verified_24h_share": 1.0
   },
   {
    "alerts_reported": 1991,
-   "alerts_verified_same_day": 1991,
+   "alerts_verified_24h": 1991,
    "data_as_of": "2026-10-04",
    "deaths_in_treatment_centers": 11,
    "deaths_outside_treatment_centers": 23,
@@ -2263,11 +2261,11 @@
    "source_id": "inrb-sitrep-143-2026-10-04",
    "validated_as_suspect": 256,
    "validated_suspect_share": 0.1286,
-   "verified_same_day_share": 1.0
+   "verified_24h_share": 1.0
   },
   {
    "alerts_reported": 3093,
-   "alerts_verified_same_day": 3093,
+   "alerts_verified_24h": 3093,
    "data_as_of": "2026-10-05",
    "deaths_in_treatment_centers": 10,
    "deaths_outside_treatment_centers": 20,
@@ -2279,11 +2277,11 @@
    "source_id": "inrb-sitrep-144-2026-10-05",
    "validated_as_suspect": 498,
    "validated_suspect_share": 0.161,
-   "verified_same_day_share": 1.0
+   "verified_24h_share": 1.0
   },
   {
    "alerts_reported": 3035,
-   "alerts_verified_same_day": 3035,
+   "alerts_verified_24h": 3035,
    "data_as_of": "2026-10-06",
    "deaths_in_treatment_centers": 10,
    "deaths_outside_treatment_centers": 17,
@@ -2295,11 +2293,11 @@
    "source_id": "inrb-sitrep-145-2026-10-06",
    "validated_as_suspect": 494,
    "validated_suspect_share": 0.1628,
-   "verified_same_day_share": 1.0
+   "verified_24h_share": 1.0
   },
   {
    "alerts_reported": 3197,
-   "alerts_verified_same_day": 3197,
+   "alerts_verified_24h": 3197,
    "data_as_of": "2026-10-07",
    "deaths_in_treatment_centers": 11,
    "deaths_outside_treatment_centers": 26,
@@ -2311,11 +2309,11 @@
    "source_id": "inrb-sitrep-146-2026-10-07",
    "validated_as_suspect": 506,
    "validated_suspect_share": 0.1583,
-   "verified_same_day_share": 1.0
+   "verified_24h_share": 1.0
   },
   {
    "alerts_reported": 1722,
-   "alerts_verified_same_day": 1722,
+   "alerts_verified_24h": 1722,
    "data_as_of": "2026-10-08",
    "deaths_in_treatment_centers": 19,
    "deaths_outside_treatment_centers": 14,
@@ -2327,11 +2325,11 @@
    "source_id": "inrb-sitrep-147-2026-10-08",
    "validated_as_suspect": 270,
    "validated_suspect_share": 0.1568,
-   "verified_same_day_share": 1.0
+   "verified_24h_share": 1.0
   },
   {
    "alerts_reported": 3149,
-   "alerts_verified_same_day": 3059,
+   "alerts_verified_24h": 3059,
    "data_as_of": "2026-10-09",
    "deaths_in_treatment_centers": 10,
    "deaths_outside_treatment_centers": 30,
@@ -2343,11 +2341,11 @@
    "source_id": "inrb-sitrep-148-2026-10-09",
    "validated_as_suspect": 473,
    "validated_suspect_share": 0.1502,
-   "verified_same_day_share": 0.9714
+   "verified_24h_share": 0.9714
   },
   {
    "alerts_reported": 1713,
-   "alerts_verified_same_day": 1713,
+   "alerts_verified_24h": 1713,
    "data_as_of": "2026-10-10",
    "deaths_in_treatment_centers": 8,
    "deaths_outside_treatment_centers": 13,
@@ -2359,11 +2357,11 @@
    "source_id": "inrb-sitrep-149-2026-10-10",
    "validated_as_suspect": 310,
    "validated_suspect_share": 0.181,
-   "verified_same_day_share": 1.0
+   "verified_24h_share": 1.0
   },
   {
    "alerts_reported": 2503,
-   "alerts_verified_same_day": 2503,
+   "alerts_verified_24h": 2503,
    "data_as_of": "2026-10-11",
    "deaths_in_treatment_centers": 8,
    "deaths_outside_treatment_centers": 37,
@@ -2375,11 +2373,11 @@
    "source_id": "inrb-sitrep-150-2026-10-11",
    "validated_as_suspect": 334,
    "validated_suspect_share": 0.1334,
-   "verified_same_day_share": 1.0
+   "verified_24h_share": 1.0
   },
   {
    "alerts_reported": 3100,
-   "alerts_verified_same_day": 3047,
+   "alerts_verified_24h": 3047,
    "data_as_of": "2026-10-12",
    "deaths_in_treatment_centers": 11,
    "deaths_outside_treatment_centers": 18,
@@ -2391,11 +2389,11 @@
    "source_id": "inrb-sitrep-151-2026-10-12",
    "validated_as_suspect": 522,
    "validated_suspect_share": 0.1684,
-   "verified_same_day_share": 0.9829
+   "verified_24h_share": 0.9829
   },
   {
    "alerts_reported": 3140,
-   "alerts_verified_same_day": 3080,
+   "alerts_verified_24h": 3080,
    "data_as_of": "2026-10-13",
    "deaths_in_treatment_centers": 11,
    "deaths_outside_treatment_centers": 20,
@@ -2407,11 +2405,11 @@
    "source_id": "inrb-sitrep-152-2026-10-13",
    "validated_as_suspect": 513,
    "validated_suspect_share": 0.1634,
-   "verified_same_day_share": 0.9809
+   "verified_24h_share": 0.9809
   },
   {
    "alerts_reported": 4048,
-   "alerts_verified_same_day": 3988,
+   "alerts_verified_24h": 3988,
    "data_as_of": "2026-10-14",
    "deaths_in_treatment_centers": 15,
    "deaths_outside_treatment_centers": 22,
@@ -2423,11 +2421,11 @@
    "source_id": "inrb-sitrep-153-2026-10-14",
    "validated_as_suspect": 612,
    "validated_suspect_share": 0.1512,
-   "verified_same_day_share": 0.9852
+   "verified_24h_share": 0.9852
   },
   {
    "alerts_reported": 3779,
-   "alerts_verified_same_day": 3779,
+   "alerts_verified_24h": 3779,
    "data_as_of": "2026-10-15",
    "deaths_in_treatment_centers": 14,
    "deaths_outside_treatment_centers": 18,
@@ -2439,11 +2437,11 @@
    "source_id": "inrb-sitrep-154-2026-10-15",
    "validated_as_suspect": 545,
    "validated_suspect_share": 0.1442,
-   "verified_same_day_share": 1.0
+   "verified_24h_share": 1.0
   },
   {
    "alerts_reported": 3320,
-   "alerts_verified_same_day": 3289,
+   "alerts_verified_24h": 3289,
    "data_as_of": "2026-10-16",
    "deaths_in_treatment_centers": 8,
    "deaths_outside_treatment_centers": 18,
@@ -2455,11 +2453,11 @@
    "source_id": "inrb-sitrep-155-2026-10-16",
    "validated_as_suspect": 530,
    "validated_suspect_share": 0.1596,
-   "verified_same_day_share": 0.9907
+   "verified_24h_share": 0.9907
   },
   {
    "alerts_reported": 2659,
-   "alerts_verified_same_day": 2651,
+   "alerts_verified_24h": 2651,
    "data_as_of": "2026-10-17",
    "deaths_in_treatment_centers": 16,
    "deaths_outside_treatment_centers": 9,
@@ -2471,11 +2469,11 @@
    "source_id": "inrb-sitrep-156-2026-10-17",
    "validated_as_suspect": 458,
    "validated_suspect_share": 0.1722,
-   "verified_same_day_share": 0.997
+   "verified_24h_share": 0.997
   },
   {
    "alerts_reported": 3244,
-   "alerts_verified_same_day": 3241,
+   "alerts_verified_24h": 3241,
    "data_as_of": "2026-10-18",
    "deaths_in_treatment_centers": 11,
    "deaths_outside_treatment_centers": 30,
@@ -2487,11 +2485,11 @@
    "source_id": "inrb-sitrep-157-2026-10-18",
    "validated_as_suspect": 474,
    "validated_suspect_share": 0.1461,
-   "verified_same_day_share": 0.9991
+   "verified_24h_share": 0.9991
   },
   {
    "alerts_reported": 3184,
-   "alerts_verified_same_day": 3184,
+   "alerts_verified_24h": 3184,
    "data_as_of": "2026-10-19",
    "deaths_in_treatment_centers": 15,
    "deaths_outside_treatment_centers": 29,
@@ -2503,11 +2501,11 @@
    "source_id": "inrb-sitrep-158-2026-10-19",
    "validated_as_suspect": 556,
    "validated_suspect_share": 0.1746,
-   "verified_same_day_share": 1.0
+   "verified_24h_share": 1.0
   },
   {
    "alerts_reported": 3856,
-   "alerts_verified_same_day": 3582,
+   "alerts_verified_24h": 3582,
    "data_as_of": "2026-10-20",
    "deaths_in_treatment_centers": 18,
    "deaths_outside_treatment_centers": 23,
@@ -2519,17 +2517,17 @@
    "source_id": "inrb-sitrep-159-2026-10-20",
    "validated_as_suspect": 663,
    "validated_suspect_share": 0.1719,
-   "verified_same_day_share": 0.9289
+   "verified_24h_share": 0.9289
   },
   {
    "alerts_reported": 3210,
-   "alerts_verified_same_day": null,
+   "alerts_verified_24h": null,
    "data_as_of": "2026-10-21",
    "deaths_in_treatment_centers": 18,
    "deaths_outside_treatment_centers": 23,
    "deaths_outside_treatment_centers_share": 0.561,
    "gaps": {
-    "verified_same_day_share": "verified count not printed"
+    "verified_24h_share": "verified count not printed"
    },
    "new_confirmed": 71,
    "new_confirmed_days_covered": 1,
@@ -2537,17 +2535,17 @@
    "source_id": "inrb-sitrep-160-2026-10-21",
    "validated_as_suspect": 481,
    "validated_suspect_share": 0.1498,
-   "verified_same_day_share": null
+   "verified_24h_share": null
   },
   {
    "alerts_reported": 3104,
-   "alerts_verified_same_day": null,
+   "alerts_verified_24h": null,
    "data_as_of": "2026-10-22",
    "deaths_in_treatment_centers": 18,
    "deaths_outside_treatment_centers": 12,
    "deaths_outside_treatment_centers_share": 0.4,
    "gaps": {
-    "verified_same_day_share": "verified count not printed"
+    "verified_24h_share": "verified count not printed"
    },
    "new_confirmed": 51,
    "new_confirmed_days_covered": 1,
@@ -2555,17 +2553,17 @@
    "source_id": "inrb-sitrep-161-2026-10-22",
    "validated_as_suspect": 451,
    "validated_suspect_share": 0.1453,
-   "verified_same_day_share": null
+   "verified_24h_share": null
   },
   {
    "alerts_reported": 4068,
-   "alerts_verified_same_day": null,
+   "alerts_verified_24h": null,
    "data_as_of": "2026-10-23",
    "deaths_in_treatment_centers": 15,
    "deaths_outside_treatment_centers": 31,
    "deaths_outside_treatment_centers_share": 0.6739,
    "gaps": {
-    "verified_same_day_share": "verified count not printed"
+    "verified_24h_share": "verified printed without the 24-hour basis"
    },
    "new_confirmed": 60,
    "new_confirmed_days_covered": 1,
@@ -2573,17 +2571,17 @@
    "source_id": "inrb-sitrep-162-2026-10-23",
    "validated_as_suspect": 549,
    "validated_suspect_share": 0.135,
-   "verified_same_day_share": null
+   "verified_24h_share": null
   },
   {
    "alerts_reported": 3023,
-   "alerts_verified_same_day": null,
+   "alerts_verified_24h": null,
    "data_as_of": "2026-10-24",
    "deaths_in_treatment_centers": 12,
    "deaths_outside_treatment_centers": 26,
    "deaths_outside_treatment_centers_share": 0.6842,
    "gaps": {
-    "verified_same_day_share": "verified count not printed"
+    "verified_24h_share": "verified count not printed"
    },
    "new_confirmed": 88,
    "new_confirmed_days_covered": 1,
@@ -2591,17 +2589,17 @@
    "source_id": "inrb-sitrep-163-2026-10-24",
    "validated_as_suspect": 424,
    "validated_suspect_share": 0.1403,
-   "verified_same_day_share": null
+   "verified_24h_share": null
   },
   {
    "alerts_reported": 1839,
-   "alerts_verified_same_day": null,
+   "alerts_verified_24h": null,
    "data_as_of": "2026-10-25",
    "deaths_in_treatment_centers": 6,
    "deaths_outside_treatment_centers": 40,
    "deaths_outside_treatment_centers_share": 0.8696,
    "gaps": {
-    "verified_same_day_share": "verified count not printed"
+    "verified_24h_share": "verified count not printed"
    },
    "new_confirmed": 96,
    "new_confirmed_days_covered": 1,
@@ -2609,17 +2607,17 @@
    "source_id": "inrb-sitrep-164-2026-10-25",
    "validated_as_suspect": 249,
    "validated_suspect_share": 0.1354,
-   "verified_same_day_share": null
+   "verified_24h_share": null
   },
   {
    "alerts_reported": 4203,
-   "alerts_verified_same_day": null,
+   "alerts_verified_24h": null,
    "data_as_of": "2026-10-26",
    "deaths_in_treatment_centers": 13,
    "deaths_outside_treatment_centers": 28,
    "deaths_outside_treatment_centers_share": 0.6829,
    "gaps": {
-    "verified_same_day_share": "verified count not printed"
+    "verified_24h_share": "verified count not printed"
    },
    "new_confirmed": 81,
    "new_confirmed_days_covered": 1,
@@ -2627,11 +2625,11 @@
    "source_id": "inrb-sitrep-165-2026-10-26",
    "validated_as_suspect": 581,
    "validated_suspect_share": 0.1382,
-   "verified_same_day_share": null
+   "verified_24h_share": null
   },
   {
    "alerts_reported": 3990,
-   "alerts_verified_same_day": 3724,
+   "alerts_verified_24h": 3724,
    "data_as_of": "2026-10-27",
    "deaths_in_treatment_centers": 12,
    "deaths_outside_treatment_centers": 20,
@@ -2643,11 +2641,11 @@
    "source_id": "inrb-sitrep-166-2026-10-27",
    "validated_as_suspect": 632,
    "validated_suspect_share": 0.1584,
-   "verified_same_day_share": 0.9333
+   "verified_24h_share": 0.9333
   },
   {
    "alerts_reported": 3743,
-   "alerts_verified_same_day": 3743,
+   "alerts_verified_24h": 3743,
    "data_as_of": "2026-10-28",
    "deaths_in_treatment_centers": 14,
    "deaths_outside_treatment_centers": 18,
@@ -2659,11 +2657,11 @@
    "source_id": "inrb-sitrep-167-2026-10-28",
    "validated_as_suspect": 611,
    "validated_suspect_share": 0.1632,
-   "verified_same_day_share": 1.0
+   "verified_24h_share": 1.0
   },
   {
    "alerts_reported": 2790,
-   "alerts_verified_same_day": 2773,
+   "alerts_verified_24h": 2773,
    "data_as_of": "2026-10-29",
    "deaths_in_treatment_centers": 14,
    "deaths_outside_treatment_centers": 20,
@@ -2675,11 +2673,11 @@
    "source_id": "inrb-sitrep-168-2026-10-29",
    "validated_as_suspect": 413,
    "validated_suspect_share": 0.148,
-   "verified_same_day_share": 0.9939
+   "verified_24h_share": 0.9939
   },
   {
    "alerts_reported": 3802,
-   "alerts_verified_same_day": 3802,
+   "alerts_verified_24h": 3802,
    "data_as_of": "2026-10-30",
    "deaths_in_treatment_centers": 9,
    "deaths_outside_treatment_centers": 23,
@@ -2691,11 +2689,11 @@
    "source_id": "inrb-sitrep-169-2026-10-30",
    "validated_as_suspect": 465,
    "validated_suspect_share": 0.1223,
-   "verified_same_day_share": 1.0
+   "verified_24h_share": 1.0
   },
   {
    "alerts_reported": 3246,
-   "alerts_verified_same_day": 3209,
+   "alerts_verified_24h": 3209,
    "data_as_of": "2026-10-31",
    "deaths_in_treatment_centers": 19,
    "deaths_outside_treatment_centers": 26,
@@ -2707,11 +2705,11 @@
    "source_id": "inrb-sitrep-170-2026-10-31",
    "validated_as_suspect": 506,
    "validated_suspect_share": 0.1559,
-   "verified_same_day_share": 0.9886
+   "verified_24h_share": 0.9886
   },
   {
    "alerts_reported": 2758,
-   "alerts_verified_same_day": 2755,
+   "alerts_verified_24h": 2755,
    "data_as_of": "2026-11-01",
    "deaths_in_treatment_centers": 3,
    "deaths_outside_treatment_centers": 20,
@@ -2723,11 +2721,11 @@
    "source_id": "inrb-sitrep-171-2026-11-01",
    "validated_as_suspect": 342,
    "validated_suspect_share": 0.124,
-   "verified_same_day_share": 0.9989
+   "verified_24h_share": 0.9989
   },
   {
    "alerts_reported": 3898,
-   "alerts_verified_same_day": 3898,
+   "alerts_verified_24h": 3898,
    "data_as_of": "2026-11-03",
    "deaths_in_treatment_centers": 16,
    "deaths_outside_treatment_centers": 18,
@@ -2739,11 +2737,11 @@
    "source_id": "inrb-sitrep-173-2026-11-03",
    "validated_as_suspect": 502,
    "validated_suspect_share": 0.1288,
-   "verified_same_day_share": 1.0
+   "verified_24h_share": 1.0
   },
   {
    "alerts_reported": 3972,
-   "alerts_verified_same_day": 3972,
+   "alerts_verified_24h": 3972,
    "data_as_of": "2026-11-04",
    "deaths_in_treatment_centers": 9,
    "deaths_outside_treatment_centers": 23,
@@ -2755,11 +2753,11 @@
    "source_id": "inrb-sitrep-174-2026-11-04",
    "validated_as_suspect": 539,
    "validated_suspect_share": 0.1357,
-   "verified_same_day_share": 1.0
+   "verified_24h_share": 1.0
   },
   {
    "alerts_reported": 3885,
-   "alerts_verified_same_day": 3883,
+   "alerts_verified_24h": 3883,
    "data_as_of": "2026-11-05",
    "deaths_in_treatment_centers": 15,
    "deaths_outside_treatment_centers": 22,
@@ -2771,11 +2769,11 @@
    "source_id": "inrb-sitrep-175-2026-11-05",
    "validated_as_suspect": 559,
    "validated_suspect_share": 0.1439,
-   "verified_same_day_share": 0.9995
+   "verified_24h_share": 0.9995
   },
   {
    "alerts_reported": 4176,
-   "alerts_verified_same_day": 3855,
+   "alerts_verified_24h": 3855,
    "data_as_of": "2026-11-06",
    "deaths_in_treatment_centers": 13,
    "deaths_outside_treatment_centers": 22,
@@ -2787,11 +2785,11 @@
    "source_id": "inrb-sitrep-176-2026-11-06",
    "validated_as_suspect": 506,
    "validated_suspect_share": 0.1212,
-   "verified_same_day_share": 0.9231
+   "verified_24h_share": 0.9231
   },
   {
    "alerts_reported": 3686,
-   "alerts_verified_same_day": 3686,
+   "alerts_verified_24h": 3686,
    "data_as_of": "2026-11-07",
    "deaths_in_treatment_centers": 9,
    "deaths_outside_treatment_centers": 12,
@@ -2803,11 +2801,11 @@
    "source_id": "inrb-sitrep-177-2026-11-07",
    "validated_as_suspect": 457,
    "validated_suspect_share": 0.124,
-   "verified_same_day_share": 1.0
+   "verified_24h_share": 1.0
   },
   {
    "alerts_reported": 3242,
-   "alerts_verified_same_day": 3229,
+   "alerts_verified_24h": 3229,
    "data_as_of": "2026-11-08",
    "deaths_in_treatment_centers": 9,
    "deaths_outside_treatment_centers": 22,
@@ -2819,11 +2817,11 @@
    "source_id": "inrb-sitrep-178-2026-11-08",
    "validated_as_suspect": 441,
    "validated_suspect_share": 0.136,
-   "verified_same_day_share": 0.996
+   "verified_24h_share": 0.996
   },
   {
    "alerts_reported": 4726,
-   "alerts_verified_same_day": 4699,
+   "alerts_verified_24h": 4699,
    "data_as_of": "2026-11-09",
    "deaths_in_treatment_centers": 14,
    "deaths_outside_treatment_centers": 19,
@@ -2835,11 +2833,11 @@
    "source_id": "inrb-sitrep-179-2026-11-09",
    "validated_as_suspect": 573,
    "validated_suspect_share": 0.1212,
-   "verified_same_day_share": 0.9943
+   "verified_24h_share": 0.9943
   },
   {
    "alerts_reported": 4157,
-   "alerts_verified_same_day": 4148,
+   "alerts_verified_24h": 4148,
    "data_as_of": "2026-11-10",
    "deaths_in_treatment_centers": 16,
    "deaths_outside_treatment_centers": 30,
@@ -2851,11 +2849,11 @@
    "source_id": "inrb-sitrep-180-2026-11-10",
    "validated_as_suspect": 563,
    "validated_suspect_share": 0.1354,
-   "verified_same_day_share": 0.9978
+   "verified_24h_share": 0.9978
   },
   {
    "alerts_reported": 4429,
-   "alerts_verified_same_day": 4413,
+   "alerts_verified_24h": 4413,
    "data_as_of": "2026-11-11",
    "deaths_in_treatment_centers": 10,
    "deaths_outside_treatment_centers": 28,
@@ -2867,11 +2865,11 @@
    "source_id": "inrb-sitrep-181-2026-11-11",
    "validated_as_suspect": 525,
    "validated_suspect_share": 0.1185,
-   "verified_same_day_share": 0.9964
+   "verified_24h_share": 0.9964
   },
   {
    "alerts_reported": 2390,
-   "alerts_verified_same_day": 2390,
+   "alerts_verified_24h": 2390,
    "data_as_of": "2026-11-12",
    "deaths_in_treatment_centers": 15,
    "deaths_outside_treatment_centers": 19,
@@ -2883,11 +2881,11 @@
    "source_id": "inrb-sitrep-182-2026-11-12",
    "validated_as_suspect": 349,
    "validated_suspect_share": 0.146,
-   "verified_same_day_share": 1.0
+   "verified_24h_share": 1.0
   },
   {
    "alerts_reported": 4384,
-   "alerts_verified_same_day": 4384,
+   "alerts_verified_24h": 4384,
    "data_as_of": "2026-11-13",
    "deaths_in_treatment_centers": 13,
    "deaths_outside_treatment_centers": 14,
@@ -2899,11 +2897,11 @@
    "source_id": "inrb-sitrep-183-2026-11-13",
    "validated_as_suspect": 612,
    "validated_suspect_share": 0.1396,
-   "verified_same_day_share": 1.0
+   "verified_24h_share": 1.0
   },
   {
    "alerts_reported": 4108,
-   "alerts_verified_same_day": 4108,
+   "alerts_verified_24h": 4108,
    "data_as_of": "2026-11-14",
    "deaths_in_treatment_centers": 22,
    "deaths_outside_treatment_centers": 14,
@@ -2915,11 +2913,11 @@
    "source_id": "inrb-sitrep-184-2026-11-14",
    "validated_as_suspect": 394,
    "validated_suspect_share": 0.0959,
-   "verified_same_day_share": 1.0
+   "verified_24h_share": 1.0
   },
   {
    "alerts_reported": 2755,
-   "alerts_verified_same_day": 2755,
+   "alerts_verified_24h": 2755,
    "data_as_of": "2026-11-15",
    "deaths_in_treatment_centers": 7,
    "deaths_outside_treatment_centers": 18,
@@ -2931,11 +2929,11 @@
    "source_id": "inrb-sitrep-185-2026-11-15",
    "validated_as_suspect": 368,
    "validated_suspect_share": 0.1336,
-   "verified_same_day_share": 1.0
+   "verified_24h_share": 1.0
   },
   {
    "alerts_reported": 4232,
-   "alerts_verified_same_day": 4232,
+   "alerts_verified_24h": 4232,
    "data_as_of": "2026-11-16",
    "deaths_in_treatment_centers": 19,
    "deaths_outside_treatment_centers": 20,
@@ -2947,11 +2945,11 @@
    "source_id": "inrb-sitrep-186-2026-11-16",
    "validated_as_suspect": 529,
    "validated_suspect_share": 0.125,
-   "verified_same_day_share": 1.0
+   "verified_24h_share": 1.0
   },
   {
    "alerts_reported": 4258,
-   "alerts_verified_same_day": 4258,
+   "alerts_verified_24h": 4258,
    "data_as_of": "2026-11-17",
    "deaths_in_treatment_centers": 14,
    "deaths_outside_treatment_centers": 34,
@@ -2963,11 +2961,11 @@
    "source_id": "inrb-sitrep-187-2026-11-17",
    "validated_as_suspect": 444,
    "validated_suspect_share": 0.1043,
-   "verified_same_day_share": 1.0
+   "verified_24h_share": 1.0
   },
   {
    "alerts_reported": 4495,
-   "alerts_verified_same_day": 4495,
+   "alerts_verified_24h": 4495,
    "data_as_of": "2026-11-18",
    "deaths_in_treatment_centers": 13,
    "deaths_outside_treatment_centers": 24,
@@ -2979,11 +2977,11 @@
    "source_id": "inrb-sitrep-188-2026-11-18",
    "validated_as_suspect": 527,
    "validated_suspect_share": 0.1172,
-   "verified_same_day_share": 1.0
+   "verified_24h_share": 1.0
   },
   {
    "alerts_reported": 4565,
-   "alerts_verified_same_day": 4565,
+   "alerts_verified_24h": 4565,
    "data_as_of": "2026-11-19",
    "deaths_in_treatment_centers": 15,
    "deaths_outside_treatment_centers": 22,
@@ -2995,11 +2993,11 @@
    "source_id": "inrb-sitrep-189-2026-11-19",
    "validated_as_suspect": 518,
    "validated_suspect_share": 0.1135,
-   "verified_same_day_share": 1.0
+   "verified_24h_share": 1.0
   },
   {
    "alerts_reported": 4604,
-   "alerts_verified_same_day": 4604,
+   "alerts_verified_24h": 4604,
    "data_as_of": "2026-11-20",
    "deaths_in_treatment_centers": 6,
    "deaths_outside_treatment_centers": 17,
@@ -3011,11 +3009,11 @@
    "source_id": "inrb-sitrep-190-2026-11-20",
    "validated_as_suspect": 573,
    "validated_suspect_share": 0.1245,
-   "verified_same_day_share": 1.0
+   "verified_24h_share": 1.0
   },
   {
    "alerts_reported": 2931,
-   "alerts_verified_same_day": 2931,
+   "alerts_verified_24h": 2931,
    "data_as_of": "2026-11-21",
    "deaths_in_treatment_centers": 12,
    "deaths_outside_treatment_centers": 23,
@@ -3027,11 +3025,11 @@
    "source_id": "inrb-sitrep-191-2026-11-21",
    "validated_as_suspect": 360,
    "validated_suspect_share": 0.1228,
-   "verified_same_day_share": 1.0
+   "verified_24h_share": 1.0
   },
   {
    "alerts_reported": 3580,
-   "alerts_verified_same_day": 3580,
+   "alerts_verified_24h": 3580,
    "data_as_of": "2026-11-22",
    "deaths_in_treatment_centers": 4,
    "deaths_outside_treatment_centers": 18,
@@ -3043,11 +3041,11 @@
    "source_id": "inrb-sitrep-192-2026-11-22",
    "validated_as_suspect": 433,
    "validated_suspect_share": 0.1209,
-   "verified_same_day_share": 1.0
+   "verified_24h_share": 1.0
   },
   {
    "alerts_reported": 4739,
-   "alerts_verified_same_day": 4739,
+   "alerts_verified_24h": 4739,
    "data_as_of": "2026-11-23",
    "deaths_in_treatment_centers": 13,
    "deaths_outside_treatment_centers": 22,
@@ -3059,11 +3057,11 @@
    "source_id": "inrb-sitrep-193-2026-11-23",
    "validated_as_suspect": 562,
    "validated_suspect_share": 0.1186,
-   "verified_same_day_share": 1.0
+   "verified_24h_share": 1.0
   },
   {
    "alerts_reported": 3629,
-   "alerts_verified_same_day": 3629,
+   "alerts_verified_24h": 3629,
    "data_as_of": "2026-11-24",
    "deaths_in_treatment_centers": 19,
    "deaths_outside_treatment_centers": 18,
@@ -3075,11 +3073,11 @@
    "source_id": "inrb-sitrep-194-2026-11-24",
    "validated_as_suspect": 446,
    "validated_suspect_share": 0.1229,
-   "verified_same_day_share": 1.0
+   "verified_24h_share": 1.0
   },
   {
    "alerts_reported": 4844,
-   "alerts_verified_same_day": 4844,
+   "alerts_verified_24h": 4844,
    "data_as_of": "2026-11-25",
    "deaths_in_treatment_centers": 14,
    "deaths_outside_treatment_centers": 25,
@@ -3091,11 +3089,11 @@
    "source_id": "inrb-sitrep-195-2026-11-25",
    "validated_as_suspect": 489,
    "validated_suspect_share": 0.1009,
-   "verified_same_day_share": 1.0
+   "verified_24h_share": 1.0
   },
   {
    "alerts_reported": 5004,
-   "alerts_verified_same_day": 5004,
+   "alerts_verified_24h": 5004,
    "data_as_of": "2026-11-26",
    "deaths_in_treatment_centers": 10,
    "deaths_outside_treatment_centers": 25,
@@ -3107,11 +3105,11 @@
    "source_id": "inrb-sitrep-196-2026-11-26",
    "validated_as_suspect": 518,
    "validated_suspect_share": 0.1035,
-   "verified_same_day_share": 1.0
+   "verified_24h_share": 1.0
   },
   {
    "alerts_reported": 4879,
-   "alerts_verified_same_day": 4879,
+   "alerts_verified_24h": 4879,
    "data_as_of": "2026-11-27",
    "deaths_in_treatment_centers": 15,
    "deaths_outside_treatment_centers": 32,
@@ -3123,11 +3121,11 @@
    "source_id": "inrb-sitrep-197-2026-11-27",
    "validated_as_suspect": 529,
    "validated_suspect_share": 0.1084,
-   "verified_same_day_share": 1.0
+   "verified_24h_share": 1.0
   },
   {
    "alerts_reported": 2380,
-   "alerts_verified_same_day": 2380,
+   "alerts_verified_24h": 2380,
    "data_as_of": "2026-11-28",
    "deaths_in_treatment_centers": 10,
    "deaths_outside_treatment_centers": 21,
@@ -3139,11 +3137,11 @@
    "source_id": "inrb-sitrep-198-2026-11-28",
    "validated_as_suspect": 263,
    "validated_suspect_share": 0.1105,
-   "verified_same_day_share": 1.0
+   "verified_24h_share": 1.0
   },
   {
    "alerts_reported": 3492,
-   "alerts_verified_same_day": 3492,
+   "alerts_verified_24h": 3492,
    "data_as_of": "2026-11-29",
    "deaths_in_treatment_centers": 12,
    "deaths_outside_treatment_centers": 14,
@@ -3155,11 +3153,11 @@
    "source_id": "inrb-sitrep-199-2026-11-29",
    "validated_as_suspect": 342,
    "validated_suspect_share": 0.0979,
-   "verified_same_day_share": 1.0
+   "verified_24h_share": 1.0
   },
   {
    "alerts_reported": 5323,
-   "alerts_verified_same_day": 5323,
+   "alerts_verified_24h": 5323,
    "data_as_of": "2026-11-30",
    "deaths_in_treatment_centers": 14,
    "deaths_outside_treatment_centers": 26,
@@ -3171,11 +3169,11 @@
    "source_id": "inrb-sitrep-200-2026-11-30",
    "validated_as_suspect": 557,
    "validated_suspect_share": 0.1046,
-   "verified_same_day_share": 1.0
+   "verified_24h_share": 1.0
   },
   {
    "alerts_reported": 5347,
-   "alerts_verified_same_day": 5347,
+   "alerts_verified_24h": 5347,
    "data_as_of": "2026-12-01",
    "deaths_in_treatment_centers": 15,
    "deaths_outside_treatment_centers": 25,
@@ -3187,11 +3185,11 @@
    "source_id": "inrb-sitrep-201-2026-12-01",
    "validated_as_suspect": 531,
    "validated_suspect_share": 0.0993,
-   "verified_same_day_share": 1.0
+   "verified_24h_share": 1.0
   },
   {
    "alerts_reported": 5728,
-   "alerts_verified_same_day": 5728,
+   "alerts_verified_24h": 5728,
    "data_as_of": "2026-12-02",
    "deaths_in_treatment_centers": 20,
    "deaths_outside_treatment_centers": 27,
@@ -3203,11 +3201,11 @@
    "source_id": "inrb-sitrep-202-2026-12-02",
    "validated_as_suspect": 540,
    "validated_suspect_share": 0.0943,
-   "verified_same_day_share": 1.0
+   "verified_24h_share": 1.0
   },
   {
    "alerts_reported": 4487,
-   "alerts_verified_same_day": 4487,
+   "alerts_verified_24h": 4487,
    "data_as_of": "2026-12-03",
    "deaths_in_treatment_centers": 19,
    "deaths_outside_treatment_centers": 30,
@@ -3219,7 +3217,7 @@
    "source_id": "inrb-sitrep-203-2026-12-03",
    "validated_as_suspect": 449,
    "validated_suspect_share": 0.1001,
-   "verified_same_day_share": 1.0
+   "verified_24h_share": 1.0
   }
  ],
  "latest_sitrep": 203,
@@ -3234,31 +3232,31 @@
     "deaths_outside_treatment_centers_share": 0,
     "new_confirmed": 0,
     "validated_suspect_share": 0,
-    "verified_same_day_share": 0
+    "verified_24h_share": 0
    },
    "month": "2026-05",
    "new_confirmed_per_day": null,
    "partial": false,
    "validated_suspect_share": null,
-   "verified_same_day_share": null
+   "verified_24h_share": null
   },
   {
-   "alerts_per_day": 770.9,
+   "alerts_per_day": 725.0,
    "closes_on": "2026-06-30",
    "deaths_outside_treatment_centers_share": null,
    "editions": 27,
    "editions_with": {
-    "alerts_reported": 23,
+    "alerts_reported": 26,
     "deaths_outside_treatment_centers_share": 0,
     "new_confirmed": 18,
     "validated_suspect_share": 0,
-    "verified_same_day_share": 0
+    "verified_24h_share": 0
    },
    "month": "2026-06",
    "new_confirmed_per_day": 38.8,
    "partial": false,
    "validated_suspect_share": null,
-   "verified_same_day_share": null
+   "verified_24h_share": null
   },
   {
    "alerts_per_day": 1279.6,
@@ -3270,31 +3268,31 @@
     "deaths_outside_treatment_centers_share": 0,
     "new_confirmed": 29,
     "validated_suspect_share": 0,
-    "verified_same_day_share": 0
+    "verified_24h_share": 0
    },
    "month": "2026-07",
    "new_confirmed_per_day": 63.1,
    "partial": false,
    "validated_suspect_share": null,
-   "verified_same_day_share": null
+   "verified_24h_share": null
   },
   {
-   "alerts_per_day": 1655.2,
+   "alerts_per_day": 1625.9,
    "closes_on": "2026-08-31",
    "deaths_outside_treatment_centers_share": 0.6133,
    "editions": 30,
    "editions_with": {
-    "alerts_reported": 27,
+    "alerts_reported": 29,
     "deaths_outside_treatment_centers_share": 22,
     "new_confirmed": 30,
-    "validated_suspect_share": 22,
-    "verified_same_day_share": 22
+    "validated_suspect_share": 23,
+    "verified_24h_share": 23
    },
    "month": "2026-08",
    "new_confirmed_per_day": 81.1,
    "partial": false,
-   "validated_suspect_share": 0.1999,
-   "verified_same_day_share": 0.8821
+   "validated_suspect_share": 0.2045,
+   "verified_24h_share": 0.886
   },
   {
    "alerts_per_day": 2092.4,
@@ -3306,13 +3304,13 @@
     "deaths_outside_treatment_centers_share": 30,
     "new_confirmed": 30,
     "validated_suspect_share": 30,
-    "verified_same_day_share": 30
+    "verified_24h_share": 30
    },
    "month": "2026-09",
    "new_confirmed_per_day": 70.5,
    "partial": false,
    "validated_suspect_share": 0.1919,
-   "verified_same_day_share": 0.8798
+   "verified_24h_share": 0.8798
   },
   {
    "alerts_per_day": 3080.2,
@@ -3324,13 +3322,13 @@
     "deaths_outside_treatment_centers_share": 31,
     "new_confirmed": 31,
     "validated_suspect_share": 31,
-    "verified_same_day_share": 25
+    "verified_24h_share": 25
    },
    "month": "2026-10",
    "new_confirmed_per_day": 70.2,
    "partial": false,
    "validated_suspect_share": 0.1548,
-   "verified_same_day_share": 0.9875
+   "verified_24h_share": 0.9875
   },
   {
    "alerts_per_day": 3983.5,
@@ -3342,13 +3340,13 @@
     "deaths_outside_treatment_centers_share": 29,
     "new_confirmed": 29,
     "validated_suspect_share": 29,
-    "verified_same_day_share": 29
+    "verified_24h_share": 29
    },
    "month": "2026-11",
    "new_confirmed_per_day": 65.0,
    "partial": false,
    "validated_suspect_share": 0.1196,
-   "verified_same_day_share": 0.9966
+   "verified_24h_share": 0.9966
   },
   {
    "alerts_per_day": 5187.3,
@@ -3360,13 +3358,13 @@
     "deaths_outside_treatment_centers_share": 3,
     "new_confirmed": 3,
     "validated_suspect_share": 3,
-    "verified_same_day_share": 3
+    "verified_24h_share": 3
    },
    "month": "2026-12",
    "new_confirmed_per_day": 63.7,
    "partial": true,
    "validated_suspect_share": 0.0977,
-   "verified_same_day_share": 1.0
+   "verified_24h_share": 1.0
   }
  ],
  "schema_version": "detection-reach/v1",

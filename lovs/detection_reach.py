@@ -4,23 +4,29 @@
 Per edition and per month: alerts recorded per day, the share of alerts printed as verified
 within 24 hours, the share validated as suspected cases, the share of confirmed deaths outside
 treatment centers, and new confirmed cases per day covered. These describe how far the
-response's detection reaches; they are not measures of speed, because no edition prints the
-time from symptom onset to isolation.
+response's detection reaches. None of them measures how long anything took: no edition prints
+the time from symptom onset to isolation.
 
 Rules:
   * values are as printed in the reviewed promotion; nothing is imputed;
   * a share is computed only when both of its parts are printed in the same edition, and an
-    edition that cannot carry a value records why (never a silent skip);
+    edition that cannot carry a value records why, from GAP_REASONS (never a silent skip);
+  * the alerts recorded are the alert table's `alerts_reported`, or `alerts_received` where an
+    edition names the same column that way (the record computes SitRep 82's rate over "alerts
+    received", 876 of 1335, and stores those 1335 as `alerts_reported`), or, before the alert
+    table had its own block (SitReps 19 to 21), the Total row of `alerts_24h`;
+  * an edition whose alert table carries a recorded source conflict is declared in
+    ALERT_TABLE_CONFLICTS and carries no alert share;
   * monthly shares are pooled (sum of numerators over sum of denominators), not averaged;
-  * a new-confirmed count reconciled from a cumulative difference across a gap is spread over
-    the days it covers; only a movement basis that opens with RECONCILED_BASIS does this,
-    because bases are free text and some mention the phrase to deny it (SitRep 173);
   * one row per data date: a later SitRep on the same data date wins, as in
     lovs/sitrep_overlays.py, and the row names the earlier edition;
+  * the days a new-confirmed count covers are declared, never read from prose: an edition that
+    follows a gap in data dates must be in REVIEWED_GAP_EDITIONS with the days its count covers,
+    or the build stops; more than one day is allowed only for a count whose movement basis says
+    it was reconciled from the cumulative difference;
   * an artifact built for a date holds no edition dated after it;
-  * laboratory positivity is excluded: the national positive count equals the day's new
-    confirmed cases by construction, and its denominator is often unreconciled;
-  * only numbers and the fixed text in this module reach the artifact.
+  * laboratory positivity is excluded (see CAVEATS);
+  * only numbers, source ids of a fixed form and the fixed text in this module reach the artifact.
 
 The artifact is built up to the released snapshot's data date (data_as_of in
 data/live-bdbv-2026-output.json), so it always matches the release it ships with.
@@ -35,6 +41,7 @@ import datetime as dt
 import json
 import os
 import pathlib
+import re
 import sys
 import tempfile
 from typing import Any, Iterable, Mapping
@@ -47,18 +54,33 @@ SNAPSHOT_PATH = REPO_ROOT / "data" / "live-bdbv-2026-output.json"
 SCHEMA_VERSION = "detection-reach/v1"
 
 RECONCILED_BASIS = "reconciled from the cumulative difference"
-SHARES = ("verified_same_day_share", "validated_suspect_share", "deaths_outside_treatment_centers_share")
+SOURCE_ID = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
+
+# SitReps that follow a gap in data dates, with the days their new-confirmed count covers,
+# each read from the edition's movement basis. Gaps at 30, 44, 46 and 77 carry 24-hour counts
+# (no basis is promoted); 86's count is reconciled from the cumulative difference across two
+# days; 173 says its "daily values are not cumulative differences from SR171".
+REVIEWED_GAP_EDITIONS = {30: 1, 44: 1, 46: 1, 77: 1, 86: 2, 173: 1}
+
+# SitReps whose alert table carries a recorded source conflict, so no alert share is formed.
+# 84: the Nord-Kivu row prints 585 validated of 585 received; its validated column duplicates
+# the received column (sitrep-084-2026-08-06.json, review notes).
+ALERT_TABLE_CONFLICTS = {84}
+
+SHARES = ("verified_24h_share", "validated_suspect_share", "deaths_outside_treatment_centers_share")
 EDITION_KEYS = frozenset({
     "sitrep", "data_as_of", "source_id",
-    "alerts_reported", "alerts_verified_same_day", "validated_as_suspect",
+    "alerts_reported", "alerts_verified_24h", "validated_as_suspect",
     "deaths_outside_treatment_centers", "deaths_in_treatment_centers",
     "new_confirmed", "new_confirmed_days_covered",
     *SHARES, "gaps", "same_date_earlier_sitreps",
 })
 GAP_REASONS = frozenset({
-    "alerts_reported not printed",
+    "alerts reported not printed",
     "alerts reported is zero",
+    "alert table carries a recorded source conflict",
     "verified count not printed",
+    "verified printed without the 24-hour basis",
     "verified exceeds alerts reported",
     "validated count not printed",
     "validated exceeds alerts reported",
@@ -69,16 +91,20 @@ GAP_REASONS = frozenset({
 
 DEFINITIONS = {
     "alerts_reported": (
-        "Alerts recorded in the edition's alert table for the day. Before SitRep 84 the table "
-        "counted alerts of the day including alerts carried from the day before."
+        "Alerts recorded in the edition's national alert table for the day. In July and early "
+        "August the count included alerts carried from the day before (SitReps 60 and 82 print the "
+        "split); the table's definition and the provinces in it changed over time."
     ),
-    "verified_same_day_share": (
-        "Alerts printed as verified (checked against the case definition) within 24 hours, divided "
-        "by alerts recorded; monthly values are pooled over editions that print both."
+    "verified_24h_share": (
+        "Alerts printed as verified against the case definition within 24 hours, divided by alerts "
+        "recorded in the same edition. Printed from SitRep 84 (6 August); SitRep 84's alert table "
+        "carries a recorded source conflict and is left out, and SitRep 162 prints a verified count "
+        "without the 24-hour basis, which is not combined here."
     ),
     "validated_suspect_share": (
-        "Alerts validated as suspected cases, divided by alerts recorded. Printed from SitRep 84; "
-        "earlier editions print suspected cases of the day, a different count not combined here."
+        "Alerts validated as suspected cases, divided by alerts recorded in the same edition. Printed "
+        "from SitRep 84, left out for the same conflict; earlier editions print suspected cases of the "
+        "day, a different count not combined here."
     ),
     "deaths_outside_treatment_centers_share": (
         "Confirmed deaths of the day outside a treatment or transit center, divided by all confirmed "
@@ -86,19 +112,22 @@ DEFINITIONS = {
         "an ordinary health facility."
     ),
     "new_confirmed_per_day": (
-        "New confirmed cases notified, per day covered; a count reconciled from a cumulative difference "
-        "across a gap is spread over the days it covers."
+        "New confirmed cases summed over the month and divided by the days the counts cover. A count "
+        "covers one day unless it was reconciled from the cumulative difference across a gap (SitRep "
+        "86, two days). It can differ from the month's change in cumulative confirmed cases."
     ),
 }
 CAVEATS = (
-    "These indicators describe how far detection reaches, not how fast it works: no edition prints the "
-    "time from symptom onset to isolation.",
-    "The alert series is not comparable across all editions: the provinces reporting alerts and the "
-    "alert table's definition changed over time.",
-    "Laboratory positivity is not included: the national positive count equals the day's new confirmed "
-    "cases by construction, and its denominator is often unreconciled.",
-    "Values are as printed in the national public health institute's daily situation reports, as "
-    "reviewed in this repository; nothing is imputed.",
+    "These indicators describe how far detection reaches. None of them measures how long anything "
+    "took: no edition prints the time from symptom onset to isolation.",
+    "Neither the alert counts nor the shares are trends in transmission: the provinces reporting alerts "
+    "and the alert table's definition changed over time, and each edition's figures cover the provinces "
+    "in its own table.",
+    "Laboratory positivity is not included: its denominator is often unreconciled, and in most editions "
+    "that print both, the national positive count is the day's new confirmed cases.",
+    "Values are as printed in the national public health institute's daily situation reports, as reviewed "
+    "in this repository. Nothing is imputed; a count that covers more than one day is divided over those "
+    "days only in the monthly per-day mean.",
 )
 
 
@@ -128,6 +157,18 @@ def _share(numerator: int | None, denominator: int | None, *, missing_num: str,
     return round(numerator / denominator, 4), None
 
 
+def _alerts_recorded(tables: Mapping, sr: int) -> int | None:
+    alerts = tables.get("alerts_total") or {}
+    if alerts.get("alerts_reported") is not None:
+        return _count(alerts["alerts_reported"], sr, "alerts_reported")
+    if alerts.get("alerts_received") is not None:
+        return _count(alerts["alerts_received"], sr, "alerts_received")
+    total = (tables.get("alerts_24h") or {}).get("Total")
+    if not alerts and isinstance(total, Mapping):
+        return _count(total.get("alerts_reported"), sr, "alerts_24h.Total.alerts_reported")
+    return None
+
+
 def _one_per_data_date(promotions: Iterable[Mapping]) -> list[tuple[Mapping, list[int]]]:
     """(winning promotion, earlier SitRep numbers on the same data date), in date order."""
     by_date: dict[str, list[Mapping]] = {}
@@ -140,6 +181,21 @@ def _one_per_data_date(promotions: Iterable[Mapping]) -> list[tuple[Mapping, lis
     return out
 
 
+def _days_covered(p: Mapping, sr: int, gap: int) -> int:
+    if gap <= 1:
+        return 1
+    if sr not in REVIEWED_GAP_EDITIONS:
+        raise ValueError(
+            f"SitRep {sr} follows a gap of {gap} days in data dates: read its movement basis and declare "
+            f"the days its new-confirmed count covers in lovs/detection_reach.py REVIEWED_GAP_EDITIONS"
+        )
+    days = REVIEWED_GAP_EDITIONS[sr]
+    basis = (p.get("movement_basis") or "").strip().lower()
+    if not 1 <= days <= gap or (days > 1 and not basis.startswith(RECONCILED_BASIS)):
+        raise ValueError(f"SitRep {sr}: declared {days} days covered does not fit a gap of {gap} and its basis")
+    return days
+
+
 def edition_rows(promotions: Iterable[Mapping]) -> list[dict]:
     """One row per data date (the later SitRep wins), in date order."""
     rows: list[dict] = []
@@ -147,31 +203,39 @@ def edition_rows(promotions: Iterable[Mapping]) -> list[dict]:
     for p, earlier in _one_per_data_date(promotions):
         sr = int(p["sitrep_number"])
         date = dt.date.fromisoformat(p["data_as_of"])
+        source_id = p.get("source_id")
+        if source_id is not None and not SOURCE_ID.fullmatch(str(source_id)):
+            raise ValueError(f"SitRep {sr}: source_id {source_id!r} is not a plain identifier")
         figures = p.get("figures") or {}
-        alerts = ((figures.get("operational_tables") or {}).get("alerts_total") or {})
-        reported = _count(alerts.get("alerts_reported"), sr, "alerts_reported")
+        tables = figures.get("operational_tables") or {}
+        alerts = tables.get("alerts_total") or {}
+        reported = _alerts_recorded(tables, sr)
         verified = _count(alerts.get("alerts_verified_24h"), sr, "alerts_verified_24h")
         validated = _count(alerts.get("validated_as_suspect"), sr, "validated_as_suspect")
         outside = _count(figures.get("community_deaths_24h"), sr, "community_deaths_24h")
         inside = _count(figures.get("cte_deaths_24h"), sr, "cte_deaths_24h")
         new = _count(figures.get("new_confirmed_24h"), sr, "new_confirmed_24h")
 
-        gap = (date - prev_date).days if prev_date else 1
-        spread = (p.get("movement_basis") or "").strip().lower().startswith(RECONCILED_BASIS)
-        days_covered = gap if (spread and gap > 1) else 1
+        days_covered = _days_covered(p, sr, (date - prev_date).days if prev_date else 1)
         prev_date = date
 
         gaps: dict[str, str] = {}
-        verified_share, why = _share(verified, reported, missing_num="verified count not printed",
-                                     missing_den="alerts_reported not printed",
-                                     above="verified exceeds alerts reported")
-        if why:
-            gaps["verified_same_day_share"] = why
-        validated_share, why = _share(validated, reported, missing_num="validated count not printed",
-                                      missing_den="alerts_reported not printed",
-                                      above="validated exceeds alerts reported")
-        if why:
-            gaps["validated_suspect_share"] = why
+        if sr in ALERT_TABLE_CONFLICTS:
+            verified_share = validated_share = None
+            gaps["verified_24h_share"] = gaps["validated_suspect_share"] = "alert table carries a recorded source conflict"
+        else:
+            verified_share, why = _share(
+                verified, reported,
+                missing_num=("verified printed without the 24-hour basis" if alerts.get("alerts_verified") is not None
+                             else "verified count not printed"),
+                missing_den="alerts reported not printed", above="verified exceeds alerts reported")
+            if why:
+                gaps["verified_24h_share"] = why
+            validated_share, why = _share(validated, reported, missing_num="validated count not printed",
+                                          missing_den="alerts reported not printed",
+                                          above="validated exceeds alerts reported")
+            if why:
+                gaps["validated_suspect_share"] = why
         if outside is None or inside is None:
             outside_share = None
             gaps["deaths_outside_treatment_centers_share"] = "death setting not printed"
@@ -186,15 +250,15 @@ def edition_rows(promotions: Iterable[Mapping]) -> list[dict]:
         row = {
             "sitrep": sr,
             "data_as_of": p["data_as_of"],
-            "source_id": p.get("source_id"),
+            "source_id": source_id,
             "alerts_reported": reported,
-            "alerts_verified_same_day": verified,
+            "alerts_verified_24h": verified,
             "validated_as_suspect": validated,
             "deaths_outside_treatment_centers": outside,
             "deaths_in_treatment_centers": inside,
             "new_confirmed": new,
             "new_confirmed_days_covered": days_covered,
-            "verified_same_day_share": verified_share,
+            "verified_24h_share": verified_share,
             "validated_suspect_share": validated_share,
             "deaths_outside_treatment_centers_share": outside_share,
             "gaps": gaps,
@@ -229,7 +293,7 @@ def monthly(rows: list[dict], *, as_of: str) -> list[dict]:
             d = sum(den(r) for r in used)
             return (round(n / d, 4) if d else None), len(used)
 
-        verified, n_verified = pooled("verified_same_day_share", "alerts_verified_same_day",
+        verified, n_verified = pooled("verified_24h_share", "alerts_verified_24h",
                                       lambda r: r["alerts_reported"])
         validated, n_validated = pooled("validated_suspect_share", "validated_as_suspect",
                                         lambda r: r["alerts_reported"])
@@ -242,13 +306,13 @@ def monthly(rows: list[dict], *, as_of: str) -> list[dict]:
             "editions": len(rs),
             "partial": closes_on > dt.date.fromisoformat(as_of),
             "alerts_per_day": round(sum(alerts) / len(alerts), 1) if alerts else None,
-            "verified_same_day_share": verified,
+            "verified_24h_share": verified,
             "validated_suspect_share": validated,
             "deaths_outside_treatment_centers_share": outside,
             "new_confirmed_per_day": round(sum(r["new_confirmed"] for r in new_rows) / new_days, 1) if new_days else None,
             "editions_with": {
                 "alerts_reported": len(alerts),
-                "verified_same_day_share": n_verified,
+                "verified_24h_share": n_verified,
                 "validated_suspect_share": n_validated,
                 "deaths_outside_treatment_centers_share": n_outside,
                 "new_confirmed": len(new_rows),

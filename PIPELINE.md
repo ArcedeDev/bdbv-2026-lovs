@@ -124,7 +124,10 @@ time; on 2026-11-22 the render stage took 16 s, of which the Chrome render was
    recomputes visibility, transmission, and corridor risk, writes the generated
    snapshot contract, carries forward the active calibration ledger unchanged,
    writes the detection-reach indicators (`data/detection-reach.json`) from the
-   reviewed SitRep promotions up to the snapshot's data date,
+   reviewed SitRep promotions up to the snapshot's data date (if it stops because
+   a SitRep follows a gap in data dates, read that edition's movement basis and
+   declare the days its new-confirmed count covers in
+   `lovs/detection_reach.py` `REVIEWED_GAP_EDITIONS`),
    renders the brief with all dates derived from `as_of` and `resolves_at`,
    exports the public-health dataset, runs the tests, and proves byte-determinism
    before stopping at the review gate.
