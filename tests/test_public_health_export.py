@@ -101,21 +101,21 @@ class TestPublicHealthDatasetExport(unittest.TestCase):
         by_section = {}
         for row in rows:
             by_section.setdefault(row["section"], set()).add(row["source_id"])
-        self.assertEqual(by_section["challenges"], {"inrb-sitrep-199-2026-11-29"})
-        self.assertEqual(by_section["highlights"], {"inrb-sitrep-199-2026-11-29"})
-        self.assertEqual(by_section["care_continuity"], {"inrb-sitrep-199-2026-11-29"})
+        self.assertEqual(by_section["challenges"], {"inrb-sitrep-202-2026-12-02"})
+        self.assertEqual(by_section["highlights"], {"inrb-sitrep-202-2026-12-02"})
+        self.assertEqual(by_section["care_continuity"], {"inrb-sitrep-202-2026-12-02"})
         # A section that did not come from the newest edition says so on its rows.
         carried = [row for row in rows if row["section"] == "highlights"]
         self.assertFalse(any("Carried from" in row["public_note"] for row in carried))
         text = "\n".join(row["text"] for row in rows)
         self.assertIn(
-            # SR199's cover census does not reconcile with its provincial censuses and is withheld
-            # (SR196 and SR198 kept theirs).
-            "The printed national care census (1194) is withheld because it does not reconcile with the six provinces that print a census in SR199, which sum to 1220",
+            # SR202's cover census does not reconcile with its provincial censuses and is withheld
+            # (SR196, SR198 and SR201 kept theirs).
+            "The printed national care census (1194) is withheld because it does not reconcile with the provinces that print a census in SR202, which sum to 1140, and the cover also prints 1197 beneath it",
             text,
         )
         self.assertIn(
-            "DRC: 12,366 confirmed cases, 6,082 confirmed deaths",
+            "DRC: 12,550 confirmed cases, 6,209 confirmed deaths",
             text,
         )
         # SitRep 119 opens Bulu and Sud-Ubangi, while expanding the publisher's
@@ -124,8 +124,8 @@ class TestPublicHealthDatasetExport(unittest.TestCase):
             "69 named zones",
             text,
         )
-        self.assertIn("SR199 alone reports 48 new confirmed cases, 26 confirmed deaths", text)
-        self.assertIn("30216/38832 (77.8%)", text)
+        self.assertIn("SR202 alone reports 66 new confirmed cases, 47 confirmed deaths", text)
+        self.assertIn("31048/38677 (80.3%)", text)
         # The cycle's lead epidemiological signals must survive onto the public
         # narrative surface under current sections rather than via the old
         # compact-layout carry-forward path.
@@ -238,7 +238,7 @@ class TestPublicHealthDatasetExport(unittest.TestCase):
         # follows actual availability, while the analytic
         # clock stays on the reviewed data date; the clocks must not be collapsed.
         self.assertEqual(
-            "2026-11-30",
+            "2026-12-04",
             by_id["snapshot:publication_cutoff"]["date_value"],
         )
         self.assertEqual(
@@ -478,7 +478,7 @@ class TestPublicHealthDatasetExport(unittest.TestCase):
             "updated",
             by_surface["visibility_module_c"]["status"],
         )
-        self.assertIn("12386", by_surface["visibility_module_c"]["input_values"])
+        self.assertIn("12570", by_surface["visibility_module_c"]["input_values"])
         # The retired cumulative-suspected figure (349) must no longer appear on
         # the visibility input surface; confirmed is now the only cumulative input.
         self.assertNotIn("349", by_surface["visibility_module_c"]["input_values"])
@@ -510,9 +510,9 @@ class TestPublicHealthDatasetExport(unittest.TestCase):
             "updated_snapshot_level",
             by_surface["death_back_projection_and_grid"]["status"],
         )
-        self.assertIn("6084", by_surface["death_back_projection_and_grid"]["input_values"])
+        self.assertIn("6211", by_surface["death_back_projection_and_grid"]["input_values"])
         self.assertIn(
-            "SitRep #199",
+            "SitRep #202",
             by_surface["death_back_projection_and_grid"]["clock_basis"],
         )
         self.assertEqual("", by_surface["death_back_projection_and_grid"]["held_out_reason"])
@@ -524,16 +524,16 @@ class TestPublicHealthDatasetExport(unittest.TestCase):
         # residual is 0; Uganda's 20 stay in the country-scope headline and are
         # never reported as an unallocated DRC zone residual.
         corridor_inputs = json.loads(by_surface["corridor_watchlist"]["input_values"])
-        self.assertEqual(12386, corridor_inputs["headline_confirmed"])
-        self.assertEqual(12366, corridor_inputs["drc_confirmed"])
-        self.assertEqual(12366, corridor_inputs["zone_attributed_confirmed"])
+        self.assertEqual(12570, corridor_inputs["headline_confirmed"])
+        self.assertEqual(12550, corridor_inputs["drc_confirmed"])
+        self.assertEqual(12550, corridor_inputs["zone_attributed_confirmed"])
         self.assertEqual(0, corridor_inputs["unallocated_drc_confirmed"])
         self.assertNotIn("unallocated_headline_confirmed", corridor_inputs)
         self.assertIn(
-            "Against the DRC national count of 12366, 0 DRC confirmed are unallocated",
+            "Against the DRC national count of 12550, 0 DRC confirmed are unallocated",
             by_surface["corridor_watchlist"]["blocked_by"],
         )
-        self.assertIn("inrb-sitrep-199-2026-11-29", by_surface["corridor_watchlist"]["blocked_by"])
+        self.assertIn("inrb-sitrep-202-2026-12-02", by_surface["corridor_watchlist"]["blocked_by"])
 
     def test_public_deliverables_carry_no_source_review_status_token(self):
         """Regression gate: the internal source-review status signal must never
