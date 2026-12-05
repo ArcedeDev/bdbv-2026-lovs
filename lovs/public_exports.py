@@ -1918,8 +1918,8 @@ Detection-reach indicators, one row per data date (`editions`) and one per month
 | `editions[].new_confirmed`, `new_confirmed_days_covered` | New confirmed cases and the days they cover, declared for every edition that follows a gap (more than one only for a count reconciled from a cumulative difference) |
 | `editions[].*_share` | A share, to four decimals, only when both parts are printed in the same edition; otherwise `null` with the reason in `gaps` (SitRep 84's alert table carries a recorded source conflict; SitRep 162 prints verified alerts without the 24-hour basis) |
 | `editions[].same_date_earlier_sitreps` | Earlier SitReps on the same data date; the later SitRep is the row |
-| `months[].*_share` | Pooled: the sum of numerators over the sum of denominators across editions that print both |
-| `months[].alerts_per_day`, `new_confirmed_per_day` | Mean alerts over editions that print them; new confirmed cases over the days they cover |
+| `months[].*_share`, `months[].pooled` | Pooled: the sum of numerators over the sum of denominators across editions that print both, to four decimals; `pooled` gives each share's `[numerator, denominator]` so it can be rounded once |
+| `months[].alerts_per_day`, `new_confirmed_per_day` | Mean alerts over editions that print them, to a whole number; new confirmed cases over the days they cover, to one decimal |
 | `months[].closes_on`, `partial` | The month's last day, and whether the artifact's data date falls before it |
 | `months[].editions_with` | How many editions carry each indicator in the month |
 

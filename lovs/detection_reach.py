@@ -63,9 +63,14 @@ SOURCE_ID = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 REVIEWED_GAP_EDITIONS = {30: 1, 44: 1, 46: 1, 77: 1, 86: 2, 173: 1}
 
 # SitReps whose alert table carries a recorded source conflict, so no alert share is formed.
-# 84: the Nord-Kivu row prints 585 validated of 585 received; its validated column duplicates
-# the received column (sitrep-084-2026-08-06.json, review notes).
+# 84: the Nord-Kivu row prints 585 alerts received, 585 validated as suspect and 120 invalidated,
+# so 705 verified out of 585 received; its validated column duplicates the received column. The
+# national verified (1,070) and validated (948) totals include that row, so neither share holds.
 ALERT_TABLE_CONFLICTS = {84}
+# Alert-table keys that print a verified or validated count on a basis other than the 24-hour
+# verified count and the validated-as-suspect count; an edition with only these says so.
+OTHER_VERIFIED_KEYS = ("alerts_verified", "alerts_verified_prose")
+OTHER_VALIDATED_KEYS = ("alerts_validated", "alerts_validated_living", "alerts_validated_deaths")
 
 SHARES = ("verified_24h_share", "validated_suspect_share", "deaths_outside_treatment_centers_share")
 EDITION_KEYS = frozenset({
@@ -80,9 +85,10 @@ GAP_REASONS = frozenset({
     "alerts reported is zero",
     "alert table carries a recorded source conflict",
     "verified count not printed",
-    "verified printed without the 24-hour basis",
+    "verified printed on another basis",
     "verified exceeds alerts reported",
     "validated count not printed",
+    "validated printed on another basis",
     "validated exceeds alerts reported",
     "death setting not printed",
     "no confirmed deaths printed",
@@ -224,16 +230,19 @@ def edition_rows(promotions: Iterable[Mapping]) -> list[dict]:
             verified_share = validated_share = None
             gaps["verified_24h_share"] = gaps["validated_suspect_share"] = "alert table carries a recorded source conflict"
         else:
+            other = lambda keys: any(alerts.get(k) is not None for k in keys)  # noqa: E731
             verified_share, why = _share(
                 verified, reported,
-                missing_num=("verified printed without the 24-hour basis" if alerts.get("alerts_verified") is not None
+                missing_num=("verified printed on another basis" if other(OTHER_VERIFIED_KEYS)
                              else "verified count not printed"),
                 missing_den="alerts reported not printed", above="verified exceeds alerts reported")
             if why:
                 gaps["verified_24h_share"] = why
-            validated_share, why = _share(validated, reported, missing_num="validated count not printed",
-                                          missing_den="alerts reported not printed",
-                                          above="validated exceeds alerts reported")
+            validated_share, why = _share(
+                validated, reported,
+                missing_num=("validated printed on another basis" if other(OTHER_VALIDATED_KEYS)
+                             else "validated count not printed"),
+                missing_den="alerts reported not printed", above="validated exceeds alerts reported")
             if why:
                 gaps["validated_suspect_share"] = why
         if outside is None or inside is None:
@@ -287,10 +296,13 @@ def monthly(rows: list[dict], *, as_of: str) -> list[dict]:
         new_rows = [r for r in rs if r["new_confirmed"] is not None]
         new_days = sum(r["new_confirmed_days_covered"] for r in new_rows)
 
+        parts: dict[str, list[int] | None] = {}
+
         def pooled(share: str, num: str, den) -> tuple[float | None, int]:
             used = [r for r in rs if r[share] is not None]
             n = sum(r[num] for r in used)
             d = sum(den(r) for r in used)
+            parts[share] = [n, d] if d else None
             return (round(n / d, 4) if d else None), len(used)
 
         verified, n_verified = pooled("verified_24h_share", "alerts_verified_24h",
@@ -305,11 +317,13 @@ def monthly(rows: list[dict], *, as_of: str) -> list[dict]:
             "closes_on": closes_on.isoformat(),
             "editions": len(rs),
             "partial": closes_on > dt.date.fromisoformat(as_of),
-            "alerts_per_day": round(sum(alerts) / len(alerts), 1) if alerts else None,
+            "alerts_per_day": round(sum(alerts) / len(alerts)) if alerts else None,
             "verified_24h_share": verified,
             "validated_suspect_share": validated,
             "deaths_outside_treatment_centers_share": outside,
             "new_confirmed_per_day": round(sum(r["new_confirmed"] for r in new_rows) / new_days, 1) if new_days else None,
+            # The pooled [numerator, denominator] behind each share, so a reader can round once.
+            "pooled": parts,
             "editions_with": {
                 "alerts_reported": len(alerts),
                 "verified_24h_share": n_verified,

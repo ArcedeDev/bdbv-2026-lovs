@@ -91,8 +91,15 @@ class Shares(unittest.TestCase):
     def test_a_verified_count_without_the_24_hour_basis_is_not_combined(self):
         row = dr.edition_rows([_promotion(162, "2026-10-23", alerts=4068, verified_no_basis=3427, validated=549)])[0]
         self.assertIsNone(row["verified_24h_share"])
-        self.assertEqual(row["gaps"]["verified_24h_share"], "verified printed without the 24-hour basis")
+        self.assertEqual(row["gaps"]["verified_24h_share"], "verified printed on another basis")
         self.assertEqual(row["validated_suspect_share"], round(549 / 4068, 4))
+
+    def test_a_validated_count_on_another_basis_says_so(self):
+        promotion = _promotion(60, "2026-07-13", alerts=1156)
+        promotion["figures"]["operational_tables"]["alerts_total"]["alerts_validated"] = 268
+        row = dr.edition_rows([promotion])[0]
+        self.assertIsNone(row["validated_suspect_share"])
+        self.assertEqual(row["gaps"]["validated_suspect_share"], "validated printed on another basis")
 
     def test_outside_center_share(self):
         row = dr.edition_rows([_promotion(203, "2026-12-03", community=30, cte=19)])[0]
@@ -110,6 +117,8 @@ class Shares(unittest.TestCase):
         ])
         month = dr.monthly(rows, as_of="2026-10-31")[0]
         self.assertEqual(month["verified_24h_share"], round(950 / 1000, 4))
+        self.assertEqual(month["pooled"]["verified_24h_share"], [950, 1000])
+        self.assertIsNone(month["pooled"]["validated_suspect_share"])
         self.assertEqual(month["editions_with"]["verified_24h_share"], 2)
         self.assertEqual((month["closes_on"], month["partial"]), ("2026-10-31", False))
 
@@ -224,8 +233,9 @@ class Anchors(unittest.TestCase):
         self.assertEqual(self._values("deaths_outside_treatment_centers_share"),
                          {"2026-08": 0.6133, "2026-09": 0.6756, "2026-10": 0.639, "2026-11": 0.6328})
         self.assertEqual(self._values("alerts_per_day"),
-                         {"2026-08": 1625.9, "2026-09": 2092.4, "2026-10": 3080.2, "2026-11": 3983.5})
-        self.assertEqual(self.months["2026-06"]["alerts_per_day"], 725.0)
+                         {"2026-08": 1626, "2026-09": 2092, "2026-10": 3080, "2026-11": 3983})
+        self.assertEqual(self.months["2026-06"]["alerts_per_day"], 725)
+        self.assertEqual(self.months["2026-08"]["pooled"]["validated_suspect_share"], [8112, 39674])
 
     def test_only_sitrep_86_spreads_over_more_than_one_day(self):
         spread = {n: r["new_confirmed_days_covered"] for n, r in self.editions.items()
@@ -235,8 +245,40 @@ class Anchors(unittest.TestCase):
 
     def test_the_editions_set_apart_say_why(self):
         self.assertEqual(self.editions[84]["gaps"]["verified_24h_share"], "alert table carries a recorded source conflict")
-        self.assertEqual(self.editions[162]["gaps"]["verified_24h_share"], "verified printed without the 24-hour basis")
+        self.assertEqual(self.editions[162]["gaps"]["verified_24h_share"], "verified printed on another basis")
         self.assertEqual(self.editions[85]["verified_24h_share"], 1.0)
+
+
+# Every numeric key the reviewed alert tables carry, as of SitRep 203. The module reads
+# alerts_reported (or alerts_received, the same column), alerts_verified_24h and
+# validated_as_suspect, and names OTHER_VERIFIED_KEYS and OTHER_VALIDATED_KEYS in its gap
+# reasons; the rest are investigation, transfer, invalidation and rate fields it does not use.
+REVIEWED_ALERT_TABLE_KEYS = frozenset({
+    "alerts_deceased", "alerts_investigated", "alerts_live", "alerts_new", "alerts_pending_verification",
+    "alerts_received", "alerts_report_j_minus_1", "alerts_reported", "alerts_reported_prose",
+    "alerts_reported_row_sum", "alerts_unverified_prose", "alerts_validated", "alerts_validated_deaths",
+    "alerts_validated_living", "alerts_verified", "alerts_verified_24h", "alerts_verified_prose",
+    "invalidated", "invalidated_deaths", "invalidated_deaths_printed", "invalidated_living",
+    "invalidated_living_printed", "invalidated_total", "investigation_rate_pct", "investigation_rate_pct_printed",
+    "source_page", "suspected_cases_day", "suspects_investigated", "suspects_investigated_key_messages",
+    "suspects_investigated_prose", "suspects_not_investigated", "suspects_not_investigated_key_messages",
+    "suspects_not_investigated_table", "suspects_transferred", "transfer_rate_pct_printed",
+    "validated_as_suspect", "validated_deaths", "validated_living", "validated_rate_pct_printed",
+    "verification_rate_pct", "verification_rate_pct_printed", "verified_rate_pct",
+})
+
+
+class AlertTableKeys(unittest.TestCase):
+    def test_every_numeric_alert_table_key_has_been_reviewed(self):
+        """A new key may be one of the three counts under another name (as alerts_received was):
+        decide which, then add it here and, if it is one of them, to the module."""
+        seen = set()
+        for p in load_reviewed_promotions():
+            alerts = ((p.get("figures") or {}).get("operational_tables") or {}).get("alerts_total") or {}
+            seen |= {k for k, v in alerts.items() if isinstance(v, (int, float)) and not isinstance(v, bool)}
+        self.assertEqual(sorted(seen - REVIEWED_ALERT_TABLE_KEYS), [])
+        for key in (*dr.OTHER_VERIFIED_KEYS, *dr.OTHER_VALIDATED_KEYS):
+            self.assertIn(key, REVIEWED_ALERT_TABLE_KEYS)
 
 
 class ReleaseWiring(unittest.TestCase):
