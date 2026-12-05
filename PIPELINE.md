@@ -127,7 +127,10 @@ time; on 2026-11-22 the render stage took 16 s, of which the Chrome render was
    reviewed SitRep promotions up to the snapshot's data date (if it stops because
    a SitRep follows a gap in data dates, read that edition's movement basis and
    declare the days its new-confirmed count covers in
-   `lovs/detection_reach.py` `REVIEWED_GAP_EDITIONS`),
+   `lovs/detection_reach.py` `REVIEWED_GAP_EDITIONS`; the file's `as_of` is the
+   latest reviewed edition on or before that date, so a carried-forward snapshot
+   dated after its newest edition gets a file the website sync refuses until an
+   edition for that date is promoted),
    renders the brief with all dates derived from `as_of` and `resolves_at`,
    exports the public-health dataset, runs the tests, and proves byte-determinism
    before stopping at the review gate.
