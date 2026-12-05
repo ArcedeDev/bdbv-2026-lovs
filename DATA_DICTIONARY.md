@@ -39,6 +39,22 @@ Public target-set table derived from the calibration ledger. It explains the reg
 
 Public evidence-gap register. Blindspots include restricted publisher bytes, missing `data_as_of` values for latency measurement, health-zone attribution lag, and open calibration rows awaiting resolution.
 
+## `data/detection-reach.json`
+
+Detection-reach indicators, one row per data date (`editions`) and one per month (`months`), built by `lovs/detection_reach.py` from the reviewed SitRep promotions up to the released snapshot's data date. They describe how far detection reaches, not how fast it works: no edition prints the time from symptom onset to isolation. Laboratory positivity is not included (the positive count equals the day's new confirmed cases by construction, and its denominator is often unreconciled).
+
+| Field | Meaning |
+| --- | --- |
+| `editions[].alerts_reported`, `alerts_verified_same_day`, `validated_as_suspect` | The edition's alert-table counts as printed; `null` when not printed |
+| `editions[].deaths_outside_treatment_centers`, `deaths_in_treatment_centers` | Confirmed deaths of the day outside and inside treatment or transit centers |
+| `editions[].new_confirmed`, `new_confirmed_days_covered` | New confirmed cases and the days they cover (more than one only for a count reconciled from a cumulative difference across a gap) |
+| `editions[].*_share` | A share, to four decimals, only when both parts are printed in the same edition; otherwise `null` with the reason in `gaps` |
+| `editions[].same_date_earlier_sitreps` | Earlier SitReps on the same data date; the later SitRep is the row |
+| `months[].*_share` | Pooled: the sum of numerators over the sum of denominators across editions that print both |
+| `months[].alerts_per_day`, `new_confirmed_per_day` | Mean alerts over editions that print them; new confirmed cases over the days they cover |
+| `months[].closes_on`, `partial` | The month's last day, and whether the artifact's data date falls before it |
+| `months[].editions_with` | How many editions carry each indicator in the month |
+
 ## `data/public_latency_observatory.csv`
 
 Per-source public latency table. Where `data_as_of`, `published_at`, and `retrieved_at` are available, it reports publication lag, archival lag, and total visibility lag in days. Rows without a usable `data_as_of` remain in the table with `latency_status=missing_data_as_of`.

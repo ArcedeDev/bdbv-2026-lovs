@@ -1,5 +1,18 @@
 # Changelog
 
+## 2026-12-05
+
+- **Detection-reach indicators.** `data/detection-reach.json`, built by `lovs/detection_reach.py`
+  in every release from the reviewed SitRep promotions up to the snapshot's data date. Per data
+  date and per month: alerts recorded, the share printed as verified within 24 hours, the share
+  validated as suspected cases, the share of confirmed deaths outside treatment centers, and new
+  confirmed cases per day covered. Monthly shares are pooled. A share needs both of its parts in
+  the same edition; otherwise the edition records why. SitRep 86's two-day count, reconciled from
+  the cumulative difference, is spread over the two days; SitReps 87 and 88 share the data date
+  10 August, and SitRep 88 is the row. Laboratory positivity is left out because the positive
+  count equals the day's new confirmed cases by construction. None of this measures speed: no
+  edition prints the time from symptom onset to isolation.
+
 ## 2026-11-24
 
 - **The estimate of total deaths now spans the death-ascertainment band.** Its range was a

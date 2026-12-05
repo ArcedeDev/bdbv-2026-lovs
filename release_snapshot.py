@@ -110,6 +110,7 @@ def _needle(*parts: str) -> str:
 DETERMINISTIC_GLOBS = (
     "data/live-bdbv-2026-output.json",
     "data/spillover-analysis.json",
+    "data/detection-reach.json",
     "data/snapshot_contract.json",
     "brief/brief.html",
     "brief/visuals/*.svg",
@@ -126,6 +127,7 @@ PIPELINE_STAGES = (
     ("write spillover analysis", [PY, "lovs_spillover_backprojection.py",
                                   "--snapshot", "data/live-bdbv-2026-output.json",
                                   "--emit", "data/spillover-analysis.json"]),
+    ("write detection-reach indicators", [PY, "-m", "lovs.detection_reach", "--write"]),
     ("render brief", [PY, "make_brief.py", "--require-pdf"]),
     (
         "export dataset",
@@ -163,6 +165,7 @@ PUBLIC_RELEASE_PATHS = (
     "tests",
     "data/live-bdbv-2026-output.json",
     "data/spillover-analysis.json",
+    "data/detection-reach.json",
     "data/snapshot_contract.json",
     "data/release_manifest.json",
     "data/calibration-ledger.json",
@@ -244,6 +247,7 @@ PUBLIC_TEXT_ARTIFACTS = (
     "CITATIONS.md",
     "brief/brief.html",
     "data/live-bdbv-2026-output.json",
+    "data/detection-reach.json",
     "data/snapshot_contract.json",
     "data/evidence-chains.json",
     "data/external_sources/*.json",

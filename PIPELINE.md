@@ -123,6 +123,8 @@ time; on 2026-11-22 the render stage took 16 s, of which the Chrome render was
    counts and the public-reporting timeline from the dated manifest sources,
    recomputes visibility, transmission, and corridor risk, writes the generated
    snapshot contract, carries forward the active calibration ledger unchanged,
+   writes the detection-reach indicators (`data/detection-reach.json`) from the
+   reviewed SitRep promotions up to the snapshot's data date,
    renders the brief with all dates derived from `as_of` and `resolves_at`,
    exports the public-health dataset, runs the tests, and proves byte-determinism
    before stopping at the review gate.
@@ -367,6 +369,8 @@ revise as a NEW dated snapshot, never in place.
 - [ ] If the SitRep prints a vaccination count, `scenario-sr<N>.json` is built
       for it and `python3 -m lovs.vaccine_scenario_release --sitrep <N> --check`
       passes.
+- [ ] `python3 -m lovs.detection_reach` reports `data/detection-reach.json` current
+      (built from the reviewed promotions up to this snapshot's data date).
 - [ ] Any new outside estimate of deaths is in `lovs/external_death_checks.py`
       with its comparison basis, and `tests/test_external_death_checks.py` passes.
 - [ ] Tests pass; evidence chains validate; manifest integrity is 1:1.
