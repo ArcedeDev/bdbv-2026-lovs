@@ -308,7 +308,7 @@ class PublicSurface(unittest.TestCase):
 
     def test_a_source_id_that_is_not_a_plain_identifier_stops_the_build(self):
         with self.assertRaisesRegex(ValueError, "not a plain identifier"):
-            dr.edition_rows([_promotion(203, "2026-12-03", source_id="/Volumes/private/sitrep-203.pdf")])
+            dr.edition_rows([_promotion(203, "2026-12-03", source_id="../private/sitrep-203.pdf")])
 
     def test_edition_keys_are_a_fixed_whitelist(self):
         art = json.loads(dr.ARTIFACT_PATH.read_text(encoding="utf-8"))
