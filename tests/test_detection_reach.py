@@ -130,8 +130,11 @@ class AlertsRecorded(unittest.TestCase):
         self.assertEqual((row["verified_24h_share"], row["validated_suspect_share"]), (1.0, round(443 / 1318, 4)))
 
     def test_before_the_alert_block_the_24_hour_table_total_is_read(self):
-        row = dr.edition_rows([_promotion(19, "2026-06-02", alerts_24h_total=316)])[0]
+        promotion = _promotion(19, "2026-06-02", alerts_24h_total=316)
+        promotion["figures"]["operational_tables"]["alerts_24h"]["Total"]["alerts_validated"] = 144
+        row = dr.edition_rows([promotion])[0]
         self.assertEqual(row["alerts_reported"], 316)
+        self.assertEqual(row["gaps"]["validated_suspect_share"], "validated printed on another basis")
 
     def test_an_alert_table_with_a_recorded_conflict_carries_no_share(self):
         row = dr.edition_rows([_promotion(84, "2026-08-06", received=1141, verified=1070, validated=948)])[0]

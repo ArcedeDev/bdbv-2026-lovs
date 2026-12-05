@@ -12,9 +12,11 @@ Rules:
   * a share is computed only when both of its parts are printed in the same edition, and an
     edition that cannot carry a value records why, from GAP_REASONS (never a silent skip);
   * the alerts recorded are the alert table's `alerts_reported`, or `alerts_received` where an
-    edition names the same column that way (the record computes SitRep 82's rate over "alerts
-    received", 876 of 1335, and stores those 1335 as `alerts_reported`), or, before the alert
-    table had its own block (SitReps 19 to 21), the Total row of `alerts_24h`;
+    edition names the same column that way (SitReps 84 and 85: each edition's own verification
+    rate is over that column, 1,070 of 1,141 and 1,318 of 1,318, verified equals validated plus
+    invalidated, and the record computes SitRep 82's rate over "alerts received", 876 of 1335,
+    with those 1335 stored as `alerts_reported`), or, before the alert table had its own block
+    (SitReps 19 to 21), the Total row of `alerts_24h`;
   * an edition whose alert table carries a recorded source conflict is declared in
     ALERT_TABLE_CONFLICTS and carries no alert share;
   * monthly shares are pooled (sum of numerators over sum of denominators), not averaged;
@@ -215,6 +217,9 @@ def edition_rows(promotions: Iterable[Mapping]) -> list[dict]:
         figures = p.get("figures") or {}
         tables = figures.get("operational_tables") or {}
         alerts = tables.get("alerts_total") or {}
+        total_24h = (tables.get("alerts_24h") or {}).get("Total")
+        # The table the gap reasons read: the alert block, or before it the 24-hour table's Total row.
+        printed = alerts or (total_24h if isinstance(total_24h, Mapping) else {})
         reported = _alerts_recorded(tables, sr)
         verified = _count(alerts.get("alerts_verified_24h"), sr, "alerts_verified_24h")
         validated = _count(alerts.get("validated_as_suspect"), sr, "validated_as_suspect")
@@ -230,7 +235,7 @@ def edition_rows(promotions: Iterable[Mapping]) -> list[dict]:
             verified_share = validated_share = None
             gaps["verified_24h_share"] = gaps["validated_suspect_share"] = "alert table carries a recorded source conflict"
         else:
-            other = lambda keys: any(alerts.get(k) is not None for k in keys)  # noqa: E731
+            other = lambda keys: any(printed.get(k) is not None for k in keys)  # noqa: E731
             verified_share, why = _share(
                 verified, reported,
                 missing_num=("verified printed on another basis" if other(OTHER_VERIFIED_KEYS)
