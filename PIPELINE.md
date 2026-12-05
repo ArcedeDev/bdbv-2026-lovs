@@ -129,8 +129,9 @@ time; on 2026-11-22 the render stage took 16 s, of which the Chrome render was
    declare the days its new-confirmed count covers in
    `lovs/detection_reach.py` `REVIEWED_GAP_EDITIONS`; the file's `as_of` is the
    latest reviewed edition on or before that date, so a carried-forward snapshot
-   dated after its newest edition gets a file the website sync refuses until an
-   edition for that date is promoted),
+   dated after its newest edition stops at the release's own tests
+   (`tests/test_detection_reach.py`) until an edition for that date is promoted;
+   hold the release or ask the owner),
    renders the brief with all dates derived from `as_of` and `resolves_at`,
    exports the public-health dataset, runs the tests, and proves byte-determinism
    before stopping at the review gate.

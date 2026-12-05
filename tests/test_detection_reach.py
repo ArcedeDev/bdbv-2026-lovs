@@ -72,7 +72,9 @@ class CommittedArtifact(unittest.TestCase):
         accounted = [r["sitrep"] for r in art["editions"]]
         accounted += [n for r in art["editions"] for n in r.get("same_date_earlier_sitreps", [])]
         self.assertEqual(sorted(accounted), sorted(p["sitrep_number"] for p in self.promotions))
-        self.assertEqual(art["as_of"], self.as_of)
+        self.assertEqual(art["as_of"], self.as_of,
+                         "the newest reviewed edition predates the snapshot's data date (a carried-forward "
+                         "snapshot?): promote the edition for that date first; see PIPELINE.md step 2")
         dates = [r["data_as_of"] for r in art["editions"]]
         self.assertEqual(len(dates), len(set(dates)), "one row per data date")
 

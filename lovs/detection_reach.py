@@ -68,7 +68,8 @@ REVIEWED_GAP_EDITIONS = {30: 1, 44: 1, 46: 1, 77: 1, 86: 2, 173: 1}
 # 84: the Nord-Kivu row prints 585 alerts received, 585 validated as suspect and 120 invalidated,
 # so 705 verified out of 585 received; its validated column duplicates the received column. The
 # record calls the national totals unaffected, but the national validated share it gives (948 of
-# 1,141, 83%) is far above any other edition's (at most 47%), so neither share is used.
+# 1,141, 83%) is far above any other edition's (at most 47%), and the verified count (1,070) is
+# validated plus invalidated (948 + 122), so it carries the same column; neither share is used.
 ALERT_TABLE_CONFLICTS = {84}
 # Alert-table keys that print a verified or validated count on a basis other than the 24-hour
 # verified count and the validated-as-suspect count; an edition with only these says so.
