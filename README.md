@@ -201,7 +201,7 @@ bdbv-2026-lovs/
 `-- tests/
 ```
 
-The per-release vaccine scenarios are in `data/vaccine-field-effectiveness/` (see its README).
+The per-release vaccine scenarios are in `data/vaccine-field-effectiveness/` (see its README). The detection-reach indicators are in `data/detection-reach.json` (see `DATA_DICTIONARY.md`).
 
 ## License
 

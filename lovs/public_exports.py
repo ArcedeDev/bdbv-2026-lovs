@@ -1907,6 +1907,22 @@ Public target-set table derived from the calibration ledger. It explains the reg
 
 Public evidence-gap register. Blindspots include restricted publisher bytes, missing `data_as_of` values for latency measurement, health-zone attribution lag, and open calibration rows awaiting resolution.
 
+## `data/detection-reach.json`
+
+Detection-reach indicators, one row per data date (`editions`) and one per month (`months`), built by `lovs/detection_reach.py` from the reviewed SitRep promotions up to the released snapshot's data date. They describe how far detection reaches; none measures how long anything took, because no edition prints the time from symptom onset to isolation. Laboratory positivity is not included: its denominator is often unreconciled, and in most editions that print both, the national positive count is the day's new confirmed cases.
+
+| Field | Meaning |
+| --- | --- |
+| `editions[].alerts_reported`, `alerts_verified_24h`, `validated_as_suspect` | The edition's national alert-table counts as printed (alerts recorded, verified within 24 hours, validated as suspected cases); `null` when not printed |
+| `editions[].deaths_outside_treatment_centers`, `deaths_in_treatment_centers` | Confirmed deaths of the day outside and inside treatment or transit centers |
+| `editions[].new_confirmed`, `new_confirmed_days_covered` | New confirmed cases and the days they cover, declared for every edition that follows a gap (more than one only for a count reconciled from a cumulative difference) |
+| `editions[].*_share` | A share, to four decimals, only when both parts are printed in the same edition; otherwise `null` with the reason in `gaps` (SitRep 84's alert table carries a recorded source conflict; SitRep 162 prints verified alerts without the 24-hour basis) |
+| `editions[].same_date_earlier_sitreps` | Earlier SitReps on the same data date; the later SitRep is the row |
+| `months[].*_share`, `months[].pooled` | Pooled: the sum of numerators over the sum of denominators across editions that print both, to four decimals; `pooled` gives each share's `[numerator, denominator]` so it can be rounded once |
+| `months[].alerts_per_day`, `new_confirmed_per_day` | Mean alerts over editions that print them, to a whole number; new confirmed cases over the days they cover, to one decimal |
+| `months[].closes_on`, `partial` | The month's last day, and whether the artifact's data date falls before it |
+| `months[].editions_with` | How many editions carry each indicator in the month |
+
 ## `data/public_latency_observatory.csv`
 
 Per-source public latency table. Where `data_as_of`, `published_at`, and `retrieved_at` are available, it reports publication lag, archival lag, and total visibility lag in days. Rows without a usable `data_as_of` remain in the table with `latency_status=missing_data_as_of`.
@@ -1999,6 +2015,26 @@ Use the public artifacts for source review, situational awareness, citation, and
 
 
 CHANGELOG_MD = """# Changelog
+
+## 2026-12-05
+
+- **Detection-reach indicators.** `data/detection-reach.json`, built by `lovs/detection_reach.py`
+  in every release from the reviewed SitRep promotions up to the snapshot's data date. Per data
+  date and per month: alerts recorded, the share printed as verified within 24 hours, the share
+  validated as suspected cases, the share of confirmed deaths outside treatment centers, and new
+  confirmed cases per day covered. Monthly shares are pooled. A share needs both of its parts in
+  the same edition; otherwise the edition records why. Alerts recorded are read from the alert
+  table, from the same column where an edition prints it as alerts received (SitReps 84 and 85,
+  whose own verification rates are over it: 1,070 of 1,141 and 1,318 of 1,318),
+  and from the national row of the 24-hour alert table before the table had its own block
+  (SitReps 19 to 21). SitRep 84's alert table carries a recorded source conflict and gives no
+  share; SitRep 162 prints verified alerts without the 24-hour basis, which is not combined.
+  The days a new-confirmed count covers are declared for every edition after a gap: SitRep 86's
+  count, reconciled from the cumulative difference, covers two days, and an undeclared gap stops
+  the release. SitReps 87 and 88 share the data date 10 August, and SitRep 88 is the row.
+  Laboratory positivity is left out: its denominator is often unreconciled, and in most editions
+  the positive count is the day's new confirmed cases. None of this measures how long anything
+  took: no edition prints the time from symptom onset to isolation.
 
 ## 2026-11-24
 
