@@ -704,11 +704,11 @@
         "name": "coverage",
         "kind": "uniform",
         "args": [
-         0.0274,
-         0.1945
+         0.0118,
+         0.1332
         ],
         "basis": "assumption",
-        "source": "ASSUMPTION: share of Ituri's listed contacts whose ring was reached by vaccination. Both ends divide by about 24,772 contacts listed since vaccination began on 19 September (6,756 under follow-up in SitRep 205 Table 4, times 77/21 for a steady 21-day roster). Upper end: the 4,819 vaccinated in SitRep 192 (SitReps 193 to 205 print no Ituri province count) is 19.5% if every vaccinee was a listed contact. Lower end: 2.7% if contacts are the same share of vaccinees as in Nord-Kivu, 1,057 of 7,495 (SitRep 203, the latest printed contact split the reviewed records hold; SitReps 204 and 205 print none). SitRep 192 lists 46 pregnant women, 146 breastfeeding women, 21 children aged 1 to 5 and 627 aged 12 to 17 among the 4,819, and no contacts. This edition's roster (6,756) is about 27 % below SitRep 204's 9,252 and about 56 % below SitRep 203's 15,231, which raises both ends; if the fall does not reflect fewer contacts listed since vaccination began, the range is too high. With SitRep 204's roster the upper end would be about 14.2% rather than 19.5%, and with SitRep 203's about 8.6%. The roster behind the denominator moves between editions (Ituri contacts under follow-up 12,927 to 16,881 in SitReps 189 to 193, 16,529 in SitRep 194, 27,955 in SitRep 195, 16,746 in SitRep 196, 17,027 in SitRep 197, 25,268 in SitRep 198, 16,447 in SitRep 199, 16,445 in SitRep 200, 17,568 in SitRep 201, 16,097 in SitRep 202, 15,231 in SitRep 203, 9,252 in SitRep 204, 6,756 in SitRep 205)",
+        "source": "ASSUMPTION: share of Ituri's listed contacts whose ring was reached by vaccination. The denominator is the contacts listed since vaccination began on 19 September, estimated from every Ituri roster of contacts under follow-up that the reviewed records hold (65 rosters, SitRep 133 to SitRep 205, from 13,558 to 6,756; trapezoid rule between held days). ASSUMPTION: the records hold no Ituri roster for 19 to 23 September (SitReps 128 to 132), so those days take the national roster times Ituri's share on 24 September (13,558 of 29,542 in SitRep 133, 45.9%), which gives about 15,126 on 19 September. With a 21-day follow-up, the area under the roster over the 77 days to 5 December, divided by 21, is about 51,299. If no contact stays on the roster more than 21 days, contacts listed before 19 September and still on the roster are counted in error by at most about 15,126, and contacts listed in the last 21 days are counted only in part by at most 6,756, so the contacts listed lie between about 36,173 and 58,055; contacts who leave follow-up early only raise the count, and a contact kept beyond 21 days lowers it. Upper end: the 4,819 vaccinated in SitRep 192 (SitReps 193 to 205 print no Ituri province count) over 36,173 is 13.32% if every vaccinee was a listed contact. Lower end: 4,819 over 58,055, times 1,057 of 7,495 (the contacts' share of vaccinees in Nord-Kivu, SitRep 203, the latest printed contact split the reviewed records hold; SitReps 204 and 205 print none), is 1.18%. Both ends are rounded inward. At the midpoint of the bounds (about 47,114) the ends would be 10.23% and 1.44%. SitRep 192 lists 46 pregnant women, 146 breastfeeding women, 21 children aged 1 to 5 and 627 aged 12 to 17 among the 4,819, and no contacts. The numerator counts vaccinations to 22 November and the denominator contacts to 5 December, so both ends are likely low on that account. Until SitRep 204 the denominator was the latest roster times days over 21, which assumes a steady roster: it gave 40,738 at SitRep 192, against 40,926 from the roster area, but fell to 24,772 when SitRep 205 printed a roster of 6,756, raising the upper end to 19.45%. The roster area and its lower bound cannot fall between editions. Sensitivity: carrying each roster forward instead of interpolating moves the area by 1.4%, and dropping the three most extreme rosters (5,298 in SitRep 184, 27,955 in SitRep 195 and 25,268 in SitRep 198) by 1.0%.",
         "updatable_each_release": true,
         "note": ""
        },
@@ -791,10 +791,10 @@
          "mean": 0.1186
         },
         "share_of_group_infections_averted": {
-         "p05": 0.004,
-         "p50": 0.0126,
-         "p95": 0.0249,
-         "mean": 0.0132
+         "p05": 0.002,
+         "p50": 0.0082,
+         "p95": 0.017,
+         "mean": 0.0087
         }
        }
       },
@@ -817,10 +817,10 @@
          "mean": 0.2372
         },
         "share_of_group_infections_averted": {
-         "p05": 0.008,
-         "p50": 0.0252,
-         "p95": 0.0498,
-         "mean": 0.0265
+         "p05": 0.004,
+         "p50": 0.0164,
+         "p95": 0.0339,
+         "mean": 0.0173
         }
        }
       },
@@ -843,10 +843,10 @@
          "mean": 0.3557
         },
         "share_of_group_infections_averted": {
-         "p05": 0.012,
-         "p50": 0.0378,
-         "p95": 0.0747,
-         "mean": 0.0397
+         "p05": 0.006,
+         "p50": 0.0247,
+         "p95": 0.0509,
+         "mean": 0.026
         }
        }
       },
@@ -869,10 +869,10 @@
          "mean": 0.4743
         },
         "share_of_group_infections_averted": {
-         "p05": 0.016,
-         "p50": 0.0504,
-         "p95": 0.0997,
-         "mean": 0.053
+         "p05": 0.008,
+         "p50": 0.0329,
+         "p95": 0.0678,
+         "mean": 0.0346
         }
        }
       },
@@ -902,16 +902,16 @@
         "mean": 0.2366
        },
        "effective_coverage": {
-        "p05": 0.0357,
-        "p50": 0.1115,
-        "p95": 0.1862,
-        "mean": 0.1112
+        "p05": 0.0179,
+        "p50": 0.0729,
+        "p95": 0.1272,
+        "mean": 0.0726
        },
        "share_of_group_infections_averted": {
-        "p05": 0.002,
-        "p50": 0.0205,
-        "p95": 0.0704,
-        "mean": 0.0263
+        "p05": 0.0011,
+        "p50": 0.013,
+        "p95": 0.0474,
+        "mean": 0.0172
        }
       }
      },
@@ -1303,7 +1303,7 @@
    "Haut-Uele: SitRep 205 prints 6,099 vaccinated of 7,011 people and a coverage of 87 %, the counts SitRep 204 printed and the sex splits SitRep 203 printed, and the reviewed record carries the row unchanged from SitRep 204 with no daily value and no dose fields; 6,099 / 7,011 = 87.0 %, and the coverage is computed from the printed counts. The logistics line's stock (6,100 received, 6,099 used, 0 remaining) does not close and is withheld. The same line reports a new stock of 4,000 doses that allowed 80 people to be vaccinated, which the unchanged 6,099 does not show; the reviewed record withholds the 4,000 and the 80, and neither enters any input (a product is named, not carried). If those 80 belong to the same list and are not in the 6,099, the coverage used here is slightly too low.",
    "A share of all cases averted is reported only for Nord-Kivu, where the vaccinated are split into frontline workers and contacts. Elsewhere the vaccinated are not split into frontline workers and contacts.",
    "Values taken from earlier SitReps and used here (6,438, 1,057 and 7,495 from SitRep 203; 4,819 from SitRep 192; 3,300 from SitReps 186-187; Bas-Uele's 2,379 and 13,202 from SitRep 186) are as printed. The SitRep 192 and 203 values are in reviewed promotion records; the others are checked by hand. The 36,070 target is in the reviewed SitRep 158 and 159 records.",
-   "Ituri: SitRep 205 prints no Ituri vaccination line; the range uses SitRep 192's 4,819 over this edition's roster, so any vaccination after SitRep 192 is left out. This edition's Ituri roster (6,756 under follow-up) is about 27 % below SitRep 204's 9,252 and about 56 % below SitRep 203's 15,231, which raises both ends of the range; if the fall does not reflect fewer contacts listed since vaccination began, the range is too high. The steady-roster multiplier (77/21) spreads this one edition's roster across the whole period since 19 September; with SitRep 204's roster of 9,252 the upper end would be about 14.2% rather than 19.5%, and with SitRep 203's roster of 15,231 about 8.6%.",
+   "Ituri: SitRep 205 prints no Ituri vaccination line; the range uses SitRep 192's 4,819 over the contacts listed since 19 September, estimated from every Ituri roster the reviewed records hold rather than from this edition's roster alone, so any vaccination after SitRep 192 is left out. From this edition the denominator is the area under the roster divided by 21, with bounds for the two ends of the window (rule in the README, set in SitRep 205). The steady-roster shortcut used until SitRep 204 would have spread this edition's short roster (6,756, against 9,252 in SitRep 204 and 15,231 in SitRep 203) across the whole period and given an upper end of 19.45%; the roster area gives 13.32%.",
    "Bas-Uele is not in the SitRep 205 vaccination record; its 2,379 and 13,202 are as printed in SitRep 186 and checked by hand. PPL means frontline workers (personnels de premiere ligne) in most SitReps. It is also expanded as persons deprived of liberty (SitReps 179 and 180, where the same hot-meals line reads personnels de premiere ligne in SitReps 181-183), as a special population (SitRep 183, Nord-Kivu) and as the most exposed populations (SitReps 182-183, Ituri), and as high-risk populations (SitRep 194, in the Tshopo, Ituri and Haut-Uele lines, where Tshopo lists front-line workers separately as TPL), as persons deprived of liberty again in SitRep 202's Tshopo care line, as vulnerable people or contacts in SitRep 202's Haut-Uele care line, and as target and contact populations (TPL/PPL) in SitRep 202's Ituri vaccination line; SitRep 202's Haut-Uele infection-prevention line counts 53 persons deprived of liberty (PPL) infected, a count the reviewed SitRep 200 record reads as front-line workers infected, and its Sud-Ubangi line reports training for persons deprived of liberty (PPL). SitRep 203's Ituri vaccination line expands PPL as key and professional populations, and its Haut-Uele burial line counts 57 'PPL' infected (not promoted in the reviewed record; not used) without expanding the abbreviation. SitRep 204 expands PPL as health staff (personnel de sante) in its Nord-Kivu and Nord-Ubangi infection-prevention lines and as providers (prestataires) in its Haut-Uele care line. SitRep 205 expands PPL as health professionals (professionnel(s) de sante) in its Nord-Kivu infection-prevention line and its Nord-Kivu and Ituri psychosocial lines, and its Haut-Uele infection-prevention line again counts 57 'PPL' infected (not promoted in the reviewed record; not used) without expanding the abbreviation."
   ]
  },
