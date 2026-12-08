@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-04",
+ "as_of": "2026-12-05",
  "caveats": [
   "These indicators describe how far detection reaches. None of them measures how long anything took: no edition prints the time from symptom onset to isolation.",
   "Neither the alert counts nor the shares are trends in transmission: the provinces reporting alerts and the alert table's definition changed over time, and each edition's figures cover the provinces in its own table.",
@@ -3234,9 +3234,25 @@
    "validated_as_suspect": 567,
    "validated_suspect_share": 0.1003,
    "verified_24h_share": 1.0
+  },
+  {
+   "alerts_reported": 4625,
+   "alerts_verified_24h": 4625,
+   "data_as_of": "2026-12-05",
+   "deaths_in_treatment_centers": 13,
+   "deaths_outside_treatment_centers": 30,
+   "deaths_outside_treatment_centers_share": 0.6977,
+   "gaps": {},
+   "new_confirmed": 90,
+   "new_confirmed_days_covered": 1,
+   "sitrep": 205,
+   "source_id": "inrb-sitrep-205-2026-12-05",
+   "validated_as_suspect": 433,
+   "validated_suspect_share": 0.0936,
+   "verified_24h_share": 1.0
   }
  ],
- "latest_sitrep": 204,
+ "latest_sitrep": 205,
  "months": [
   {
    "alerts_per_day": null,
@@ -3436,35 +3452,35 @@
    "verified_24h_share": 0.9966
   },
   {
-   "alerts_per_day": 5303,
+   "alerts_per_day": 5168,
    "closes_on": "2026-12-31",
-   "deaths_outside_treatment_centers_share": 0.6108,
-   "editions": 4,
+   "deaths_outside_treatment_centers_share": 0.6286,
+   "editions": 5,
    "editions_with": {
-    "alerts_reported": 4,
-    "deaths_outside_treatment_centers_share": 4,
-    "new_confirmed": 4,
-    "validated_suspect_share": 4,
-    "verified_24h_share": 4
+    "alerts_reported": 5,
+    "deaths_outside_treatment_centers_share": 5,
+    "new_confirmed": 5,
+    "validated_suspect_share": 5,
+    "verified_24h_share": 5
    },
    "month": "2026-12",
-   "new_confirmed_per_day": 60.5,
+   "new_confirmed_per_day": 66.4,
    "partial": true,
    "pooled": {
     "deaths_outside_treatment_centers_share": [
-     102,
-     167
+     132,
+     210
     ],
     "validated_suspect_share": [
-     2087,
-     21213
+     2520,
+     25838
     ],
     "verified_24h_share": [
-     21213,
-     21213
+     25838,
+     25838
     ]
    },
-   "validated_suspect_share": 0.0984,
+   "validated_suspect_share": 0.0975,
    "verified_24h_share": 1.0
   }
  ],
