@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-10
+
+- **Detection-reach indicators.** SitRep 208's alert table prints verified and validated counts
+  that do not reconcile with its own narrative and rate, so the reviewed record withholds them and
+  the edition gives no alert share, as for SitRep 84. Alerts recorded in SitReps 207 and 208 include
+  alerts carried from the day before.
+
 ## 2026-12-05
 
 - **Detection-reach indicators.** `data/detection-reach.json`, built by `lovs/detection_reach.py`

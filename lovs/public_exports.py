@@ -1913,10 +1913,10 @@ Detection-reach indicators, one row per data date (`editions`) and one per month
 
 | Field | Meaning |
 | --- | --- |
-| `editions[].alerts_reported`, `alerts_verified_24h`, `validated_as_suspect` | The edition's national alert-table counts as printed (alerts recorded, verified within 24 hours, validated as suspected cases); `null` when not printed |
+| `editions[].alerts_reported`, `alerts_verified_24h`, `validated_as_suspect` | The edition's national alert-table counts as printed (alerts recorded, verified within 24 hours, validated as suspected cases); `null` when not printed or withheld as a recorded source conflict |
 | `editions[].deaths_outside_treatment_centers`, `deaths_in_treatment_centers` | Confirmed deaths of the day outside and inside treatment or transit centers |
 | `editions[].new_confirmed`, `new_confirmed_days_covered` | New confirmed cases and the days they cover, declared for every edition that follows a gap (more than one only for a count reconciled from a cumulative difference) |
-| `editions[].*_share` | A share, to four decimals, only when both parts are printed in the same edition; otherwise `null` with the reason in `gaps` (SitRep 84's alert table carries a recorded source conflict; SitRep 162 prints verified alerts without the 24-hour basis) |
+| `editions[].*_share` | A share, to four decimals, only when both parts are printed in the same edition; otherwise `null` with the reason in `gaps` (the alert tables of SitReps 84 and 208 carry recorded source conflicts; SitRep 162 prints verified alerts without the 24-hour basis) |
 | `editions[].same_date_earlier_sitreps` | Earlier SitReps on the same data date; the later SitRep is the row |
 | `months[].*_share`, `months[].pooled` | Pooled: the sum of numerators over the sum of denominators across editions that print both, to four decimals; `pooled` gives each share's `[numerator, denominator]` so it can be rounded once |
 | `months[].alerts_per_day`, `new_confirmed_per_day` | Mean alerts over editions that print them, to a whole number; new confirmed cases over the days they cover, to one decimal |
@@ -2015,6 +2015,13 @@ Use the public artifacts for source review, situational awareness, citation, and
 
 
 CHANGELOG_MD = """# Changelog
+
+## 2026-12-10
+
+- **Detection-reach indicators.** SitRep 208's alert table prints verified and validated counts
+  that do not reconcile with its own narrative and rate, so the reviewed record withholds them and
+  the edition gives no alert share, as for SitRep 84. Alerts recorded in SitReps 207 and 208 include
+  alerts carried from the day before.
 
 ## 2026-12-05
 
