@@ -102,8 +102,10 @@ GAP_REASONS = frozenset({
 DEFINITIONS = {
     "alerts_reported": (
         "Alerts recorded in the edition's national alert table for the day. In July and early "
-        "August the count included alerts carried from the day before (SitReps 60 and 82 print the "
-        "split); the table's definition and the provinces in it changed over time."
+        "August, and in SitRep 207 (7 December), the count included alerts carried from the "
+        "day before (SitReps 60, 82 and 207 print the split; SitRep 207 carries 324 of its "
+        "4,400), so a rise at SitRep 207 is partly a change of definition; the table's definition "
+        "and the provinces in it changed over time."
     ),
     "verified_24h_share": (
         "Alerts printed as verified against the case definition within 24 hours, divided by alerts "
