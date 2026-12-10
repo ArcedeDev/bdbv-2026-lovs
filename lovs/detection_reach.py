@@ -70,7 +70,11 @@ REVIEWED_GAP_EDITIONS = {30: 1, 44: 1, 46: 1, 77: 1, 86: 2, 173: 1}
 # record calls the national totals unaffected, but the national validated share it gives (948 of
 # 1,141, 83%) is far above any other edition's (at most 47%), and the verified count (1,070) is
 # validated plus invalidated (948 + 122), so it carries the same column; neither share is used.
-ALERT_TABLE_CONFLICTS = {84}
+# 208: the table's validated cells make 654 (482 + 172) and its invalidated cells 5,290, closing on all
+# 5,944 alerts; the narrative prints 566 validated, which is the table's investigated column, and 5,856
+# verified (566 + 5,290), with a 6.4% validated rate that matches neither count. The record withholds
+# both national counts: they are printed, not missing.
+ALERT_TABLE_CONFLICTS = {84, 208}
 # Alert-table keys that print a verified or validated count on a basis other than the 24-hour
 # verified count and the validated-as-suspect count; an edition with only these says so.
 OTHER_VERIFIED_KEYS = ("alerts_verified", "alerts_verified_prose")
@@ -102,20 +106,21 @@ GAP_REASONS = frozenset({
 DEFINITIONS = {
     "alerts_reported": (
         "Alerts recorded in the edition's national alert table for the day. In July and early "
-        "August, and in SitRep 207 (7 December), the count included alerts carried from the "
-        "day before (SitReps 60, 82 and 207 print the split; SitRep 207 carries 324 of its "
-        "4,400), so a rise at SitRep 207 is partly a change of definition; the table's definition "
+        "August, and in SitReps 207 and 208 (7 and 8 December), the count included alerts carried "
+        "from the day before (SitReps 60, 82, 207 and 208 print the split; SitRep 207 carries 324 of "
+        "its 4,400 and SitRep 208 carries 912 of its 5,944), so a rise at SitRep 207 is partly a "
+        "change of definition; the table's definition "
         "and the provinces in it changed over time."
     ),
     "verified_24h_share": (
         "Alerts printed as verified against the case definition within 24 hours, divided by alerts "
-        "recorded in the same edition. Printed from SitRep 84 (6 August); SitRep 84's alert table "
-        "carries a recorded source conflict and is left out, and SitRep 162 prints a verified count "
+        "recorded in the same edition. Printed from SitRep 84 (6 August); the alert tables of SitReps 84 "
+        "and 208 carry recorded source conflicts and are left out, and SitRep 162 prints a verified count "
         "without the 24-hour basis, which is not combined here."
     ),
     "validated_suspect_share": (
         "Alerts validated as suspected cases, divided by alerts recorded in the same edition. Printed "
-        "from SitRep 84, left out for the same conflict; earlier editions print suspected cases of the "
+        "from SitRep 84; SitReps 84 and 208 are left out for the same conflicts; earlier editions print suspected cases of the "
         "day, a different count not combined here."
     ),
     "deaths_outside_treatment_centers_share": (
