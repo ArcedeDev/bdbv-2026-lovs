@@ -106,9 +106,10 @@ GAP_REASONS = frozenset({
 DEFINITIONS = {
     "alerts_reported": (
         "Alerts recorded in the edition's national alert table for the day. In July and early "
-        "August, and in SitReps 207 and 208 (7 and 8 December), the count included alerts carried "
-        "from the day before (SitReps 60, 82, 207 and 208 print the split; SitRep 207 carries 324 of "
-        "its 4,400 and SitRep 208 carries 912 of its 5,944), so a rise at SitRep 207 is partly a "
+        "August, and in SitReps 207 to 209 (7 to 9 December), the count included alerts carried "
+        "from the day before (SitReps 60, 82 and 207 to 209 print the split; SitRep 207 carries 324 of "
+        "its 4,400, SitRep 208 carries 912 of its 5,944 and SitRep 209 carries 211 of its 4,955), so a "
+        "rise at SitRep 207 is partly a "
         "change of definition; the table's definition "
         "and the provinces in it changed over time."
     ),
