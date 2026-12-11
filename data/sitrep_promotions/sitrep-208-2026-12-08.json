@@ -2393,7 +2393,11 @@
       "affected_health_area_footprint",
       "national_confirmed_suspect_care_split"
     ],
-    "withheld_source_conflict_fields": [],
+    "withheld_source_conflict_fields": [
+      "operational_tables.alerts_total.alerts_verified_24h",
+      "operational_tables.alerts_total.validated_as_suspect",
+      "operational_tables.alerts_total.verification_rate_pct"
+    ],
     "uganda_anchor_source_ids": [
       "who-afro-uganda-outbreak-closeout-2026-08-27"
     ],
