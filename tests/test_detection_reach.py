@@ -321,3 +321,36 @@ class PublicSurface(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class WithheldAlertCounts(unittest.TestCase):
+    """SitRep 208 prints its national validated and verified counts, and the review withholds them
+    (ALERT_TABLE_CONFLICTS). The promotion says so in `withheld_source_conflict_fields`, so a reader
+    of the record can tell a withheld count from one the edition did not print."""
+
+    FIELDS = {
+        "operational_tables.alerts_total.alerts_verified_24h",
+        "operational_tables.alerts_total.validated_as_suspect",
+        "operational_tables.alerts_total.verification_rate_pct",
+    }
+
+    def test_sitrep_208_lists_its_withheld_alert_counts_and_carries_no_value_for_them(self):
+        promotion = next(p for p in load_reviewed_promotions() if p.get("sitrep_number") == 208)
+        figures = promotion["figures"]
+        self.assertIn(208, dr.ALERT_TABLE_CONFLICTS)
+        self.assertTrue(self.FIELDS <= set(figures["withheld_source_conflict_fields"]))
+        alerts = figures["operational_tables"]["alerts_total"]
+        for path in self.FIELDS:
+            self.assertIsNone(alerts[path.rsplit(".", 1)[1]], path)
+        self.assertEqual(alerts["alerts_reported"], 5944)
+
+    def test_a_listed_alert_path_names_a_key_of_the_alert_table(self):
+        prefix = "operational_tables.alerts_total."
+        for p in load_reviewed_promotions():
+            figures = p.get("figures") or {}
+            alerts = (figures.get("operational_tables") or {}).get("alerts_total") or {}
+            for field in figures.get("withheld_source_conflict_fields") or []:
+                if field.startswith(prefix):
+                    key = field[len(prefix):]
+                    self.assertIn(key, alerts, f"SitRep {p.get('sitrep_number')}: {field}")
+                    self.assertIsNone(alerts[key], f"SitRep {p.get('sitrep_number')}: {field} is withheld but carries a value")
