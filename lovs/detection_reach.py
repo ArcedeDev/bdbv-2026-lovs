@@ -93,9 +93,11 @@ GAP_REASONS = frozenset({
     "alerts reported is zero",
     "alert table carries a recorded source conflict",
     "verified count not printed",
+    "verified count withheld for a recorded source conflict",
     "verified printed on another basis",
     "verified exceeds alerts reported",
     "validated count not printed",
+    "validated count withheld for a recorded source conflict",
     "validated printed on another basis",
     "validated exceeds alerts reported",
     "death setting not printed",
@@ -106,10 +108,11 @@ GAP_REASONS = frozenset({
 DEFINITIONS = {
     "alerts_reported": (
         "Alerts recorded in the edition's national alert table for the day. In July and early "
-        "August, and in SitReps 207 to 210 (7 to 10 December), the count included alerts carried "
-        "from the day before (SitReps 60, 82 and 207 to 210 print the split; SitRep 207 carries 324 of "
-        "its 4,400, SitRep 208 carries 912 of its 5,944, SitRep 209 carries 211 of its 4,955 and "
-        "SitRep 210 carries 395 of its 4,593), so a "
+        "August, and in SitReps 207 to 212 (7 to 12 December), the count included alerts carried "
+        "from the day before (SitReps 60, 82 and 207 to 212 print the split; SitRep 207 carries 324 of "
+        "its 4,400, SitRep 208 carries 912 of its 5,944, SitRep 209 carries 211 of its 4,955, "
+        "SitRep 210 carries 395 of its 4,593, SitRep 211 carries 299 of its 4,849 and SitRep 212 "
+        "carries 180 of its 4,787), so a "
         "rise at SitRep 207 is partly a "
         "change of definition; the table's definition "
         "and the provinces in it changed over time."
@@ -117,7 +120,8 @@ DEFINITIONS = {
     "verified_24h_share": (
         "Alerts printed as verified against the case definition within 24 hours, divided by alerts "
         "recorded in the same edition. Printed from SitRep 84 (6 August); the alert tables of SitReps 84 "
-        "and 208 carry recorded source conflicts and are left out, and SitRep 162 prints a verified count "
+        "and 208 carry recorded source conflicts and are left out, SitRep 212's verified count is withheld "
+        "for a conflict between its narrative and a province line, and SitRep 162 prints a verified count "
         "without the 24-hour basis, which is not combined here."
     ),
     "validated_suspect_share": (
@@ -247,16 +251,22 @@ def edition_rows(promotions: Iterable[Mapping]) -> list[dict]:
             gaps["verified_24h_share"] = gaps["validated_suspect_share"] = "alert table carries a recorded source conflict"
         else:
             other = lambda keys: any(printed.get(k) is not None for k in keys)  # noqa: E731
+            # A printed count the record withholds for a source conflict is not a missing count.
+            withheld = set(figures.get("withheld_source_conflict_fields") or [])
             verified_share, why = _share(
                 verified, reported,
-                missing_num=("verified printed on another basis" if other(OTHER_VERIFIED_KEYS)
+                missing_num=("verified count withheld for a recorded source conflict"
+                             if "operational_tables.alerts_total.alerts_verified_24h" in withheld
+                             else "verified printed on another basis" if other(OTHER_VERIFIED_KEYS)
                              else "verified count not printed"),
                 missing_den="alerts reported not printed", above="verified exceeds alerts reported")
             if why:
                 gaps["verified_24h_share"] = why
             validated_share, why = _share(
                 validated, reported,
-                missing_num=("validated printed on another basis" if other(OTHER_VALIDATED_KEYS)
+                missing_num=("validated count withheld for a recorded source conflict"
+                             if "operational_tables.alerts_total.validated_as_suspect" in withheld
+                             else "validated printed on another basis" if other(OTHER_VALIDATED_KEYS)
                              else "validated count not printed"),
                 missing_den="alerts reported not printed", above="validated exceeds alerts reported")
             if why:
