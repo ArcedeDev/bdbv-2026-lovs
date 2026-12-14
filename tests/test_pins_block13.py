@@ -116,5 +116,42 @@ class ResolutionTest(unittest.TestCase):
         self.assertNotIn("block13:confirmed-le-13050", decided)
 
 
+class CommittedResolutionTest(unittest.TestCase):
+    """Block 13 resolved on 2026-12-14; the appended outcomes and the registered decision."""
+
+    def test_every_pin_resolves_as_recorded_on_the_last_window_day(self) -> None:
+        from lovs.forecast import opsforecast as of
+
+        block = _ledger_block()
+        series = {pin["outcome_series"] for pin in block["points"]}
+        self.assertEqual({"data/operational-series-2026-12-10.json"}, series)
+        rows = of.load_rows(p13.REPO / series.pop())
+        for pin in block["points"]:
+            result = opsresolver.resolve_pin(pin, block, rows, dt.date.fromisoformat(pin["resolved_as_of"]))
+            self.assertEqual(pin["outcome"], result["outcome"], pin["pin_id"])
+            self.assertEqual("2026-12-08", result["observed_final_date"], pin["pin_id"])
+
+    def test_no_question_was_void_at_the_receipt(self) -> None:
+        from lovs.forecast import opsforecast as of
+
+        block = _ledger_block()
+        rows = of.load_rows(p13.REPO / "data" / "operational-series-2026-12-10.json")
+        self.assertEqual([], p8.questions_decided_before(block, rows, dt.date(2026, 11, 12)))
+
+    def test_registered_decision_makes_the_drift_adoption_permanent(self) -> None:
+        # Passed the level bootstrap first and the drift method second, so the function's
+        # "challenger" is the drift method: adopt_challenger_provisionally means drift stays.
+        q: dict[str, dict] = {}
+        for pin in _ledger_block()["points"]:
+            q.setdefault(pin["question_id"], {})[pin["method"]] = pin
+        diffs = fs.paired_metric_differences(
+            (d[p13.DRIFT]["metric"], d[p13.LEVEL]["probability"], d[p13.DRIFT]["probability"], d[p13.DRIFT]["outcome"])
+            for d in q.values())
+        decision = fs.paired_block_decision(diffs, need=3, of_metrics=4)
+        self.assertEqual("adopt_challenger_provisionally", decision["outcome"])
+        self.assertEqual(4, decision["challenger_better_on"])
+        self.assertAlmostEqual(-0.155417, decision["mean_difference"], places=6)
+
+
 if __name__ == "__main__":
     unittest.main()

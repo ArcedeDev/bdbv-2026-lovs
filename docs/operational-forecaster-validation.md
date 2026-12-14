@@ -341,6 +341,55 @@ At registration the series stood at 10,920 confirmed, 5,323 deaths, 2,940 recove
 - **Reported descriptively:** the sign-flip p-value with its floor (0.125 for four metrics), PIT positions, pins priced at or below 0.20, Brier against the pooled base rate, and the Block 8 and Block 13 differences side by side.
 - Each metric's questions are rungs of one ladder on one realised value; the unit of inference is the metric.
 
+## Block 13: resolved on 2026-12-14
+
+**How it was resolved.**
+- All 38 pins resolve from `data/operational-series-2026-12-10.json`, read with `lovs/forecast/opsresolver.py --as-of 2026-12-14`. The last data day on or before 2026-12-08 is SitRep 208 (data 2026-12-08), and every pin reads that day. No pin is stale, pending or unscoreable.
+- The extract was added with SitRep 210 (sha256 `9d5828f2f30afdb674d61be45b37b840983d1913a9b35a9a1af6f93df3fee359`, 204 rows through 2026-12-10). It reproduces byte for byte from the evidence store's SitRep packets with `tools/extract_operational_series.py --through 2026-12-10`. The frozen substrate, `data/operational-series-2026-11-07.json`, is unchanged and still matches its registered sha256.
+- Before any outcome was appended, the extract was checked value by value against the reviewed promotions in `data/sitrep_promotions/` for every data day from 2026-11-08 to 2026-12-08: 372 cells over 31 SitReps and 12 fields. The 324 cells with a value on both sides all agree; seven laboratory positivity values appear only in the extract and 41 cells are empty on both sides. None of the four Block 13 series has a missing value on either side.
+- No question is void. The registration receipt (2026-11-12T01:46:00Z) is inside its deadline, and `questions_decided_before` finds no question already settled by a data day published on or before 2026-11-12.
+- Each pin carries Block 8's four appended fields (`outcome`, `resolved_as_of`, `outcome_series`, `resolution_provenance`). No pin, probability, threshold or block status changed.
+
+**Realised values on 2026-12-08:** 12,956 confirmed cases, 6,445 confirmed deaths, 3,658 recovered and 69 affected health zones.
+
+**The decision: the drift method's adoption becomes permanent for cumulative series.** Mean threshold-Brier difference, drift method minus level bootstrap, by metric:
+
+| Metric | Difference |
+|---|---|
+| confirmed cases | -0.0004 |
+| confirmed deaths | -0.0481 |
+| health zones touched | -0.5242 |
+| recovered | -0.0489 |
+
+The mean is -0.1554 and the drift method is better on 4 of 4 metrics, which meets the registered requirement of 3. Under the rule written into the block before any outcome, the drift method's adoption becomes permanent for cumulative series. `paired_block_decision`, passed the level bootstrap's probability first, returns `adopt_challenger_provisionally`; read by argument order, that is the drift method. The decision was computed three ways: from the resolver before the outcomes were appended, and from the ledger alone afterwards, both through `forecast_scoring` and by hand. All three agree. Over the 19 questions (10 resolved YES), mean Brier is 0.151 for the drift method and 0.312 for the level bootstrap.
+
+The confirmed-cases difference is close to zero: the realised 12,956 sits between the 12,950 and 13,050 rungs. Counted as not better, it would leave the drift method better on 3 of 4 with a negative mean, which still meets the rule. In this block the methods part most on affected health zones. The count was 69 on 2026-12-08, up from 67 at registration; the drift method priced "at or below 69" at 0.448 and the level bootstrap at 0.016.
+
+**Reported descriptively, with no significance claim.**
+- Exact sign-flip p-value over metrics: 0.125, which is also the smallest attainable value for four metrics. National series move together, so the value is descriptive, not calibrated evidence.
+- Pins priced at or below 0.20: 5 drift pins with no YES, and 5 level bootstrap pins with 3 YES.
+- Brier against the pooled base rate (0.463, over the 123 resolved operational pins of record): 0.253 for Block 13's questions, beside 0.151 for the drift method and 0.312 for the level bootstrap.
+- PIT position of each realised value among a metric's thresholds, as the interval its ladder allows:
+
+| Metric | Drift method | Level bootstrap |
+|---|---|---|
+| confirmed cases | 0.01 to 0.34 | 0.59 to 0.72 |
+| confirmed deaths | 0.46 to 0.70 | 0.62 to 0.71 |
+| health zones touched | 0.00 to 0.45 | 0.00 to 0.02 |
+| recovered | 0.95 to 1.00 | 0.92 to 1.00 |
+
+- The Block 8 and Block 13 differences side by side, drift method minus level bootstrap (in Block 8 the drift method was the challenger):
+
+| Metric | Block 8 | Block 13 |
+|---|---|---|
+| confirmed cases | -0.1140 | -0.0004 |
+| confirmed deaths | -0.0490 | -0.0481 |
+| health zones touched | -0.0982 | -0.5242 |
+| recovered | +0.1325 | -0.0489 |
+
+- Recovered resolved NO on every rung for both methods: 3,658 is above the highest threshold, 3,650. Both methods placed the realised value in the top tenth of their distributions.
+- Each metric's threshold questions are rungs of one ladder on one realised value. With this block and Block 12 the operational record of record holds 123 resolved pins (mean Brier 0.161 against 0.249 for the pooled base rate); read the per-block figures beside the pooled one.
+
 ## Blocks 14 and 15 (registered 2026-11-18): Block 9's comparison again, and Block 10's questions
 
 **Why these blocks.** Block 9 was the most informative operational block: 63 of its 88 pins were priced between 0.1 and 0.9, and its outcomes split 20 YES to 24 NO. Its registered rule kept the incumbent and asks for no repeat; Block 13 therefore carried only the cumulative series. Block 14 repeats Block 9's comparison on a later window by the founder's choice, as a second prospective test, so each fluctuating metric gets a second realised value. Block 15 carries Block 10's seven questions forward. Both are generated by `lovs/forecast/pins_block14.py`.

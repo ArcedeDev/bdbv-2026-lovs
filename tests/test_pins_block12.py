@@ -184,5 +184,34 @@ class ResolutionTest(unittest.TestCase):
         self.assertEqual(opsresolver.STATUS_VOID, self._resolve("intl-uganda-case-recent13", _events())["status"])
 
 
+class CommittedResolutionTest(unittest.TestCase):
+    """The appended outcomes are what the resolver reads from the committed registry."""
+
+    def test_every_pin_resolves_as_recorded(self) -> None:
+        block = _ledger_block()
+        events = p11.load_registry()
+        for pin in block["points"]:
+            result = opsresolver.resolve_pin(pin, block, [], dt.date.fromisoformat(pin["resolved_as_of"]), events)
+            self.assertEqual(pin["outcome"], result["outcome"], pin["pin_id"])
+            hits = result["observed"].removeprefix("qualifying reports ").split(", ") if pin["outcome"] else []
+            self.assertEqual(pin["outcome_reports"], hits, pin["pin_id"])
+
+    def test_each_pin_names_the_all_country_review_after_the_grace(self) -> None:
+        reviews = {r["reviewed_at"]: r for r in p11.load_registry()["coverage_reviews"]}
+        for pin in _ledger_block()["points"]:
+            review = reviews[pin["coverage_reviewed_at"]]
+            self.assertGreater(review["reviewed_at"][:10], "2026-12-13")
+            self.assertGreaterEqual(review["reviewed_through"], "2026-12-13")
+            self.assertTrue(review["sources_checked"])
+            self.assertIn("Block 12 resolution review", review["purpose"])
+
+    def test_nested_new_country_questions_agree(self) -> None:
+        # A new neighbour or a new non-neighbour is also a new country.
+        for method in (p11.RECENT, p11.STATIONARY):
+            by_question = {p["question_id"]: p["outcome"] for p in _ledger_block()["points"] if p["method"] == method}
+            self.assertEqual(by_question["block12:new-country"],
+                             max(by_question["block12:new-neighbour"], by_question["block12:new-non-neighbour"]))
+
+
 if __name__ == "__main__":
     unittest.main()
