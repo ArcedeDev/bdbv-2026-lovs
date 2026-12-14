@@ -145,6 +145,30 @@ class AlertsRecorded(unittest.TestCase):
         self.assertIsNone(row["validated_suspect_share"])
         self.assertEqual(row["gaps"]["validated_suspect_share"], "alert table carries a recorded source conflict")
 
+    def test_a_printed_count_withheld_for_a_source_conflict_is_not_called_unprinted(self):
+        # SitRep 212 prints its national verified count and the review withholds it; validated stays.
+        promotion = _promotion(212, "2026-12-12", received=4787, validated=447)
+        promotion["figures"]["withheld_source_conflict_fields"] = [
+            "operational_tables.alerts_total.alerts_verified_24h",
+            "operational_tables.alerts_total.verification_rate_pct",
+        ]
+        row = dr.edition_rows([promotion])[0]
+        self.assertIsNone(row["verified_24h_share"])
+        self.assertEqual(row["gaps"]["verified_24h_share"], "verified count withheld for a recorded source conflict")
+        self.assertEqual(row["validated_suspect_share"], round(447 / 4787, 4))
+        self.assertIn(row["gaps"]["verified_24h_share"], dr.GAP_REASONS)
+
+    def test_a_withheld_validated_count_gets_its_own_reason(self):
+        promotion = _promotion(212, "2026-12-12", received=4787, verified=4787)
+        promotion["figures"]["withheld_source_conflict_fields"] = ["operational_tables.alerts_total.validated_as_suspect"]
+        row = dr.edition_rows([promotion])[0]
+        self.assertEqual(row["gaps"]["validated_suspect_share"], "validated count withheld for a recorded source conflict")
+        self.assertEqual(row["verified_24h_share"], 1.0)
+
+    def test_an_unprinted_verified_count_is_still_called_unprinted(self):
+        row = dr.edition_rows([_promotion(212, "2026-12-12", received=4787, validated=447)])[0]
+        self.assertEqual(row["gaps"]["verified_24h_share"], "verified count not printed")
+
 
 class DaysCovered(unittest.TestCase):
     def test_a_declared_cumulative_difference_across_a_gap_is_spread(self):
