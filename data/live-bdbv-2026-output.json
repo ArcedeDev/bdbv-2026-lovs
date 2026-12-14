@@ -30743,7 +30743,7 @@
     "schema_version": "bdbv-model-tournament-status/v2",
     "outbreak_id": "bdbv-uga-cod-2026",
     "evaluated_as_of": "2026-12-14",
-    "status": "ready_for_freeze_review",
+    "status": "frozen",
     "control": {
       "schema_version": "bdbv-model-tournament-control/v1",
       "state": "enabled",
@@ -30853,10 +30853,10 @@
       "uncertainty_policy": "do not emit iid confidence intervals for one spatially correlated round; aggregate by round before clustered uncertainty"
     },
     "next_eligible_round": {
-      "round_id": "bdbv-2026-tournament-round-003",
-      "status": "ready_for_freeze_review",
-      "first_eligible_freeze_date": "2026-12-12",
-      "days_until_freeze": 0,
+      "round_id": "bdbv-2026-tournament-round-004",
+      "status": "scheduled",
+      "first_eligible_freeze_date": "2027-01-13",
+      "days_until_freeze": 30,
       "horizon_days": 30,
       "requires_review_before_freeze": true,
       "minimum_competitors": 2,
@@ -30865,8 +30865,20 @@
       "window_start_policy": "next_utc_calendar_day_after_freeze"
     },
     "rounds": {
-      "count": 2,
-      "frozen": [],
+      "count": 3,
+      "frozen": [
+        {
+          "round_id": "bdbv-2026-tournament-round-003",
+          "status": "frozen",
+          "window_start": "2026-12-15",
+          "window_end": "2027-01-13",
+          "horizon_days": 30,
+          "target_count": 109,
+          "model_count": 2,
+          "prediction_count": 218,
+          "forecast_sha256": "13720fc40b7a3deea86d5cf1de0d3d490c38ec93f1bf491082882a1e5984a559"
+        }
+      ],
       "active": [],
       "awaiting_resolution": [
         {

@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-14
+
+- **Tournament round 003 frozen.** Round 003 is frozen from the candidate approved by pull
+  request 200 (merged 2026-12-14T05:25:25Z), built from the reviewed SitRep 212 release (data
+  date 12 December). It holds 109 target health zones in the eight affected provinces (every
+  zone in those provinces that had no confirmed case by the data date) and the same two models
+  as round 002, so 218 predictions, under resolution policy v2. Its window runs from 15 December
+  2026 to 13 January 2027 inclusive. Round 002, whose window closed on 12 December, stays frozen
+  and is resolved against the first certain table dated after its window.
+
 ## 2026-12-10
 
 - **Detection-reach indicators.** SitRep 208's alert table prints verified and validated counts
