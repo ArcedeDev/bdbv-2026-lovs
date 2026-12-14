@@ -279,3 +279,26 @@ The last 13 periods hold two first detections (Kenya and Nigeria), both outside 
 **Decision rule.** Block 11's rule, word for word: applied once, to exactly the first 12 paired hazard questions to resolve across international blocks. Block 11 resolved 4 pairs and Block 12 adds 4, so the series will hold 8 when Block 12 resolves, and the comparison stays descriptive until 12 have resolved. The three new-country questions are nested and not independent.
 
 **Scoring conditions.** As for Block 11: nothing is resolved without a registration receipt inside the deadline (2026-11-12T23:59:59Z) and a coverage review covering every day through 2026-12-13, made after it and naming its sources. Silence never resolves a pin NO.
+
+- **Status on 2026-12-14: resolved.** The coverage review was made at 2026-12-14T01:35:40Z and covers every whole day from 2026-11-11 through 2026-12-13, the last day of the evidence grace. It names the sources checked (WHO Disease Outbreak News and newsroom, the ECDC daily event page, its topic page and weekly threats report archive, the US CDC situation summary, the WHO Regional Office for Africa news, country pages and weekly situation reports, and the Uganda Ministry of Health) and those that could not be reached, and is recorded in `data/international-events.json`. The Africa CDC website returned a maintenance page (HTTP 503) at each of three attempts between 01:20 and 01:35 UTC; a press account of its 2026-12-03 briefing, read as a pointer, describes the DRC as the only country with active transmission. No authority reported a first case in any country beyond the DRC, Uganda, France, Kenya and Nigeria, a case in a DRC land neighbour, or a new Uganda case: Uganda stays at 20 confirmed in the ECDC, US CDC and WHO figures. Nothing qualifying was published on 2026-11-11 or 2026-11-12, so no question is void. No medical evacuation was first reported in the period. `lovs/forecast/opsresolver.py --as-of 2026-12-14` resolves all eight pins NO, and each carries Block 11's five appended fields.
+
+| Question | Outcome | Recent method, of record | Stationary method, comparison |
+|---|---|---|---|
+| new country | NO | 0.5447 (Brier 0.297) | 0.5177 (Brier 0.268) |
+| new DRC land neighbour | NO | 0.1138 (Brier 0.013) | 0.1855 (Brier 0.034) |
+| new non-neighbour | NO | 0.4751 (Brier 0.226) | 0.3912 (Brier 0.153) |
+| a new Uganda case | NO | 0.1354 (Brier 0.018) | 0.5979 (Brier 0.357) |
+
+- **By method.** Over the four questions, mean Brier is 0.138 for the recent method and 0.203 for the stationary method, and mean log score is -0.424 and -0.585. The three new-country questions are nested, so these are not four independent outcomes.
+- **Per-period hazard.** None of the window's four weekly periods (from 2026-11-13 to 2026-12-10) held a first detection or a Uganda case, a realised rate of 0 per period. The estimates were 0.179 (recent) and 0.167 (stationary) for any new country, 0.030 and 0.050 for a new neighbour, 0.149 and 0.117 for a new non-neighbour, and 0.036 and 0.204 for a Uganda case.
+- **Paired comparison, descriptive only.** Stationary minus recent Brier, by block:
+
+| Question | Block 11 | Block 12 |
+|---|---|---|
+| new country | -0.154 | -0.029 |
+| new DRC land neighbour | +0.037 | +0.021 |
+| new non-neighbour | -0.079 | -0.073 |
+| a new Uganda case | +0.449 | +0.339 |
+
+  Block 12's mean is +0.065, with the stationary method better on 2 of 4. Across both blocks the series holds 8 resolved pairs, with a mean of +0.064 and the stationary method better on 4 of 8. The registered rule is applied once, to exactly the first 12 pairs to resolve across international blocks, so no decision is made here and the recent method stays the forecaster of record. As registered, a quiet window favours the lower price on each pair: this window held no first detection, so each pair went to the lower price, the stationary method on the new-country and new-non-neighbour questions and the recent method on the new-neighbour and Uganda questions.
+- One outcome per question cannot separate the methods, and nothing here is a verdict on any country's response.

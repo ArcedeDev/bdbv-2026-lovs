@@ -449,19 +449,15 @@ class TestPublicExports(unittest.TestCase):
         # registered 2026-10-04) resolved on 2026-11-11, and Block 11 (9 pins,
         # registered 2026-10-07, resolution date 2026-11-04) resolved the same day
         # after its coverage review was recorded. Blocks 12 and 13 (46 pins, registered
-        # 2026-11-12) are open, resolving 2026-12-10 and 2026-12-08, and so are Blocks 14
-        # and 15 (73 pins, registered 2026-11-18, resolving 2026-12-16).
-        self.assertEqual(119, status["open_commitments"])
-        self.assertEqual(231, status["resolved_commitments"])
+        # 2026-11-12, resolution dates 2026-12-10 and 2026-12-08) resolved on 2026-12-14.
+        # Blocks 14 and 15 (73 pins, registered 2026-11-18, resolving 2026-12-16) are open.
+        self.assertEqual(73, status["open_commitments"])
+        self.assertEqual(277, status["resolved_commitments"])
         self.assertEqual(2, status["not_evaluable_commitments"])
         self.assertEqual("partially_resolved", status["status"])
-        self.assertEqual("2026-12-08", status["next_resolution_date"])
-        # The 2026-12-09 snapshot falls the day after Block 13's 2026-12-08 resolution
-        # date (no evidence grace), so its 38 open pins are reported as overdue until
-        # the block is scored; Blocks 12, 14 and 15 resolve after the snapshot.
-        overdue = status["overdue_open_commitments"]
-        self.assertEqual(38, len(overdue))
-        self.assertEqual({("2026-12-08", 0)}, {(row["resolution_date"], row["evidence_grace_days"]) for row in overdue})
+        self.assertEqual("2026-12-16", status["next_resolution_date"])
+        # Nothing open is past its resolution date at the 2026-12-10 snapshot.
+        self.assertEqual([], status["overdue_open_commitments"])
         self.assertEqual(11, len(status["blocks"]))
         ids = [block["public_group_id"] for block in status["blocks"]]
         self.assertEqual(len(ids), len(set(ids)))
@@ -473,10 +469,10 @@ class TestPublicExports(unittest.TestCase):
         block11 = next(block for block in status["blocks"] if block["registered_at"] == "2026-10-07")
         self.assertEqual(("2026-10-07", "resolved", 9, 0, "2026-10-07"), (block11["registered_at"], block11["status"], block11["resolved_count"], block11["open_count"], block11["first_published_at"]))
         november = {block["resolution_date"]: block for block in status["blocks"] if block["registered_at"] == "2026-11-12"}
-        self.assertEqual(("awaiting_resolution", 8, 8, "bdbv-2026-public-calibration-2026-11-12-to-2026-12-10"),
+        self.assertEqual(("resolved", 8, 0, "bdbv-2026-public-calibration-2026-11-12-to-2026-12-10"),
                          (november["2026-12-10"]["status"], november["2026-12-10"]["commitment_count"],
                           november["2026-12-10"]["open_count"], november["2026-12-10"]["public_group_id"]))
-        self.assertEqual(("awaiting_resolution", 38, 38), (november["2026-12-08"]["status"],
+        self.assertEqual(("resolved", 38, 0), (november["2026-12-08"]["status"],
                          november["2026-12-08"]["commitment_count"], november["2026-12-08"]["open_count"]))
         # Blocks 14 and 15 share one registration and one resolution date, so they are one group.
         late = next(block for block in status["blocks"] if block["registered_at"] == "2026-11-18")
@@ -635,8 +631,8 @@ class TestPublicExports(unittest.TestCase):
         self.assertIn("BDBV Public Package Summary", result.stdout)
         self.assertIn("confirmed cases: 13125", result.stdout)
         self.assertIn("health-zone rows: 69", result.stdout)
-        self.assertIn("open commitments: 119", result.stdout)
-        self.assertIn("resolved commitments: 231", result.stdout)
+        self.assertIn("open commitments: 73", result.stdout)
+        self.assertIn("resolved commitments: 277", result.stdout)
         for term in ("risk_adj", "risk_raw", "feature_weights", "posterior_parameters"):
             self.assertNotIn(term, result.stdout)
 
@@ -654,8 +650,8 @@ class TestPublicExports(unittest.TestCase):
         self.assertIn("confirmed primary: 13125", result.stdout)
         self.assertIn("documented attribution gap: 20", result.stdout)
         self.assertIn("rows missing data_as_of for latency: 20", result.stdout)
-        self.assertIn("open commitments: 119", result.stdout)
-        self.assertIn("resolved commitments: 231", result.stdout)
+        self.assertIn("open commitments: 73", result.stdout)
+        self.assertIn("resolved commitments: 277", result.stdout)
         self.assertIn("interface_defined_not_issued_for_this_snapshot", result.stdout)
         for term in ("risk_adj", "risk_raw", "feature_weights", "posterior_parameters"):
             self.assertNotIn(term, result.stdout)

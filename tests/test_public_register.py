@@ -346,11 +346,40 @@ class NovemberRegisterTests(unittest.TestCase):
         november = [r for r in after["calibration_commitments"] if r["registered_at"] == pins_block13.PINNED_AT]
         self.assertEqual(len(november), len(_november_published_rows()))
         self.assertTrue(all(r["axis"] and r["registered_side"] in ("yes", "no", "none") for r in november))
-        self.assertEqual(after["commitments_resolves_at"], "2026-12-08")
+        # Blocks 12 and 13 resolved on 2026-12-14, so nothing carried at 2026-11-13 is open and
+        # the clock falls back to the last resolution date reached (Block 12, 2026-12-10).
+        self.assertEqual(after["commitments_resolves_at"], "2026-12-10")
 
     def test_rows_are_appended_once(self):
         with self.assertRaises(ValueError):
             public_register.append_november_rows()
+
+
+class NovemberBlockOutcomeTests(unittest.TestCase):
+    """Blocks 12 and 13 resolved on 2026-12-14; each row carries its ledger point's outcome."""
+
+    def test_each_resolved_row_is_its_ledger_outcome_and_nothing_more(self):
+        rows = {row["ledger_id"]: row for row in _november_published_rows()}
+        points = public_register._november_points()
+        self.assertEqual(46, len(points))
+        for ledger_id, block_id, _block, point in points:
+            row = rows[ledger_id]
+            self.assertIn("outcome", point, ledger_id)
+            self.assertEqual("resolved", row["status"], ledger_id)
+            self.assertEqual({1: "yes", 0: "no"}[point["outcome"]], row["resolved_value"], ledger_id)
+            self.assertEqual("", row["score_after_resolution"], ledger_id)
+            self.assertIsNone(re.search(r"\d\.\d|%|\bp\s*=", row["resolution_note"]), ledger_id)
+            if block_id == public_register.BLOCK13_ID:
+                self.assertEqual("data/operational-series-2026-12-10.json", point["outcome_series"], ledger_id)
+            else:
+                self.assertEqual([], point["outcome_reports"], ledger_id)
+
+    def test_paired_questions_share_one_outcome(self):
+        by_question: dict = {}
+        for _ledger_id, _block_id, _block, point in public_register._november_points():
+            by_question.setdefault(point["question_id"], set()).add(point["outcome"])
+        self.assertEqual(23, len(by_question))
+        self.assertTrue(all(len(v) == 1 for v in by_question.values()))
 
 
 def _block14_published_rows():

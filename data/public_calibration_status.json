@@ -312,7 +312,7 @@
       "first_published_at": "2026-11-12",
       "horizon_days": 28,
       "not_evaluable_count": 0,
-      "open_count": 8,
+      "open_count": 0,
       "public_group_id": "bdbv-2026-public-calibration-2026-11-12-to-2026-12-10",
       "public_value_tiers": {
         "event:>=1_report": 8
@@ -320,8 +320,8 @@
       "registered_at": "2026-11-12",
       "remaining_days_from_snapshot_as_of": 0,
       "resolution_date": "2026-12-10",
-      "resolved_count": 0,
-      "status": "awaiting_resolution"
+      "resolved_count": 8,
+      "status": "resolved"
     },
     {
       "commitment_count": 38,
@@ -332,7 +332,7 @@
       "first_published_at": "2026-11-12",
       "horizon_days": 31,
       "not_evaluable_count": 0,
-      "open_count": 38,
+      "open_count": 0,
       "public_group_id": "bdbv-2026-public-calibration-2026-11-12-to-2026-12-08",
       "public_value_tiers": {
         "threshold:<=12650": 2,
@@ -358,8 +358,8 @@
       "registered_at": "2026-11-12",
       "remaining_days_from_snapshot_as_of": -2,
       "resolution_date": "2026-12-08",
-      "resolved_count": 0,
-      "status": "awaiting_resolution"
+      "resolved_count": 38,
+      "status": "resolved"
     },
     {
       "commitment_count": 73,
@@ -423,203 +423,12 @@
     }
   ],
   "ledger_rows": 352,
-  "next_resolution_date": "2026-12-08",
+  "next_resolution_date": "2026-12-16",
   "not_evaluable_commitments": 2,
-  "open_commitments": 119,
+  "open_commitments": 73,
   "outbreak_id": "bdbv-uga-cod-2026",
-  "overdue_open_commitments": [
-    {
-      "evidence_grace_days": 0,
-      "ledger_id": "bdbv-2026-cal-242",
-      "resolution_date": "2026-12-08"
-    },
-    {
-      "evidence_grace_days": 0,
-      "ledger_id": "bdbv-2026-cal-243",
-      "resolution_date": "2026-12-08"
-    },
-    {
-      "evidence_grace_days": 0,
-      "ledger_id": "bdbv-2026-cal-244",
-      "resolution_date": "2026-12-08"
-    },
-    {
-      "evidence_grace_days": 0,
-      "ledger_id": "bdbv-2026-cal-245",
-      "resolution_date": "2026-12-08"
-    },
-    {
-      "evidence_grace_days": 0,
-      "ledger_id": "bdbv-2026-cal-246",
-      "resolution_date": "2026-12-08"
-    },
-    {
-      "evidence_grace_days": 0,
-      "ledger_id": "bdbv-2026-cal-247",
-      "resolution_date": "2026-12-08"
-    },
-    {
-      "evidence_grace_days": 0,
-      "ledger_id": "bdbv-2026-cal-248",
-      "resolution_date": "2026-12-08"
-    },
-    {
-      "evidence_grace_days": 0,
-      "ledger_id": "bdbv-2026-cal-249",
-      "resolution_date": "2026-12-08"
-    },
-    {
-      "evidence_grace_days": 0,
-      "ledger_id": "bdbv-2026-cal-250",
-      "resolution_date": "2026-12-08"
-    },
-    {
-      "evidence_grace_days": 0,
-      "ledger_id": "bdbv-2026-cal-251",
-      "resolution_date": "2026-12-08"
-    },
-    {
-      "evidence_grace_days": 0,
-      "ledger_id": "bdbv-2026-cal-252",
-      "resolution_date": "2026-12-08"
-    },
-    {
-      "evidence_grace_days": 0,
-      "ledger_id": "bdbv-2026-cal-253",
-      "resolution_date": "2026-12-08"
-    },
-    {
-      "evidence_grace_days": 0,
-      "ledger_id": "bdbv-2026-cal-254",
-      "resolution_date": "2026-12-08"
-    },
-    {
-      "evidence_grace_days": 0,
-      "ledger_id": "bdbv-2026-cal-255",
-      "resolution_date": "2026-12-08"
-    },
-    {
-      "evidence_grace_days": 0,
-      "ledger_id": "bdbv-2026-cal-256",
-      "resolution_date": "2026-12-08"
-    },
-    {
-      "evidence_grace_days": 0,
-      "ledger_id": "bdbv-2026-cal-257",
-      "resolution_date": "2026-12-08"
-    },
-    {
-      "evidence_grace_days": 0,
-      "ledger_id": "bdbv-2026-cal-258",
-      "resolution_date": "2026-12-08"
-    },
-    {
-      "evidence_grace_days": 0,
-      "ledger_id": "bdbv-2026-cal-259",
-      "resolution_date": "2026-12-08"
-    },
-    {
-      "evidence_grace_days": 0,
-      "ledger_id": "bdbv-2026-cal-260",
-      "resolution_date": "2026-12-08"
-    },
-    {
-      "evidence_grace_days": 0,
-      "ledger_id": "bdbv-2026-cal-261",
-      "resolution_date": "2026-12-08"
-    },
-    {
-      "evidence_grace_days": 0,
-      "ledger_id": "bdbv-2026-cal-262",
-      "resolution_date": "2026-12-08"
-    },
-    {
-      "evidence_grace_days": 0,
-      "ledger_id": "bdbv-2026-cal-263",
-      "resolution_date": "2026-12-08"
-    },
-    {
-      "evidence_grace_days": 0,
-      "ledger_id": "bdbv-2026-cal-264",
-      "resolution_date": "2026-12-08"
-    },
-    {
-      "evidence_grace_days": 0,
-      "ledger_id": "bdbv-2026-cal-265",
-      "resolution_date": "2026-12-08"
-    },
-    {
-      "evidence_grace_days": 0,
-      "ledger_id": "bdbv-2026-cal-266",
-      "resolution_date": "2026-12-08"
-    },
-    {
-      "evidence_grace_days": 0,
-      "ledger_id": "bdbv-2026-cal-267",
-      "resolution_date": "2026-12-08"
-    },
-    {
-      "evidence_grace_days": 0,
-      "ledger_id": "bdbv-2026-cal-268",
-      "resolution_date": "2026-12-08"
-    },
-    {
-      "evidence_grace_days": 0,
-      "ledger_id": "bdbv-2026-cal-269",
-      "resolution_date": "2026-12-08"
-    },
-    {
-      "evidence_grace_days": 0,
-      "ledger_id": "bdbv-2026-cal-270",
-      "resolution_date": "2026-12-08"
-    },
-    {
-      "evidence_grace_days": 0,
-      "ledger_id": "bdbv-2026-cal-271",
-      "resolution_date": "2026-12-08"
-    },
-    {
-      "evidence_grace_days": 0,
-      "ledger_id": "bdbv-2026-cal-272",
-      "resolution_date": "2026-12-08"
-    },
-    {
-      "evidence_grace_days": 0,
-      "ledger_id": "bdbv-2026-cal-273",
-      "resolution_date": "2026-12-08"
-    },
-    {
-      "evidence_grace_days": 0,
-      "ledger_id": "bdbv-2026-cal-274",
-      "resolution_date": "2026-12-08"
-    },
-    {
-      "evidence_grace_days": 0,
-      "ledger_id": "bdbv-2026-cal-275",
-      "resolution_date": "2026-12-08"
-    },
-    {
-      "evidence_grace_days": 0,
-      "ledger_id": "bdbv-2026-cal-276",
-      "resolution_date": "2026-12-08"
-    },
-    {
-      "evidence_grace_days": 0,
-      "ledger_id": "bdbv-2026-cal-277",
-      "resolution_date": "2026-12-08"
-    },
-    {
-      "evidence_grace_days": 0,
-      "ledger_id": "bdbv-2026-cal-278",
-      "resolution_date": "2026-12-08"
-    },
-    {
-      "evidence_grace_days": 0,
-      "ledger_id": "bdbv-2026-cal-279",
-      "resolution_date": "2026-12-08"
-    }
-  ],
-  "resolved_commitments": 231,
+  "overdue_open_commitments": [],
+  "resolved_commitments": 277,
   "resolver_caveats": [
     "Rows resolve only from public MOH, WHO, Africa CDC, CDC, ECDC, INRB, or cited public authority reporting.",
     "Ambiguous or unavailable public evidence remains open until documented review.",
