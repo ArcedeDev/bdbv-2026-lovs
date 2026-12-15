@@ -447,10 +447,10 @@ class TestResponseStateContract(unittest.TestCase):
 
 
 class TestFrozenInvariants(unittest.TestCase):
-    def test_headline_13230_6600_current(self) -> None:
+    def test_headline_13298_6637_current(self) -> None:
         live = snapshot_contract.load_json(snapshot_contract.DEFAULT_SNAPSHOT_PATH)
-        self.assertEqual(live["reported_counts"]["confirmed"]["primary"], 13230)
-        self.assertEqual(live["reported_deaths"]["confirmed"]["primary"], 6600)
+        self.assertEqual(live["reported_counts"]["confirmed"]["primary"], 13298)
+        self.assertEqual(live["reported_deaths"]["confirmed"]["primary"], 6637)
 
     def test_live_contract_is_current_and_deterministic(self) -> None:
         # The pinned on-disk contract must equal build_contract(live) exactly:
@@ -519,12 +519,12 @@ class TestGeneratedPublicSnapshotResponseState(unittest.TestCase):
         # internal-agreement gate in test_promotion_national_operational.py
         # caught it both times, which is the gate to trust; this pin only tracks
         # the shipped artifact and will agree with whatever was promoted.
-        # SR212's printed national census (1082) equals the sum of its six
-        # provincial censuses, so it is kept (as in SR208 and SR209; SR210 and SR211
-        # withheld theirs). The national case-status split is not printed, so all 1082
-        # stay unclassified.
-        self.assertEqual(1082, self.response["provinceCurrent"]["national"]["patientsInIsolation"])
-        self.assertEqual(1082, self.response["provinceCurrent"]["national"]["unclassifiedInIsolation"])
+        # SR213's printed national census (1102) equals the sum of its seven
+        # provincial censuses, so it is kept (as in SR212, SR209 and SR208; SR210 and
+        # SR211 withheld theirs). The national case-status split is not printed, so
+        # all 1102 stay unclassified.
+        self.assertEqual(1102, self.response["provinceCurrent"]["national"]["patientsInIsolation"])
+        self.assertEqual(1102, self.response["provinceCurrent"]["national"]["unclassifiedInIsolation"])
         # SR185 provincial coverage is partial; missing province stocks remain unknown.
         current_provinces = self.response["provinceCurrent"]["byProvince"]
         self.assertEqual(
@@ -533,29 +533,30 @@ class TestGeneratedPublicSnapshotResponseState(unittest.TestCase):
         )
         stocks = {p: row["patientsInIsolation"] for p, row in current_provinces.items()}
         self.assertEqual(
-            {"Ituri": 323, "Nord-Kivu": 673, "Haut-Uele": 20, "Tshopo": 1, "Bas-Uele": 57,
-             "Sud-Kivu": None, "Sud-Ubangi": None, "Nord-Ubangi": 8},
+            {"Ituri": 323, "Nord-Kivu": 679, "Haut-Uele": 20, "Tshopo": 3, "Bas-Uele": 63,
+             "Sud-Kivu": None, "Sud-Ubangi": 5, "Nord-Ubangi": 9},
             stocks,
         )
-        self.assertEqual(1082, sum(v for v in stocks.values() if v is not None))
+        self.assertEqual(1102, sum(v for v in stocks.values() if v is not None))
         # Provinces without a printed stock are never filled from the national census.
         self.assertIsNone(stocks["Sud-Kivu"])
-        # SR212 prints a Haut-Uele census (20, of which 8 confirmed; its suspect count is not printed).
+        # SR213 repeats SR212's Haut-Uele census (20, of which 8 confirmed; its suspect
+        # count is not printed), kept as the day's stock.
         self.assertEqual(20, stocks["Haut-Uele"])
-        # SR212 prints an Ituri census (323 = 118 confirmed + 205 suspects) and a
-        # Nord-Ubangi census (8 suspects); it prints no Sud-Ubangi care line, so
-        # Sud-Ubangi has no printed stock and is never filled.
+        # SR213 prints an Ituri census (323 = 121 confirmed + 202 suspects), a
+        # Nord-Ubangi census (9 suspects) and, unlike SR212, a Sud-Ubangi census
+        # (5 suspects).
         self.assertEqual(323, stocks["Ituri"])
-        self.assertEqual(8, stocks["Nord-Ubangi"])
-        self.assertIsNone(stocks["Sud-Ubangi"])
+        self.assertEqual(9, stocks["Nord-Ubangi"])
+        self.assertEqual(5, stocks["Sud-Ubangi"])
         occupancy = {p: row["bedOccupancyPct"] for p, row in current_provinces.items()}
-        # SR212 prints occupancy for Ituri (30%), Haut-Uele (11%, kept as printed), Tshopo (2.3%,
-        # 1 of 44 beds) and Nord-Ubangi (21%). Its Nord-Kivu rate (77% with no bed count) does not
-        # fit its census and stays null as a printed conflict, and its Bas-Uele occupancy is printed
-        # as not calculated; the others stay null.
+        # SR213 prints occupancy for Ituri (30%), Haut-Uele (11%, repeated from SR212 and kept
+        # as printed) and Nord-Ubangi (24%). Its Tshopo rate (8.3%, one site) and its Bas-Uele
+        # rate (0% with 63 in beds) do not fit their censuses and stay null as printed conflicts;
+        # it prints no Nord-Kivu rate this time; the others stay null.
         self.assertEqual(
             {"Bas-Uele": None, "Haut-Uele": 11, "Ituri": 30, "Nord-Kivu": None,
-             "Nord-Ubangi": 21, "Sud-Kivu": None, "Sud-Ubangi": None, "Tshopo": 2.3},
+             "Nord-Ubangi": 24, "Sud-Kivu": None, "Sud-Ubangi": None, "Tshopo": None},
             occupancy,
         )
         self.assertIn("by_zone", self.response)
@@ -608,9 +609,9 @@ class TestGeneratedPublicSnapshotResponseState(unittest.TestCase):
         # CLOCK HONESTY: the responseState block's own data_as_of is the current
         # province/national operational date, while the older per-zone response
         # table keeps its own clock.
-        self.assertEqual(self.response["data_as_of"], "2026-12-12")
+        self.assertEqual(self.response["data_as_of"], "2026-12-13")
         self.assertEqual(self.response["per_zone_data_as_of"], "2026-05-30")
-        self.assertTrue(self.snapshot["as_of"].startswith("2026-12-12"))
+        self.assertTrue(self.snapshot["as_of"].startswith("2026-12-13"))
 
     def test_generated_snapshot_province_scope_labelled(self) -> None:
         # Province roll-ups are labelled province scope (aggregations), never
