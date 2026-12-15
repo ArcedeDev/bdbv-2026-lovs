@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-15
+
+- **Spacing in public text.** Numbers that ran into the neighbouring words in the NUMBERS_AUDIT
+  contract paragraphs and in the descriptive method chain (for example "retains69zones") are now
+  spaced. Only spaces were inserted, plus one list comma in the Uganda anchor note; no figure or
+  wording changed.
+
 ## 2026-12-14
 
 - **Tournament round 003 frozen.** Round 003 is frozen from the candidate approved by pull
