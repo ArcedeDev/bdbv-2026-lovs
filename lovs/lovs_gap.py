@@ -199,7 +199,7 @@ def _lab_bottleneck_signal(snapshot: lovs_reconciler.OutbreakSnapshot) -> str:
 def _vaccine_feasibility(snapshot: lovs_reconciler.OutbreakSnapshot) -> str:
     """Vaccine availability is a function of pathogen species.
 
-    Zaire ebolavirus (EBOV-Z) has Ervebo (rVSV-ZEBOV) licensed.
+    Zaire ebolavirus (EBOV-Z) has a licensed vaccine.
     Bundibugyo (BDBV) has no licensed vaccine as of 2024; clinical-trial
     candidates exist.
     Sudan ebolavirus (SUDV) has no licensed vaccine; trial-stage products.

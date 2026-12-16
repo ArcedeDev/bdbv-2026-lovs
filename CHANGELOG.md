@@ -2,6 +2,13 @@
 
 ## 2026-12-15
 
+- **Vaccine, treatment and study names.** Public text no longer names a vaccine, a treatment
+  product or a study. The NUMBERS_AUDIT notes, the source manifest's figure notes, the evidence
+  chains, the vaccine field-effectiveness inputs and the method text of every vaccine scenario
+  describe them without the name (for example "a study not named here"), and the manifest's
+  vaccination rows no longer carry a study-name field. No figure changed. The
+  reviewed SitRep promotions up to SitRep 212 keep their reviewer's wording, because the frozen
+  tournament rounds bind those files byte for byte.
 - **Spacing in public text.** Numbers that ran into the neighbouring words in the NUMBERS_AUDIT
   contract paragraphs and in the descriptive method chain (for example "retains69zones") are now
   spaced. Only spaces were inserted, plus one list comma in the Uganda anchor note; no figure or
