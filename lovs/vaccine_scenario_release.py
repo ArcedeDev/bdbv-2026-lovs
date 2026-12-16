@@ -78,10 +78,10 @@ def method_inputs(**over: Param) -> ModelInputs:
     kw = dict(
         ve_zaire=Param("ve_zaire", "ve_posterior", TRIAL_COUNTS, "source", TRIAL_SOURCE),
         strain_match=Param("strain_match", "uniform", (0.0, 1.0), "assumption",
-                           "ASSUMPTION: no human or field estimate of Ervebo protection against BDBV. "
+                           "ASSUMPTION: no human or field estimate of protection against BDBV from the Zaire ebolavirus vaccine in use. "
                            "Macaque lethal-challenge studies are small and mixed (from their abstracts): one "
-                           "rVSV-ZEBOV dose gave 75% survival after BDBV challenge against 25% in controls "
-                           "(Falzarano 2011, 10.1093/infdis/jir350); one dose of a blended rVSV-SUDV/ZEBOV "
+                           "dose of a Zaire ebolavirus vaccine gave 75% survival after BDBV challenge against 25% in controls "
+                           "(Falzarano 2011, 10.1093/infdis/jir350); one dose of a blended Sudan and Zaire ebolavirus "
                            "vaccine left 1 of 3 surviving, as in controls, while a heterologous prime-boost "
                            "protected all (Mire 2013, 10.1371/journal.pntd.0002600). Survival after high-dose "
                            "challenge is not protection against infection, so S keeps a uniform ignorance "
@@ -92,7 +92,7 @@ def method_inputs(**over: Param) -> ModelInputs:
                       "measure potency of doses given"),
         durability=Param("durability", "uniform", (0.95, 1.0), "assumption",
                          "ASSUMPTION: protection kept over a 90-day horizon; 79.5% antibody responders at "
-                         "12 months (PREVAIL I, Kennedy 2017, 10.1056/NEJMoa1614067), binding antibody flat "
+                         "12 months (Kennedy 2017, 10.1056/NEJMoa1614067), binding antibody flat "
                          "over years 1-5 (Huttner 2023, 10.1016/j.cmi.2023.08.026), 76.8% of DRC health "
                          "workers seropositive against the Kikwit glycoprotein (38.3% against Mayinga) after "
                          "more than 3 years (Kahusu 2025, abstract, "
@@ -101,7 +101,7 @@ def method_inputs(**over: Param) -> ModelInputs:
         onset_days=Param("onset_days", "uniform", (3.0, 10.0), "assumption",
                          "ASSUMPTION: days to protection 3-10. Upper end set by the trial's 0 vaccinee "
                          "cases with onset >= 10 d (Henao-Restrepo 2017). Lower end: 2.5% responders at "
-                         "week 1 (PREVAIL I, Kennedy 2017), 19/20 seroconverted by day 14 at 20 million PFU "
+                         "week 1 (Kennedy 2017), 19/20 seroconverted by day 14 at 20 million PFU "
                          "(Regules 2017, 10.1056/NEJMoa1414216), macaques 2/3 protected when vaccinated 3 d before "
                          "challenge (Marzi 2015, 10.1126/science.aab3920)"),
         horizon_days=Param("horizon_days", "fixed", (90.0,), "assumption",
@@ -670,11 +670,11 @@ def build_artifact(inputs: Mapping, *, ring: Mapping | None = None, promoted: li
             {"label": "Henao-Restrepo et al., Lancet 2017 (Guinea ring trial, Zaire ebolavirus)",
              "doi": "10.1016/S0140-6736(16)32621-6"},
             {"label": f"INSP SitRep {n} and the earlier SitReps named in each input's source"},
-            {"label": "Falzarano et al., J Infect Dis 2011 (rVSV-ZEBOV, macaques, BDBV challenge)",
+            {"label": "Falzarano et al., J Infect Dis 2011 (a Zaire ebolavirus vaccine, macaques, BDBV challenge)",
              "doi": "10.1093/infdis/jir350"},
-            {"label": "Mire et al., PLoS Negl Trop Dis 2013 (rVSV vaccines, macaques, BDBV challenge)",
+            {"label": "Mire et al., PLoS Negl Trop Dis 2013 (ebolavirus vaccines, macaques, BDBV challenge)",
              "doi": "10.1371/journal.pntd.0002600"},
-            {"label": "Kennedy et al., N Engl J Med 2017 (PREVAIL I)", "doi": "10.1056/NEJMoa1614067"},
+            {"label": "Kennedy et al., N Engl J Med 2017 (Liberia vaccine trial)", "doi": "10.1056/NEJMoa1614067"},
             {"label": "Regules et al., N Engl J Med 2017", "doi": "10.1056/NEJMoa1414216"},
             {"label": "Marzi et al., Science 2015", "doi": "10.1126/science.aab3920"},
             {"label": "Huttner et al., Clin Microbiol Infect 2023", "doi": "10.1016/j.cmi.2023.08.026"},
@@ -685,7 +685,7 @@ def build_artifact(inputs: Mapping, *, ring: Mapping | None = None, promoted: li
              "doi": "10.1056/NEJMoa1904387"},
             {"label": "WHO Ebola Response Team, N Engl J Med 2014 (serial interval and incubation)",
              "doi": "10.1056/NEJMoa1411100"},
-            {"label": "WHO and INRB, preliminary results on rVSV-ZEBOV-GP ring vaccination in the DRC, "
+            {"label": "WHO and INRB, preliminary results on Ebola ring vaccination in the DRC, "
                       "April 2019 (index onset to ring vaccination delay, early-case share)"},
         ],
         "limitations": [

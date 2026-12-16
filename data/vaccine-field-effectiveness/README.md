@@ -2,7 +2,7 @@
 
 Review tier, scenario lane. Situational evidence, not clinical or vaccine advice.
 
-For each INSP SitRep, one artifact answers two questions for the vaccination given (Ervebo, a Zaire ebolavirus vaccine). First, how much protection against Bundibugyo virus would follow for each assumed strain match S, the share of Zaire protection that carries over. Second, what share of infections that protection averts directly. S is not identified by any SitRep or published study, so results are given at S = 0, 0.25, 0.5, 0.75 and 1. A summary under a uniform prior on S is also given; it reflects that prior, not data.
+For each INSP SitRep, one artifact answers two questions for the vaccination given (a licensed Zaire ebolavirus vaccine). First, how much protection against Bundibugyo virus would follow for each assumed strain match S, the share of Zaire protection that carries over. Second, what share of infections that protection averts directly. S is not identified by any SitRep or published study, so results are given at S = 0, 0.25, 0.5, 0.75 and 1. A summary under a uniform prior on S is also given; it reflects that prior, not data.
 
 The method is `lovs/vaccine_field_effectiveness.py`. The per-release build is `lovs/vaccine_scenario_release.py`.
 
