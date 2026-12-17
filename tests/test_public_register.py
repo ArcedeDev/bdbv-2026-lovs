@@ -7,7 +7,7 @@ import unittest
 import unittest.mock
 from pathlib import Path
 
-from lovs.forecast import pins_block8, pins_block13, pins_block14, public_register
+from lovs.forecast import pins_block8, pins_block13, pins_block14, pins_block16, public_register
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 PUBLIC_RECORD = REPO_ROOT / "data" / "public_calibration_commitments.json"
@@ -276,12 +276,12 @@ class EvidenceGraceTests(unittest.TestCase):
         self.assertEqual(set(), operational - set(grace))
         open_pins = {row["pin_id"] for row in published if row["status"] == "open" and row.get("pin_id")}
         self.assertEqual(set(), open_pins - set(grace))
-        # Blocks 11 and 12 register 3 days of evidence grace; Blocks 5 to 10 and 13 to 15 register none.
+        # Blocks 11 and 12 register 3 days of evidence grace; Blocks 5 to 10 and 13 to 17 register none.
         by_prefix = {}
         for pin_id, days in grace.items():
             by_prefix.setdefault(pin_id.split("-")[0], set()).add(days)
         self.assertEqual({"IN11": {3}, "IN12": {3}, "OP6": {0}, "ST7": {0}, "TR8": {0}, "RS9": {0}, "LF10": {0},
-                          "TR13": {0}, "RS14": {0}, "LF15": {0}}, by_prefix)
+                          "TR13": {0}, "RS14": {0}, "LF15": {0}, "TR16": {0}, "RS17": {0}}, by_prefix)
 
 
 def _november_published_rows():
@@ -456,6 +456,84 @@ class Block14RegisterTests(unittest.TestCase):
     def test_rows_are_appended_once(self):
         with self.assertRaises(ValueError):
             public_register.append_block14_15_rows()
+
+
+def _block16_published_rows():
+    record = json.loads(PUBLIC_RECORD.read_text(encoding="utf-8"))
+    return [row for row in record["commitments"] if row["registered_at"] == pins_block16.PINNED_AT]
+
+
+class Block16RegisterTests(unittest.TestCase):
+    """Blocks 16 and 17: derived from the ledger, numbered from 353, no probability."""
+
+    def test_published_rows_are_exactly_what_the_ledger_derives(self):
+        self.assertEqual(public_register.block16_17_rows(), _block16_published_rows())
+
+    def test_rows_are_numbered_from_353_once_each_block_16_first(self):
+        rows = _block16_published_rows()
+        ledger = json.loads(public_register.OPERATIONAL_LEDGER.read_text(encoding="utf-8"))
+        sizes = {b["block_id"]: len(b["points"]) for b in ledger["blocks"]
+                 if b["block_id"] in public_register.BLOCK16_17_IDS}
+        self.assertEqual((38, 46), (sizes[public_register.BLOCK16_ID], sizes[public_register.BLOCK17_ID]))
+        self.assertEqual(len(rows), sum(sizes.values()))
+        self.assertEqual([row["ledger_id"] for row in rows],
+                         [f"bdbv-2026-cal-{353 + i:03d}" for i in range(len(rows))])
+        n16 = sizes[public_register.BLOCK16_ID]
+        self.assertTrue(all(r["pin_id"].startswith("TR16-") for r in rows[:n16]))
+        self.assertTrue(all(r["pin_id"].startswith("RS17-") for r in rows[n16:]))
+        # Numbering continues from the last earlier row, and the record ends with these rows.
+        record = json.loads(PUBLIC_RECORD.read_text(encoding="utf-8"))["commitments"]
+        earlier = [row["ledger_id"] for row in record if row["registered_at"] < pins_block16.PINNED_AT]
+        self.assertEqual("bdbv-2026-cal-352", max(earlier))
+        self.assertEqual(rows, record[-len(rows):])
+
+    def test_every_block_16_17_pin_has_an_axis_and_a_side(self):
+        axes = public_register.axis_by_pin()
+        leans = public_register.lean_by_ledger_id()
+        for row in _block16_published_rows():
+            self.assertEqual(axes[row["pin_id"]], "intensity" if row["pin_id"].startswith("TR16-") else "operational")
+            self.assertEqual(leans[row["ledger_id"]][:2], ("pin_id", row["pin_id"]))
+
+    def test_no_probability_reaches_the_block_16_17_rows(self):
+        for row in _block16_published_rows():
+            text = json.dumps(row)
+            self.assertIsNone(re.search(r"\d\.\d{2,}", text), row["ledger_id"])
+            self.assertNotIn("probability", text, row["ledger_id"])
+
+    def test_comparison_rows_say_they_are_not_the_forecast_of_record(self):
+        for row in _block16_published_rows():
+            challenger = row["control_role"] == "method_comparison_challenger"
+            self.assertEqual("not the programme's forecast of record" in row["notes"], challenger, row["ledger_id"])
+            self.assertEqual("The challenger's registered forecast" in row["public_question"], challenger,
+                             row["ledger_id"])
+            if row["pin_id"].startswith("TR16-"):
+                self.assertEqual("made permanent under Block 13's" in row["notes"], not challenger, row["ledger_id"])
+        roles = {row["control_role"] for row in _block16_published_rows()}
+        self.assertEqual({"method_comparison_incumbent", "method_comparison_challenger"}, roles)
+
+    def test_first_published_date_matches_the_registration_receipt(self):
+        ledger = json.loads(public_register.OPERATIONAL_LEDGER.read_text(encoding="utf-8"))
+        for block in ledger["blocks"]:
+            if block["block_id"] in public_register.BLOCK16_17_IDS:
+                receipt = block["registration"].get("registration_receipt")
+                if receipt is not None:
+                    self.assertEqual(receipt["public_at_utc"][:10], public_register.BLOCK16_FIRST_PUBLISHED_AT)
+        for row in _block16_published_rows():
+            self.assertEqual(row["first_published_at"], public_register.BLOCK16_FIRST_PUBLISHED_AT)
+
+    def test_the_site_refresh_carries_block_16_17_rows_only_after_registration(self):
+        import refresh_pipeline
+
+        before = refresh_pipeline.carry_forward_commitments("2026-12-16")["calibration_commitments"]
+        self.assertFalse([r for r in before if r["registered_at"] == pins_block16.PINNED_AT])
+        after = refresh_pipeline.carry_forward_commitments("2026-12-18")
+        rows = [r for r in after["calibration_commitments"] if r["registered_at"] == pins_block16.PINNED_AT]
+        self.assertEqual(len(rows), len(_block16_published_rows()))
+        self.assertTrue(all(r["axis"] and r["registered_side"] in ("yes", "no", "none") for r in rows))
+
+    def test_rows_are_appended_once(self):
+        with self.assertRaises(ValueError):
+            public_register.append_block16_17_rows()
 
 
 if __name__ == "__main__":

@@ -1,5 +1,38 @@
 # Changelog
 
+## 2026-12-17
+
+- **Calibration Blocks 16 and 17 registered.** They are rows `bdbv-2026-cal-353` to `-436`,
+  derived from `data/operational-calibration-ledger.json` by
+  `lovs/forecast/public_register.py` with no model probability. Both resolve 2027-01-14 and
+  read only data days from 2026-12-18. They are priced from a new frozen extract,
+  `data/operational-series-2026-12-14.json` (SitRep 214, data 2026-12-14), which keeps every
+  row of the 2026-12-10 extract unchanged; for SitReps 186 to 214 the values of every series
+  these blocks use match the reviewed promotions.
+  - Block 16 (`lovs/forecast/pins_block16.py`, 38 pins) repeats Block 13 on the four
+    cumulative series. Block 13's rule made the 28-day drift method's adoption permanent, so
+    it is the forecaster of record and the level bootstrap is priced beside it at the same
+    thresholds. If the level bootstrap now does better by the rule the drift method met (a
+    negative mean difference, level bootstrap minus drift method, and wins on at least 3 of 4
+    metrics), the drift method returns to provisional status and the next trajectory block
+    decides. Blocks 8 and 13 reported the difference with the opposite sign.
+  - Block 17 (46 pins) repeats Block 14's comparison of the level bootstrap (incumbent) and
+    the 21-day levels challenger, in Block 14's roles because Block 14, whose window ends on
+    2026-12-16, has not resolved. It carries five of Block 14's seven metrics: national lab
+    positivity is not printed from SitRep 206, and from SitRep 207 the national alert total
+    counts alerts carried over from the day before, which the editions from SitRep 84 to 206
+    did not. Block 9's rule scaled to five metrics asks for wins on 4 of 5. What a win means depends on Block 14's decision. If
+    Block 14 keeps the incumbent or is inconclusive, a win is a provisional adoption of the
+    challenger and no win keeps the incumbent. If Block 14 adopts the challenger, a win makes
+    that adoption permanent and no win leaves the level bootstrap as the forecaster of record.
+  - Every question names the value it resolves on: the value in the reviewed record of the
+    SitRep, the DRC national count for case and death series, the total Nord-Kivu census, the
+    contact follow-up rate over the provinces that report, and the UTC date of the first
+    insp.cd post for the publication lag.
+  - Block 15's low-count and feed questions are not repeated. They repeat only when a data day
+    in the month to the cutoff reports 30 or fewer new confirmed cases; from 2026-11-15 to
+    2026-12-14 the daily count stayed between 39 and 109.
+
 ## 2026-12-15
 
 - **Vaccine, treatment and study names.** Public text no longer names a vaccine, a treatment
