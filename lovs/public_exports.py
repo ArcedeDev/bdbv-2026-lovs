@@ -2016,6 +2016,14 @@ Use the public artifacts for source review, situational awareness, citation, and
 
 CHANGELOG_MD = """# Changelog
 
+## 2026-12-17
+
+- **Nord-Kivu care occupancy wording (data 14 December 2026).** The reviewed note said the
+  edition printed no occupancy percentage and then cited the withheld rate as printed 76.3%.
+  The edition prints only the ratio, 429 of 562 beds; 76.3% is our division of it. The note now
+  cites the rate as derived. No figure changed. Reviewed promotions are now refused when a note
+  marks a rate as not printed and also cites the same rate as printed.
+
 ## 2026-12-15
 
 - **Vaccine, treatment and study names.** Public text no longer names a vaccine, a treatment

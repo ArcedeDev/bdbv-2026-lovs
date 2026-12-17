@@ -452,3 +452,27 @@ class TestDerivedZoneAudit(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class UnprintedPercentageWordingTests(unittest.TestCase):
+    """A derived rate (the edition printed none) is never also cited as printed."""
+
+    def _figures(self, note: str) -> dict:
+        return {"preserved_conflicts": [note]}
+
+    def test_derived_rate_cited_as_printed_is_refused(self) -> None:
+        note = "Occupancy is 429 of 562 beds (76.3%, no percentage printed), withheld (conflict, printed 76.3%)."
+        with self.assertRaises(sitrep_promotions.SitRepPromotionError):
+            sitrep_promotions._validate_unprinted_percentages(self._figures(note), pathlib.Path("x"))
+
+    def test_derived_rate_cited_as_derived_passes(self) -> None:
+        note = "Occupancy is 429 of 562 beds (76.3%, no percentage printed), withheld (conflict, derived 76.3%)."
+        sitrep_promotions._validate_unprinted_percentages(self._figures(note), pathlib.Path("x"))
+
+    def test_another_printed_rate_in_the_same_note_passes(self) -> None:
+        note = "Ratio 429 of 562 (76.3%, no percentage printed); validated printed 10.0%."
+        sitrep_promotions._validate_unprinted_percentages(self._figures(note), pathlib.Path("x"))
+
+    def test_every_reviewed_promotion_holds_the_rule(self) -> None:
+        for payload in sitrep_promotions.load_reviewed_promotions():
+            sitrep_promotions._validate_unprinted_percentages(payload["figures"], pathlib.Path(str(payload["sitrep_number"])))

@@ -427,6 +427,33 @@ def movement_detail_advisory_lines(entries: list[str]) -> list[str]:
     ]
 
 
+_UNPRINTED_PCT = re.compile(r"(\d+(?:\.\d+)?)%, no percentage printed")
+
+
+def _strings(value: Any) -> list[str]:
+    if isinstance(value, str):
+        return [value]
+    if isinstance(value, dict):
+        return [s for v in value.values() for s in _strings(v)]
+    if isinstance(value, list):
+        return [s for v in value for s in _strings(v)]
+    return []
+
+
+def _validate_unprinted_percentages(figures: dict[str, Any], path: pathlib.Path) -> None:
+    """A rate the reviewer derived because the edition printed none ("76.3%, no
+    percentage printed") must never be cited in the same note as a printed rate
+    ("printed 76.3%"): the reader would be told both that the edition printed it
+    and that it did not. Cite it as derived instead."""
+    for text in _strings(figures):
+        for value in set(_UNPRINTED_PCT.findall(text)):
+            if re.search(rf"\bprinted (?:as )?{re.escape(value)}%", text):
+                raise SitRepPromotionError(
+                    f"{path}: a note says {value}% was not printed and also cites it as "
+                    f"printed {value}%; cite the derived rate as derived"
+                )
+
+
 def validate_promotion(
     payload: dict[str, Any],
     *,
@@ -514,6 +541,7 @@ def validate_promotion(
         if missing_lab:
             raise SitRepPromotionError(f"{path}: missing lab fields {missing_lab}")
     _validate_care_occupancy_states(figures, path)
+    _validate_unprinted_percentages(figures, path)
     review = payload.get("review")
     if not isinstance(review, dict):
         raise SitRepPromotionError(f"{path}: review must be an object")
