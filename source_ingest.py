@@ -1193,6 +1193,47 @@ def _wp_array_payload(payload: object, label: str) -> list[dict]:
     )
 
 
+# HTTP statuses insp.cd's bot challenge has been seen to answer with. A PDF refused
+# with one of these stops the pull: asking again for the next edition only adds
+# requests to a host that has already said no.
+_CHALLENGE_STATUSES = frozenset({403, 415, 429, 503})
+
+
+def _upstream_challenge(raw: bytes, content_type: str) -> str | None:
+    """Name an HTML page served where JSON or a PDF was expected, else None.
+
+    From 2026-12-17 insp.cd's Cloudflare answered automated requests with a
+    "One moment, please..." page, sometimes as HTTP 415 and sometimes as HTTP 200.
+    Read as JSON it surfaced only as an opaque decode error; written to the
+    dropbox as a .pdf it would be hashed and reviewed as if it were the edition.
+    """
+    head = raw[:2048].lstrip()
+    if head.startswith((b"[", b"{", b"%PDF")):
+        return None
+    if "html" not in (content_type or "").lower() and not head.lower().startswith((b"<!doctype", b"<html")):
+        return None
+    match = re.search(rb"<title>([^<]{0,120})</title>", raw[:65536], re.IGNORECASE)
+    title = match.group(1).decode("utf-8", "replace").strip() if match else "no title"
+    return f"an HTML page ({_upstream_text(title)}), likely an upstream bot challenge"
+
+
+def _not_a_pdf(raw: bytes, content_type: str) -> str | None:
+    """Why these bytes are not a PDF, or None when they are one."""
+    if b"%PDF-" in raw[:1024]:
+        return None
+    challenge = _upstream_challenge(raw, content_type)
+    if challenge:
+        return f"not a PDF: {challenge}"
+    return f"not a PDF: {len(raw)} bytes, content_type={_upstream_text(content_type)}"
+
+
+def _wp_json(raw: bytes, content_type: str, label: str) -> object:
+    challenge = _upstream_challenge(raw, content_type)
+    if challenge:
+        raise ValueError(f"INSP WordPress {label} blocked: got {challenge}, not JSON")
+    return json.loads(raw.decode("utf-8"))
+
+
 def _insp_wordpress_payload(source: dict, fetch_fn) -> tuple[list[dict], list[dict], bytes, bytes, int | None, int | None, str, str]:
     request = source.get("api_request") or {}
     root = request["url"]
@@ -1219,16 +1260,16 @@ def _insp_wordpress_payload(source: dict, fetch_fn) -> tuple[list[dict], list[di
     headers = {"Accept": "application/json"}
     posts_raw, posts_status, posts_type = fetch_fn(posts_url, headers=headers)
     media_raw, media_status, media_type = fetch_fn(media_url, headers=headers)
-    posts = _wp_array_payload(json.loads(posts_raw.decode("utf-8")), "posts")
-    media = _wp_array_payload(json.loads(media_raw.decode("utf-8")), "media")
+    posts = _wp_array_payload(_wp_json(posts_raw, posts_type, "posts"), "posts")
+    media = _wp_array_payload(_wp_json(media_raw, media_type, "media"), "media")
     if not posts:
         posts_url = _wp_endpoint(root, posts_path, {"per_page": 20, "_embed": 1})
         posts_raw, posts_status, posts_type = fetch_fn(posts_url, headers=headers)
-        posts = _wp_array_payload(json.loads(posts_raw.decode("utf-8")), "posts fallback")
+        posts = _wp_array_payload(_wp_json(posts_raw, posts_type, "posts fallback"), "posts fallback")
     if not media:
         media_url = _wp_endpoint(root, media_path, {"per_page": 50})
         media_raw, media_status, media_type = fetch_fn(media_url, headers=headers)
-        media = _wp_array_payload(json.loads(media_raw.decode("utf-8")), "media fallback")
+        media = _wp_array_payload(_wp_json(media_raw, media_type, "media fallback"), "media fallback")
     media.extend(_insp_media_by_parent(posts, media, media_path, root, fetch_fn, headers))
     return posts, media, posts_raw, media_raw, posts_status, media_status, posts_type, media_type
 
@@ -1800,6 +1841,10 @@ def pull_insp_media_document_source(
         except (OSError, TimeoutError, urllib.error.URLError, urllib.error.HTTPError) as exc:
             print(f"  FAILED {source_id}: {exc}")
             continue
+        not_pdf = _not_a_pdf(raw, ctype)
+        if not_pdf:
+            print(f"  FAILED {source_id}: {not_pdf}; not staged")
+            continue
         path = DROPBOX / f"{source_id}.pdf"
         _write_dropbox_file(path, raw)
         _write_sidecar(
@@ -1881,8 +1926,18 @@ def pull_insp_wordpress_source(
     # two pulls, and the loss is silent: the next capture looks perfectly healthy.
     floor = _reviewed_sitrep_floor()
     wanted = [row for row in editions if row[0] > floor] if floor is not None else editions[-1:]
-    if not wanted:
-        wanted = editions[-1:]
+    # Each PDF is requested once: an edition already staged in the dropbox (same
+    # media id, sidecar present) is waiting for review, not for another download,
+    # and nothing at or below the reviewed floor is requested at all. That keeps
+    # the load on the publisher to one request per new edition.
+    already_staged: list[str] = []
+    pending = []
+    for number, post, item in wanted:
+        if _insp_pdf_path(number, post, item, as_of).with_suffix(".pdf.meta.json").exists():
+            already_staged.append(f"N{number:03d}")
+        else:
+            pending.append((number, post, item))
+    wanted = pending
 
     api_bundle = {
         "posts": posts,
@@ -1894,19 +1949,34 @@ def pull_insp_wordpress_source(
 
     staged: list[str] = []
     failed: list[str] = []
+    blocked: str | None = None
     for number, post, item in wanted:
+        if blocked:
+            failed.append(f"N{number:03d} (not requested: {blocked})")
+            continue
         pdf_url = str(item.get("source_url") or "")
         try:
             pdf_raw, pdf_status, pdf_type = fetch_fn(pdf_url)
-        except (OSError, TimeoutError, urllib.error.URLError, urllib.error.HTTPError) as exc:
+        except urllib.error.HTTPError as exc:
             # An edition the feed advertises but will not serve is a real gap, not
             # a reason to carry on quietly with the ones that did download.
+            if exc.code in _CHALLENGE_STATUSES:
+                blocked = f"insp.cd refused N{number:03d} with HTTP {exc.code}"
             failed.append(f"N{number:03d} ({exc})")
+            continue
+        except (OSError, TimeoutError, urllib.error.URLError) as exc:
+            failed.append(f"N{number:03d} ({exc})")
+            continue
+        not_pdf = _not_a_pdf(pdf_raw, pdf_type)
+        if not_pdf:
+            # A challenge page served with HTTP 200 must never be staged as the
+            # edition: its hash would enter review as if it were the SitRep.
+            blocked = f"insp.cd served N{number:03d} as {not_pdf}"
+            failed.append(f"N{number:03d} ({not_pdf}; not staged)")
             continue
 
         post_day = _day(str(post.get("date") or "")) or as_of
         post_id = post.get("id")
-        media_id = item.get("id")
         stem = f"insp-wordpress-sitrep-n{number:03d}"
 
         api_path = DROPBOX / f"{stem}-api-wp{post_id}-{post_day}.json"
@@ -1924,7 +1994,7 @@ def pull_insp_wordpress_source(
             ),
         )
 
-        pdf_path = DROPBOX / f"{stem}-pdf-media{media_id}-{post_day}.pdf"
+        pdf_path = _insp_pdf_path(number, post, item, as_of)
         _write_dropbox_file(pdf_path, pdf_raw)
         _write_sidecar(
             pdf_path.with_name(pdf_path.name + ".meta.json"),
@@ -1933,7 +2003,7 @@ def pull_insp_wordpress_source(
                 post,
                 item,
                 number,
-                source_id=f"{stem}-pdf-media{media_id}-{post_day}",
+                source_id=pdf_path.name[: -len(".pdf")],
                 retrieved_at=retrieved_at,
                 feed_numbers=feed_numbers,
             ),
@@ -1949,15 +2019,28 @@ def pull_insp_wordpress_source(
     print(f"  feed carries N{feed_numbers[0]:03d}-N{feed_numbers[-1]:03d} ({len(feed_numbers)} editions)")
     if floor is not None:
         print(f"  highest reviewed promotion is N{floor:03d}; staging everything above it")
+    if already_staged:
+        print(f"  already staged, not requested again: {', '.join(already_staged)}")
+    if not wanted and not already_staged:
+        print("  nothing above the reviewed floor; no PDF requested")
     print(f"  posts status={posts_status} media status={media_status} bytes={len(posts_raw) + len(media_raw)}")
     for line in staged:
         print(f"  staged {line}")
     for line in failed:
         print(f"  FAILED {line}")
+    if blocked:
+        print(f"  BLOCKED {blocked}. Stopped without retrying; do not work around the challenge.")
+        print("  Retry at the next scheduled pull, or place the PDF by hand in")
+        print(f"  {_display_path(DROPBOX)} with a <file>.meta.json sidecar and archive it with --ingest.")
     print("\nNext: review sidecars, extract/validate SitRep tables, then archive each with:")
     print("  python3 source_ingest.py --ingest '<staged api json>'")
     print(_BAR)
-    return 2 if failed or not staged else 0
+    return 2 if failed else 0
+
+
+def _insp_pdf_path(number: int, post: dict, item: dict, as_of: str) -> pathlib.Path:
+    post_day = _day(str(post.get("date") or "")) or as_of
+    return DROPBOX / f"insp-wordpress-sitrep-n{number:03d}-pdf-media{item.get('id')}-{post_day}.pdf"
 
 
 def _reviewed_sitrep_floor() -> int | None:

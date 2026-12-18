@@ -2,6 +2,8 @@
 """Tests for source_ingest.py live source freshness checks."""
 from __future__ import annotations
 
+import contextlib
+import io
 import json
 import unittest
 import unittest.mock
@@ -664,8 +666,10 @@ class TestLiveSourceCheck(unittest.TestCase):
     def test_insp_wordpress_pull_stages_api_pdf_and_sidecars(self):
         with tempfile.TemporaryDirectory() as tmpdir:
             original = source_ingest.DROPBOX
+            original_floor = source_ingest._reviewed_sitrep_floor
             try:
                 source_ingest.DROPBOX = pathlib.Path(tmpdir)
+                source_ingest._reviewed_sitrep_floor = lambda: 17
                 code = source_ingest.pull_insp_wordpress_source(
                     _insp_wordpress_source(),
                     "2026-06-03",
@@ -681,6 +685,7 @@ class TestLiveSourceCheck(unittest.TestCase):
                 )
             finally:
                 source_ingest.DROPBOX = original
+                source_ingest._reviewed_sitrep_floor = original_floor
 
         self.assertEqual(0, code)
         self.assertIn("insp-wordpress-sitrep-n018-api-wp24923-2026-06-02.json", files)
@@ -688,6 +693,45 @@ class TestLiveSourceCheck(unittest.TestCase):
         self.assertEqual("source_review", meta["extraction_status"])
         self.assertEqual(18, meta["normalized_content"]["sitrep_number"])
         self.assertIn("reviewed_sitrep_promotion_json", meta["normalized_content"]["model_use"])
+
+    def _pdf_requests(self, floor, *, prestage=False):
+        requested = []
+
+        def fetch(url, **kwargs):
+            requested.append(url)
+            return _insp_fetch(url, **kwargs)
+
+        with tempfile.TemporaryDirectory() as tmpdir:
+            original = source_ingest.DROPBOX
+            original_floor = source_ingest._reviewed_sitrep_floor
+            try:
+                source_ingest.DROPBOX = pathlib.Path(tmpdir)
+                source_ingest._reviewed_sitrep_floor = lambda: floor
+                if prestage:
+                    (source_ingest.DROPBOX / "insp-wordpress-sitrep-n018-pdf-media24924-2026-06-02.pdf.meta.json").write_text("{}", encoding="utf-8")
+                with contextlib.redirect_stdout(io.StringIO()) as out:
+                    code = source_ingest.pull_insp_wordpress_source(
+                        _insp_wordpress_source(),
+                        "2026-06-03",
+                        fetch_fn=fetch,
+                        now_fn=lambda: "2026-06-03T00:00:00Z",
+                    )
+            finally:
+                source_ingest.DROPBOX = original
+                source_ingest._reviewed_sitrep_floor = original_floor
+        return code, [u for u in requested if u.endswith(".pdf")], out.getvalue()
+
+    def test_insp_wordpress_pull_requests_no_pdf_when_nothing_is_above_the_floor(self):
+        code, pdfs, out = self._pdf_requests(18)
+        self.assertEqual(0, code)
+        self.assertEqual([], pdfs)
+        self.assertIn("no PDF requested", out)
+
+    def test_insp_wordpress_pull_does_not_refetch_an_edition_already_staged(self):
+        code, pdfs, out = self._pdf_requests(17, prestage=True)
+        self.assertEqual(0, code)
+        self.assertEqual([], pdfs)
+        self.assertIn("already staged, not requested again: N018", out)
 
     def test_insp_wordpress_pull_stages_every_unreviewed_edition_not_just_the_head(self):
         # SitRep 84 was lost exactly this way: its post and PDF sat in the same
@@ -750,6 +794,78 @@ class TestLiveSourceCheck(unittest.TestCase):
         # rather than swallowed, so the gap cannot pass as a healthy capture.
         self.assertIn("insp-wordpress-sitrep-n018-pdf-media24924-2026-06-02.pdf", files)
         self.assertNotIn("insp-wordpress-sitrep-n019-pdf-media24926-2026-06-03.pdf", files)
+
+    def test_insp_wordpress_html_challenge_on_the_api_is_named(self):
+        # insp.cd's Cloudflare served this page with HTTP 200 on 2026-12-18; it used
+        # to surface only as "Expecting value: line 1 column 1".
+        page = b"<!DOCTYPE html><html><head><title>One moment, please...</title></head></html>"
+        row = source_ingest.live_source_check(
+            _insp_wordpress_source(),
+            {"entries": []},
+            "2026-06-03",
+            fetch_fn=lambda _url, **_kwargs: (page, 200, "text/html; charset=utf-8"),
+        )
+        self.assertEqual("fetch_failed", row["status"])
+        self.assertIn("bot challenge", row["error"])
+        self.assertIn("One moment, please...", row["error"])
+
+    def _pull_two_editions(self, pdf_reply):
+        requested: list[str] = []
+
+        def _fetch(url: str, **kwargs):
+            if url.endswith(".pdf"):
+                requested.append(url)
+                return pdf_reply(url)
+            return _insp_two_edition_fetch(url, **kwargs)
+
+        with tempfile.TemporaryDirectory() as tmpdir:
+            original = source_ingest.DROPBOX
+            original_floor = source_ingest._reviewed_sitrep_floor
+            try:
+                source_ingest.DROPBOX = pathlib.Path(tmpdir)
+                source_ingest._reviewed_sitrep_floor = lambda: 17
+                out = io.StringIO()
+                with contextlib.redirect_stdout(out):
+                    code = source_ingest.pull_insp_wordpress_source(
+                        _insp_wordpress_source(),
+                        "2026-06-04",
+                        fetch_fn=_fetch,
+                        now_fn=lambda: "2026-06-04T00:00:00Z",
+                    )
+                files = sorted(path.name for path in source_ingest.DROPBOX.iterdir())
+            finally:
+                source_ingest.DROPBOX = original
+                source_ingest._reviewed_sitrep_floor = original_floor
+        return code, files, requested, out.getvalue()
+
+    def test_insp_wordpress_pull_never_stages_a_challenge_page_as_the_pdf(self):
+        page = b"<html><head><title>One moment, please...</title></head></html>"
+        code, files, requested, output = self._pull_two_editions(
+            lambda _url: (page, 200, "text/html")
+        )
+        self.assertEqual(2, code)
+        self.assertFalse([name for name in files if name.endswith(".pdf")])
+        self.assertEqual(1, len(requested))
+        self.assertIn("not a PDF", output)
+        self.assertIn("BLOCKED", output)
+        self.assertIn("N019 (not requested:", output)
+
+    def test_insp_wordpress_pull_stops_on_a_challenge_status(self):
+        def _refuse(url):
+            raise urllib.error.HTTPError(url, 415, "Unsupported Media Type", {}, None)
+
+        code, files, requested, output = self._pull_two_editions(_refuse)
+        self.assertEqual(2, code)
+        self.assertEqual([], files)
+        self.assertEqual(1, len(requested))
+        self.assertIn("HTTP 415", output)
+        self.assertIn("BLOCKED", output)
+
+    def test_not_a_pdf_accepts_real_pdf_bytes(self):
+        self.assertIsNone(source_ingest._not_a_pdf(b"%PDF-1.7\n", "application/pdf"))
+        self.assertIsNone(source_ingest._upstream_challenge(b'[{"id": 1}]', "text/html"))
+        self.assertIn("content_type=application/octet-stream",
+                      source_ingest._not_a_pdf(b"\x00\x01", "application/octet-stream"))
 
 
 class TestDropboxScan(unittest.TestCase):
