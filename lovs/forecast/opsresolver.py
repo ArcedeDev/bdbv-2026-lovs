@@ -4,8 +4,12 @@ Mirrors the corridor resolver's discipline, with the two defects that resolver
 shipped with already closed:
 
   - a pin resolves only from series data that COVERS its window. Absence of a
-    later observation is not evidence the threshold was never crossed, so a
-    series that stops short returns `unscoreable_stale_series`, never NO.
+    later observation is not evidence the threshold was never crossed, so an
+    extract that stops short returns `unscoreable_stale_series`, never NO. For
+    a question that reads every day of the window the metric itself must reach
+    the resolution date; an end-of-window question reads the last in-window
+    day that reports the metric, and one with no in-window value returns
+    `unscoreable_no_series`.
   - every pin is an independent observable. Pins sharing a metric sit at
     different thresholds or different shapes, so no two resolve from one
     boolean the way the corridor pins did.
