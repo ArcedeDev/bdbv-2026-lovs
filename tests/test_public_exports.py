@@ -450,19 +450,15 @@ class TestPublicExports(unittest.TestCase):
         # registered 2026-10-07, resolution date 2026-11-04) resolved the same day
         # after its coverage review was recorded. Blocks 12 and 13 (46 pins, registered
         # 2026-11-12, resolution dates 2026-12-10 and 2026-12-08) resolved on 2026-12-14.
-        # Blocks 14 and 15 (73 pins, registered 2026-11-18, resolving 2026-12-16) are open.
-        self.assertEqual(73, status["open_commitments"])
-        self.assertEqual(277, status["resolved_commitments"])
+        # Blocks 14 and 15 (73 pins, registered 2026-11-18, resolution date 2026-12-16)
+        # resolved on 2026-12-19, so every commitment is resolved or not evaluable.
+        self.assertEqual(0, status["open_commitments"])
+        self.assertEqual(350, status["resolved_commitments"])
         self.assertEqual(2, status["not_evaluable_commitments"])
-        self.assertEqual("partially_resolved", status["status"])
-        self.assertEqual("2026-12-16", status["next_resolution_date"])
-        # At the 2026-12-17 snapshot (SR217, 2026-12-18 release) the 73 Block 14 and 15
-        # pins (bdbv-2026-cal-280 to 352) are past their 2026-12-16 resolution date and
-        # stay open until their registered resolution runs; nothing else is overdue.
-        overdue = status["overdue_open_commitments"]
-        self.assertEqual(73, len(overdue))
-        self.assertEqual({"2026-12-16"}, {row["resolution_date"] for row in overdue})
-        self.assertEqual({f"bdbv-2026-cal-{n}" for n in range(280, 353)}, {row["ledger_id"] for row in overdue})
+        self.assertEqual("all_commitments_resolved", status["status"])
+        self.assertIsNone(status["next_resolution_date"])
+        # Nothing is open, so nothing is overdue at the 2026-12-17 snapshot.
+        self.assertEqual([], status["overdue_open_commitments"])
         self.assertEqual(11, len(status["blocks"]))
         ids = [block["public_group_id"] for block in status["blocks"]]
         self.assertEqual(len(ids), len(set(ids)))
@@ -481,7 +477,7 @@ class TestPublicExports(unittest.TestCase):
                          november["2026-12-08"]["commitment_count"], november["2026-12-08"]["open_count"]))
         # Blocks 14 and 15 share one registration and one resolution date, so they are one group.
         late = next(block for block in status["blocks"] if block["registered_at"] == "2026-11-18")
-        self.assertEqual(("awaiting_resolution", 73, 73, "2026-12-16", "bdbv-2026-public-calibration-2026-11-18"),
+        self.assertEqual(("resolved", 73, 0, "2026-12-16", "bdbv-2026-public-calibration-2026-11-18"),
                          (late["status"], late["commitment_count"], late["open_count"], late["resolution_date"],
                           late["public_group_id"]))
         june = next(block for block in status["blocks"] if block["registered_at"] == "2026-06-04")
@@ -636,8 +632,8 @@ class TestPublicExports(unittest.TestCase):
         self.assertIn("BDBV Public Package Summary", result.stdout)
         self.assertIn("confirmed cases: 13513", result.stdout)
         self.assertIn("health-zone rows: 69", result.stdout)
-        self.assertIn("open commitments: 73", result.stdout)
-        self.assertIn("resolved commitments: 277", result.stdout)
+        self.assertIn("open commitments: 0", result.stdout)
+        self.assertIn("resolved commitments: 350", result.stdout)
         for term in ("risk_adj", "risk_raw", "feature_weights", "posterior_parameters"):
             self.assertNotIn(term, result.stdout)
 
@@ -655,8 +651,8 @@ class TestPublicExports(unittest.TestCase):
         self.assertIn("confirmed primary: 13513", result.stdout)
         self.assertIn("documented attribution gap: 20", result.stdout)
         self.assertIn("rows missing data_as_of for latency: 20", result.stdout)
-        self.assertIn("open commitments: 73", result.stdout)
-        self.assertIn("resolved commitments: 277", result.stdout)
+        self.assertIn("open commitments: 0", result.stdout)
+        self.assertIn("resolved commitments: 350", result.stdout)
         self.assertIn("interface_defined_not_issued_for_this_snapshot", result.stdout)
         for term in ("risk_adj", "risk_raw", "feature_weights", "posterior_parameters"):
             self.assertNotIn(term, result.stdout)

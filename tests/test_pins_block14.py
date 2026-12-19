@@ -238,5 +238,53 @@ class ResolutionTest(unittest.TestCase):
         self.assertEqual(opsresolver.STATUS_NO, got["status"])
 
 
+class CommittedResolutionTest(unittest.TestCase):
+    """Blocks 14 and 15 resolved on 2026-12-19; the appended outcomes and the registered readings."""
+
+    SERIES = "data/operational-series-2026-12-17.json"
+
+    def test_every_pin_resolves_as_recorded(self) -> None:
+        rows = of.load_rows(p14.REPO / self.SERIES)
+        for block in _ledger_blocks():
+            for pin in block["points"]:
+                self.assertEqual(self.SERIES, pin["outcome_series"], pin["pin_id"])
+                result = opsresolver.resolve_pin(pin, block, rows, dt.date.fromisoformat(pin["resolved_as_of"]))
+                self.assertEqual(pin["outcome"], result["outcome"], pin["pin_id"])
+                if block["block_id"] == p14.BLOCK14_ID:
+                    # Lab positivity was last printed on 2026-12-05; its questions read the
+                    # last in-window data day that reports it. Every other series reads 2026-12-16.
+                    want = "2026-12-05" if pin["metric"] == "lab_positivity_percent" else "2026-12-16"
+                    self.assertEqual(want, result["observed_final_date"], pin["pin_id"])
+
+    def test_no_question_was_void_at_the_receipt(self) -> None:
+        b14 = _ledger_blocks()[0]
+        rows = of.load_rows(p14.REPO / self.SERIES)
+        self.assertEqual([], p8.questions_decided_before(b14, rows, dt.date(2026, 11, 18)))
+
+    def test_registered_decision_keeps_the_incumbent(self) -> None:
+        q: dict[str, dict] = {}
+        for pin in _ledger_blocks()[0]["points"]:
+            q.setdefault(pin["question_id"], {})[pin["role"]] = pin
+        diffs = fs.paired_metric_differences(
+            (d["incumbent"]["metric"], d["incumbent"]["probability"], d["challenger"]["probability"],
+             d["incumbent"]["outcome"]) for d in q.values())
+        decision = fs.paired_block_decision(diffs, need=p14.BLOCK9_NEED, of_metrics=p14.BLOCK9_OF_METRICS)
+        self.assertEqual(7, decision["scoreable_metrics"])
+        self.assertEqual(5, decision["required_wins"])
+        self.assertEqual(4, decision["challenger_better_on"])
+        self.assertAlmostEqual(0.013864, decision["mean_difference"], places=6)
+        self.assertEqual("keep_incumbent", decision["outcome"])
+
+    def test_block15_prediction_is_not_falsified(self) -> None:
+        rows = of.load_rows(p14.REPO / self.SERIES)
+        window = [o.value for o in of.series(rows, "new_confirmed_today")
+                  if dt.date(2026, 11, 19) <= o.date <= p14.WINDOW_END]
+        self.assertEqual(28, len(window))
+        self.assertEqual(39.0, min(window))
+        self.assertGreater(min(window), 10.67)
+        outcomes = {p["question_id"]: p["outcome"] for p in _ledger_blocks()[1]["points"]}
+        self.assertEqual([0, 0, 0, 1, 1], [outcomes[f"block15:newcases-any-le-{t}"] for t in (0, 15, 30, 45, 60)])
+
+
 if __name__ == "__main__":
     unittest.main()
