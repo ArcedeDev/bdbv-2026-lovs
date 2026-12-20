@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "modelVersion": "lovs_spillover_backprojection-v1.2.0",
-  "asOf": "2026-12-17",
+  "asOf": "2026-12-18",
   "detectionAnchor": {
     "date": "2026-05-14",
     "label": "First confirmed case reported",
@@ -21,7 +21,7 @@
     "positivityEarlyPct": 41,
     "positivityRecentPct": 27,
     "caseAscertainment": 0.1944,
-    "trueBurden": 69524,
+    "trueBurden": 69884,
     "rCaseConfounded": 2.24,
     "rDeathCleaner": 1.14,
     "rtNowApprox": 1.1
@@ -29,19 +29,19 @@
   "ascertainmentGap": {
     "caseAscertainment": 0.1944,
     "hiddenCaseFraction": 0.81,
-    "confirmedCumulative": 13513,
-    "trueCumulativeCentral": 69524,
+    "confirmedCumulative": 13586,
+    "trueCumulativeCentral": 69884,
     "trueCumulativeBand": [
-      67653,
-      71447
+      67987,
+      71833
     ],
-    "unreportedCases": 56011,
-    "confirmedDeaths": 6769,
-    "trueDeathsCentral": 10429,
-    "uncountedDeaths": 3660,
+    "unreportedCases": 56298,
+    "confirmedDeaths": 6802,
+    "trueDeathsCentral": 10483,
+    "uncountedDeaths": 3681,
     "observedWindowMultiplier": 5.14,
     "observedWindowMultiplierBand": [
-      5.01,
+      5.0,
       5.29
     ],
     "note": "Case ascertainment is the snapshot true-burden nowcast value, so the confirmed reports are the lower, always-partial slice of true incidence. The gap is largest early (near-total before surveillance engaged) and stays open to today; the observed-window multiplier scales the confirmed series to true incidence, while the cryptic-phase daily shape is not identifiable (spillover is a window)."
@@ -55,33 +55,33 @@
     "note": "Case and death dates are REPORT/confirmation dates, not infection or symptom-onset dates. An infection precedes its confirmation by the incubation period (2-21 d, mean ~7 d) plus the onset-to-report delay (~1-2 wk). This infection-to-observation lag is DECONVOLVED in the back-calculation (incubation + onset-to-death/report folded in), so the spillover estimate is in infection time, not report time."
   },
   "mortality": {
-    "confirmedDeaths": 6769,
-    "estimatedDeaths": 10429,
+    "confirmedDeaths": 6802,
+    "estimatedDeaths": 10483,
     "note": "Deaths among the undetected-phase (unconfirmed) cases are sub-ascertained WITH the cases: community deaths missed before surveillance engaged, not a separate observed signal. They are part of the gap between confirmed and estimated deaths; the toll scales with the inferred low-incidence phase, not with a separate observed mortality signal."
   },
   "estimates": {
     "deathAnchored": {
-      "median": "2025-05-09",
+      "median": "2025-05-07",
       "iqr": [
-        "2025-04-13",
-        "2025-06-04"
+        "2025-04-10",
+        "2025-06-01"
       ],
       "ci95": [
-        "2025-02-19",
-        "2025-07-21"
+        "2025-02-16",
+        "2025-07-19"
       ],
       "rUsed": 1.14,
       "note": "cleaner transmission proxy (death ascertainment 70-95%); infection time, reporting delay deconvolved"
     },
     "confirmedCurve": {
-      "median": "2026-08-25",
+      "median": "2026-08-26",
       "iqr": [
-        "2026-08-13",
-        "2026-09-05"
+        "2026-08-14",
+        "2026-09-06"
       ],
       "ci95": [
-        "2026-07-19",
-        "2026-09-24"
+        "2026-07-20",
+        "2026-09-25"
       ],
       "rUsed": 2.24,
       "reframe": "visibility/amplification marker (detection-confounded growth rate), not spillover",
