@@ -101,21 +101,19 @@ class TestPublicHealthDatasetExport(unittest.TestCase):
         by_section = {}
         for row in rows:
             by_section.setdefault(row["section"], set()).add(row["source_id"])
-        self.assertEqual(by_section["challenges"], {"inrb-sitrep-217-2026-12-17"})
-        self.assertEqual(by_section["highlights"], {"inrb-sitrep-217-2026-12-17"})
-        self.assertEqual(by_section["care_continuity"], {"inrb-sitrep-217-2026-12-17"})
+        self.assertEqual(by_section["challenges"], {"inrb-sitrep-218-2026-12-18"})
+        self.assertEqual(by_section["highlights"], {"inrb-sitrep-218-2026-12-18"})
+        self.assertEqual(by_section["care_continuity"], {"inrb-sitrep-218-2026-12-18"})
         # A section that did not come from the newest edition says so on its rows.
         carried = [row for row in rows if row["section"] == "highlights"]
         self.assertFalse(any("Carried from" in row["public_note"] for row in carried))
         text = "\n".join(row["text"] for row in rows)
         self.assertIn(
-            # SR217's cover census equals its seven provincial censuses and is kept
-            # (as in SR216, SR215, SR214, SR213, SR212, SR209 and SR208; SR210 and SR211 withheld theirs).
-            "Care census 1,143 is the reported national census and equals the sum of the provincial censuses",
+            "The printed national care census (1036) is withheld because the seven provincial figures sum to 1,037",
             text,
         )
         self.assertIn(
-            "DRC: 13,493 confirmed cases, 6,767 confirmed deaths",
+            "DRC: 13,566 confirmed cases, 6,800 confirmed deaths",
             text,
         )
         # SitRep 119 opens Bulu and Sud-Ubangi, while expanding the publisher's
@@ -124,17 +122,17 @@ class TestPublicHealthDatasetExport(unittest.TestCase):
             "69 named zones",
             text,
         )
-        self.assertIn("SR217 alone reports 48 new confirmed cases, 26 confirmed deaths", text)
-        self.assertIn("18410/25055 (73.5%)", text)
+        self.assertIn("SR218 alone reports 73 new confirmed cases, 33 confirmed deaths", text)
+        self.assertIn("20669/26575 (77.8%)", text)
         # The cycle's lead epidemiological signals must survive onto the public
         # narrative surface under current sections rather than via the old
         # compact-layout carry-forward path.
-        # A "Care census" line may appear only as the current edition's own care
-        # line (SR217 keeps its census), never carried from an older edition.
-        care_census_rows = [row for row in rows if "Care census" in row["text"]]
+        # The current conflict must displace the previous edition's census.
+        self.assertNotIn("Care census 1,143", text)
+        care_census_rows = [row for row in rows if "printed national care census" in row["text"]]
         self.assertTrue(care_census_rows)
         self.assertTrue(all(
-            row["section"] == "care_continuity" and row["source_id"] == "inrb-sitrep-217-2026-12-17"
+            row["section"] == "care_continuity" and row["source_id"] == "inrb-sitrep-218-2026-12-18"
             for row in care_census_rows
         ))
         # SR184 omits priorities; SR169 is outside the seven-edition bound.
@@ -235,14 +233,12 @@ class TestPublicHealthDatasetExport(unittest.TestCase):
                 rows = list(csv.DictReader(f))
 
         by_id = {row["row_id"]: row for row in rows}
-        # publication_cutoff advances to the most recent publication date across
-        # the manifest, which is a DIFFERENT clock from the analytic data date.
-        # SR173 carries3 November data, prints4 November, and reached
-        # WordPress on5 November. The cutoff
-        # follows actual availability, while the analytic
-        # clock stays on the reviewed data date; the clocks must not be collapsed.
+        # SR218 covers 18 December, prints 19 December and reached WordPress
+        # on 20 December. The latest publication and analytic cutoffs differ.
+        snapshot = json.loads(export_public_health_dataset.SNAPSHOT_PATH.read_text())
+        self.assertEqual(snapshot["as_of"][:10], by_id["snapshot:analytic_as_of"]["date_value"])
         self.assertEqual(
-            "2026-12-18",
+            "2026-12-20",
             by_id["snapshot:publication_cutoff"]["date_value"],
         )
         self.assertEqual(
@@ -482,7 +478,7 @@ class TestPublicHealthDatasetExport(unittest.TestCase):
             "updated",
             by_surface["visibility_module_c"]["status"],
         )
-        self.assertIn("13513", by_surface["visibility_module_c"]["input_values"])
+        self.assertIn("13586", by_surface["visibility_module_c"]["input_values"])
         # The retired cumulative-suspected figure (349) must no longer appear on
         # the visibility input surface; confirmed is now the only cumulative input.
         self.assertNotIn("349", by_surface["visibility_module_c"]["input_values"])
@@ -514,9 +510,9 @@ class TestPublicHealthDatasetExport(unittest.TestCase):
             "updated_snapshot_level",
             by_surface["death_back_projection_and_grid"]["status"],
         )
-        self.assertIn("6769", by_surface["death_back_projection_and_grid"]["input_values"])
+        self.assertIn("6802", by_surface["death_back_projection_and_grid"]["input_values"])
         self.assertIn(
-            "SitRep #217",
+            "SitRep #218",
             by_surface["death_back_projection_and_grid"]["clock_basis"],
         )
         self.assertEqual("", by_surface["death_back_projection_and_grid"]["held_out_reason"])
@@ -528,16 +524,16 @@ class TestPublicHealthDatasetExport(unittest.TestCase):
         # residual is 0; Uganda's 20 stay in the country-scope headline and are
         # never reported as an unallocated DRC zone residual.
         corridor_inputs = json.loads(by_surface["corridor_watchlist"]["input_values"])
-        self.assertEqual(13513, corridor_inputs["headline_confirmed"])
-        self.assertEqual(13493, corridor_inputs["drc_confirmed"])
-        self.assertEqual(13493, corridor_inputs["zone_attributed_confirmed"])
+        self.assertEqual(13586, corridor_inputs["headline_confirmed"])
+        self.assertEqual(13566, corridor_inputs["drc_confirmed"])
+        self.assertEqual(13566, corridor_inputs["zone_attributed_confirmed"])
         self.assertEqual(0, corridor_inputs["unallocated_drc_confirmed"])
         self.assertNotIn("unallocated_headline_confirmed", corridor_inputs)
         self.assertIn(
-            "Against the DRC national count of 13493, 0 DRC confirmed are unallocated",
+            "Against the DRC national count of 13566, 0 DRC confirmed are unallocated",
             by_surface["corridor_watchlist"]["blocked_by"],
         )
-        self.assertIn("inrb-sitrep-217-2026-12-17", by_surface["corridor_watchlist"]["blocked_by"])
+        self.assertIn("inrb-sitrep-218-2026-12-18", by_surface["corridor_watchlist"]["blocked_by"])
 
     def test_public_deliverables_carry_no_source_review_status_token(self):
         """Regression gate: the internal source-review status signal must never

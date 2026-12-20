@@ -3216,7 +3216,7 @@ def _reviewed_sitrep_source_load_artifacts(snapshot: lovs_reconciler.OutbreakSna
             "Confirmed deaths can trail the national rollup by 1-3 weeks while "
             "the INRB clinical review queue catches up; for the current cycle, "
             "confirmed-case and confirmed-death zone attribution comes from the "
-            "reviewed INSP SitRep Table 1. The explicit unventilated residual is "
+            "reviewed INSP SitRep health-zone table. The unallocated residual is "
             "disclosed and not allocated to named health zones."
         ),
     }
@@ -3525,7 +3525,7 @@ def main(argv: list[str] | None = None) -> int:
         if sitrep_artifacts is not None:
             print(
                 "INSP per-zone surface: INRB-derived bundle unavailable or "
-                "unreconciled; using reviewed SitRep Table 1 source-load."
+                "unreconciled; using the reviewed SitRep health-zone table."
             )
             _insp_artifacts = sitrep_artifacts
     # Decorate the per-zone rows with `sibling_hz_cluster` metadata from
