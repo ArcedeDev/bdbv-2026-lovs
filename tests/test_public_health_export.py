@@ -233,14 +233,12 @@ class TestPublicHealthDatasetExport(unittest.TestCase):
                 rows = list(csv.DictReader(f))
 
         by_id = {row["row_id"]: row for row in rows}
-        # publication_cutoff advances to the most recent publication date across
-        # the manifest, which is a DIFFERENT clock from the analytic data date.
-        # SR173 carries3 November data, prints4 November, and reached
-        # WordPress on5 November. The cutoff
-        # follows actual availability, while the analytic
-        # clock stays on the reviewed data date; the clocks must not be collapsed.
+        # SR218 covers 18 December, prints 19 December and reached WordPress
+        # on 20 December. The latest publication and analytic cutoffs differ.
+        snapshot = json.loads(export_public_health_dataset.SNAPSHOT_PATH.read_text())
+        self.assertEqual(snapshot["as_of"][:10], by_id["snapshot:analytic_as_of"]["date_value"])
         self.assertEqual(
-            "2026-12-18",
+            "2026-12-20",
             by_id["snapshot:publication_cutoff"]["date_value"],
         )
         self.assertEqual(
