@@ -135,7 +135,7 @@ class TestPublicExports(unittest.TestCase):
         snapshot = json.loads((REPO_ROOT / "data/public_snapshot.json").read_text())
         self.assertEqual("public_source_snapshot", snapshot["snapshot_role"])
         self.assertEqual("bdbv-uga-cod-2026", snapshot["outbreak_id"])
-        self.assertEqual("2026-12-14", snapshot["data_as_of"])
+        self.assertEqual("2026-12-19", snapshot["data_as_of"])
         self.assertIn("reported_counts", snapshot)
         self.assertIn("affected_zones", snapshot)
         self.assertIn("zone_attributed_counts", snapshot)
@@ -317,7 +317,7 @@ class TestPublicExports(unittest.TestCase):
             rows = list(csv.DictReader(handle))
         by_zone = {row["zone_id"]: row for row in rows}
         self.assertEqual(69, len(rows))
-        self.assertEqual("2281", by_zone["bunia"]["confirmed"])
+        self.assertEqual("2302", by_zone["bunia"]["confirmed"])
         self.assertEqual("1", by_zone["dungu"]["confirmed"])
         self.assertEqual("1", by_zone["dungu"]["confirmed_deaths"])
         # Mahagi advances to 3 confirmed at SitRep72 (its second case, notified in the
@@ -333,30 +333,30 @@ class TestPublicExports(unittest.TestCase):
         # The cumulative surface is laboratory-confirmed only after the
         # 2026-06-02 suspected retirement: the per-zone table carries confirmed
         # and confirmed_deaths, with no suspected column and no revision-cap flag.
-        self.assertEqual("849", by_zone["bunia"]["confirmed_deaths"])
+        self.assertEqual("856", by_zone["bunia"]["confirmed_deaths"])
         self.assertNotIn("suspected", by_zone["bunia"])
         self.assertEqual("present_with_data", by_zone["bunia"]["source_row_status"])
-        self.assertEqual("inrb-sitrep-214-2026-12-14", by_zone["bunia"]["source_id"])
+        self.assertEqual("inrb-sitrep-219-2026-12-19", by_zone["bunia"]["source_id"])
         self.assertEqual("19", by_zone["drodro"]["confirmed"])
         self.assertEqual("9", by_zone["drodro"]["confirmed_deaths"])
-        self.assertEqual("99", by_zone["fataki"]["confirmed"])
+        self.assertEqual("100", by_zone["fataki"]["confirmed"])
         self.assertEqual("33", by_zone["fataki"]["confirmed_deaths"])
-        self.assertEqual("222", by_zone["musienene"]["confirmed"])
-        self.assertEqual("111", by_zone["musienene"]["confirmed_deaths"])
-        self.assertEqual("193", by_zone["mabalako"]["confirmed"])
+        self.assertEqual("231", by_zone["musienene"]["confirmed"])
+        self.assertEqual("117", by_zone["musienene"]["confirmed_deaths"])
+        self.assertEqual("202", by_zone["mabalako"]["confirmed"])
         self.assertEqual("351", by_zone["nia-nia"]["confirmed"])
-        self.assertEqual("228", by_zone["mutwanga"]["confirmed"])
+        self.assertEqual("262", by_zone["mutwanga"]["confirmed"])
         self.assertEqual("34", by_zone["biena"]["confirmed"])
         self.assertEqual("16", by_zone["manguredjipa"]["confirmed"])
         self.assertEqual("5", by_zone["ganga"]["confirmed"])
-        self.assertEqual("97", by_zone["mutwanga"]["confirmed_deaths"])
+        self.assertEqual("118", by_zone["mutwanga"]["confirmed_deaths"])
         self.assertEqual("1", by_zone["buta"]["confirmed"])
         self.assertEqual("6", by_zone["tshopo-cod"]["confirmed"])
         self.assertEqual("4", by_zone["yakoma"]["confirmed"])
         self.assertEqual("0", by_zone["yakoma"]["confirmed_deaths"])
         # SR181 newly lists Watsa (Haut-Uele); it keeps its own row.
-        self.assertEqual("33", by_zone["watsa"]["confirmed"])
-        self.assertEqual("7", by_zone["watsa"]["confirmed_deaths"])
+        self.assertEqual("35", by_zone["watsa"]["confirmed"])
+        self.assertEqual("8", by_zone["watsa"]["confirmed_deaths"])
 
     def test_release_manifest_hashes_public_outputs(self):
         manifest = json.loads((REPO_ROOT / "data/release_manifest.json").read_text())
@@ -451,14 +451,15 @@ class TestPublicExports(unittest.TestCase):
         # registered 2026-10-07, resolution date 2026-11-04) resolved the same day
         # after its coverage review was recorded. Blocks 12 and 13 (46 pins, registered
         # 2026-11-12, resolution dates 2026-12-10 and 2026-12-08) resolved on 2026-12-14.
-        # Blocks 14 and 15 (73 pins, registered 2026-11-18, resolving 2026-12-16) and Blocks 16
-        # and 17 (84 pins, registered 2026-12-17, resolving 2027-01-14) are open.
-        self.assertEqual(157, status["open_commitments"])
-        self.assertEqual(277, status["resolved_commitments"])
+        # Blocks 14 and 15 (73 pins, registered 2026-11-18, resolution date 2026-12-16)
+        # resolved on 2026-12-19. Blocks 16 and 17 (84 pins, registered 2026-12-17,
+        # resolving 2027-01-14) are open.
+        self.assertEqual(84, status["open_commitments"])
+        self.assertEqual(350, status["resolved_commitments"])
         self.assertEqual(2, status["not_evaluable_commitments"])
         self.assertEqual("partially_resolved", status["status"])
-        self.assertEqual("2026-12-16", status["next_resolution_date"])
-        # Nothing open is past its resolution date at the 2026-12-10 snapshot.
+        self.assertEqual("2027-01-14", status["next_resolution_date"])
+        # Nothing open is past its resolution date at the current snapshot.
         self.assertEqual([], status["overdue_open_commitments"])
         self.assertEqual(12, len(status["blocks"]))
         ids = [block["public_group_id"] for block in status["blocks"]]
@@ -478,7 +479,7 @@ class TestPublicExports(unittest.TestCase):
                          november["2026-12-08"]["commitment_count"], november["2026-12-08"]["open_count"]))
         # Blocks 14 and 15 share one registration and one resolution date, so they are one group.
         late = next(block for block in status["blocks"] if block["registered_at"] == "2026-11-18")
-        self.assertEqual(("awaiting_resolution", 73, 73, "2026-12-16", "bdbv-2026-public-calibration-2026-11-18"),
+        self.assertEqual(("resolved", 73, 0, "2026-12-16", "bdbv-2026-public-calibration-2026-11-18"),
                          (late["status"], late["commitment_count"], late["open_count"], late["resolution_date"],
                           late["public_group_id"]))
         # Blocks 16 and 17 likewise share one registration and one resolution date.
@@ -638,10 +639,10 @@ class TestPublicExports(unittest.TestCase):
         self.assertEqual("", result.stderr)
         self.assertEqual(0, result.returncode)
         self.assertIn("BDBV Public Package Summary", result.stdout)
-        self.assertIn("confirmed cases: 13366", result.stdout)
+        self.assertIn("confirmed cases: 13657", result.stdout)
         self.assertIn("health-zone rows: 69", result.stdout)
-        self.assertIn("open commitments: 157", result.stdout)
-        self.assertIn("resolved commitments: 277", result.stdout)
+        self.assertIn("open commitments: 84", result.stdout)
+        self.assertIn("resolved commitments: 350", result.stdout)
         for term in ("risk_adj", "risk_raw", "feature_weights", "posterior_parameters"):
             self.assertNotIn(term, result.stdout)
 
@@ -656,11 +657,11 @@ class TestPublicExports(unittest.TestCase):
         self.assertEqual("", result.stderr)
         self.assertEqual(0, result.returncode)
         self.assertIn("BDBV Public Methodology Review", result.stdout)
-        self.assertIn("confirmed primary: 13366", result.stdout)
+        self.assertIn("confirmed primary: 13657", result.stdout)
         self.assertIn("documented attribution gap: 20", result.stdout)
         self.assertIn("rows missing data_as_of for latency: 20", result.stdout)
-        self.assertIn("open commitments: 157", result.stdout)
-        self.assertIn("resolved commitments: 277", result.stdout)
+        self.assertIn("open commitments: 84", result.stdout)
+        self.assertIn("resolved commitments: 350", result.stdout)
         self.assertIn("interface_defined_not_issued_for_this_snapshot", result.stdout)
         for term in ("risk_adj", "risk_raw", "feature_weights", "posterior_parameters"):
             self.assertNotIn(term, result.stdout)
@@ -676,8 +677,8 @@ class TestPublicExports(unittest.TestCase):
         self.assertEqual("", result.stderr)
         self.assertEqual(0, result.returncode)
         self.assertIn("BDBV Local Aggregate Review", result.stdout)
-        self.assertIn("source-attributed confirmed total: 13346", result.stdout)
-        self.assertIn("headline confirmed total: 13366", result.stdout)
+        self.assertIn("source-attributed confirmed total: 13637", result.stdout)
+        self.assertIn("headline confirmed total: 13657", result.stdout)
         self.assertIn("documented attribution gap: 20", result.stdout)
         self.assertIn("health-zone rows: 69", result.stdout)
         for term in ("risk_adj", "risk_raw", "feature_weights", "posterior_parameters"):
@@ -693,7 +694,7 @@ class TestPublicExports(unittest.TestCase):
         )
         self.assertEqual("", result.stderr)
         self.assertEqual(0, result.returncode)
-        self.assertIn("source-attributed confirmed total: 13346", result.stdout)
+        self.assertIn("source-attributed confirmed total: 13637", result.stdout)
         self.assertIn("documented attribution gap: 20", result.stdout)
 
     def test_local_aggregate_review_rejects_malformed_json(self):
@@ -889,13 +890,10 @@ class TestPublicExports(unittest.TestCase):
                 )
         else:
             self.assertNotIn("operational_status", local_input)
-        # SR214 prints a national census (1104) that equals its seven provincial
-        # censuses, so the review keeps it and the aggregate example carries it as a
-        # point-prevalence care census (as in SR213, SR212, SR209 and SR208; SR211 and SR210 withheld theirs).
-        axes = [k for k in ("operational_status", "care_census") if k in local_input]
-        self.assertEqual(["care_census"], axes)
-        self.assertEqual(1104, local_input["care_census"]["patients_in_isolation_or_cte"])
-        self.assertEqual(1104, snapshot["responseState"]["provinceCurrent"]["national"]["patientsInIsolation"])
+        # SR219 withholds the conflicting national census on both surfaces.
+        self.assertNotIn("care_census", local_input)
+        self.assertNotIn("operational_status", local_input)
+        self.assertIsNone(snapshot["responseState"]["provinceCurrent"]["national"]["patientsInIsolation"])
 
         public_zone_by_id = {row["zone_id"]: row for row in public_zone_rows}
         for row in local_input["health_zone_counts"]:

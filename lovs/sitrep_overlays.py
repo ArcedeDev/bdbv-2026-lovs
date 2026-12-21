@@ -383,11 +383,11 @@ def per_zone_display(
         "asOf": as_of,
         "sourceId": source_id,
         "basis": (
-            "Reviewed SitRep Table 1 health-zone rows for map markers/shading; "
-            "the unventilated residual (national confirmed minus the sum of named "
+            "The map uses the reviewed SitRep health-zone rows. "
+            "The unallocated residual (national confirmed minus the sum of named "
             "displayed zones) is retained as residual and not allocated to named "
-            "zones. It comprises the explicit 'Autres ZS' row plus any province "
-            "whose Table 1 total exceeds the sum of its named Table 2 rows."
+            "zones. It comprises the explicit unallocated row plus any province "
+            "whose total exceeds the sum of its named health-zone rows."
         ),
         "zones": sorted(zones, key=lambda z: (-z["confirmed"], z["zoneId"])),
         "unventilatedResidual": unventilated,

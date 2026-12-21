@@ -580,3 +580,50 @@ Across both blocks, 60 of the 84 pins are priced between 0.1 and 0.9.
 - **Reported descriptively:** the sign-flip p-value with its floor (0.0625 for five metrics), PIT positions, pins priced at or below 0.20, Brier against the pooled base rate, and the Block 9, 14 and 17 differences side by side.
 
 - Each metric's questions are rungs of one ladder on one realised value; the unit of inference is the metric.
+
+## Blocks 14 and 15: resolved on 2026-12-19
+
+**How they were resolved.**
+- All 73 pins resolve from `data/operational-series-2026-12-17.json`, read with `lovs/forecast/opsresolver.py --as-of 2026-12-19`. The last data day on or before 2026-12-16 is SitRep 216 (data 2026-12-16, first posted 2026-12-18), and every Block 14 question reads that day except lab positivity (below). No pin is stale, pending or unscoreable.
+- The extract was added with SitRep 217 (sha256 `e56aece829bdfd15b990d08d3e0b93e0d070b1bd350c09f1f9a58a69196143ee`, 211 rows through 2026-12-17). It reproduces byte for byte from the evidence store's SitRep packets at lovs-evidence-mcp 57419a0 with `tools/extract_operational_series.py --through 2026-12-17`. The registered substrate, `data/operational-series-2026-11-15.json`, is unchanged and still matches its registered sha256.
+- Before any outcome was appended, the extract was checked value by value against the reviewed promotions in `data/sitrep_promotions/` for every data day from 2026-11-19 to 2026-12-16: 252 cells over 28 SitReps (the Block 14 series, the samples counts, the Nord-Kivu census and the publication dates). Every cell with a value on both sides agrees. Seven laboratory positivity values (SitReps 193 to 197, 199 and 200) appear only in the extract: the review withheld them, and none decides a question.
+- No question is void. The registration receipt (2026-11-18T00:32:40Z) is inside its deadline, and `questions_decided_before` finds no question already settled.
+- Each pin carries Blocks 9 and 10's four appended fields (`outcome`, `resolved_as_of`, `outcome_series`, `resolution_provenance`). No pin, probability, threshold or block status changed.
+
+**Lab positivity reads 2026-12-05, and the resolver was corrected first.** The national rate was last printed in SitRep 205 (data 2026-12-05: 20.3 percent, 90 of 443 samples). The reviewed records from 2026-12-06 onward mark it not printed. Each positivity question asks about "the last SitRep data day on or before 2026-12-16 that reports it", which is 2026-12-05. The resolver first marked these 10 pins `unscoreable_stale_series`: for an end-of-window question it dated coverage by the metric's last value rather than by the extract, which runs to 2026-12-17, so a source that stopped printing a metric looked like an extract that had not been refreshed. Its derived questions already date coverage by the extract. The guard now does the same for end-of-window questions; questions that read every day of the window still need the metric observed through the resolution date, since an unprinted day is not a NO. With the correction, the resolutions of every other pin in the ledger, read against the 2026-11-07, 2026-12-10 and 2026-12-17 extracts, are unchanged. The two readings decide Block 14 differently, and both were computed before the reading was settled. Which one the registration commits to was decided by a separate review, from the registered texts and code alone and without the outcomes, which chose the question's own wording. Had positivity left the endpoint as unscoreable, the challenger would have been better on 4 of 6 metrics (4 required) with a mean of -0.0053 and would have been adopted provisionally.
+
+**Realised values:** contact follow-up 74.4 percent, alerts 4,531, new confirmed cases 53, new confirmed deaths 31, publication lag 2 days and a Nord-Kivu census of 684, all on 2026-12-16; lab positivity 20.3 percent on 2026-12-05.
+
+**Block 14, fluctuating series: the incumbent stays.** Mean threshold-Brier difference, 21-day levels minus level bootstrap, by metric, beside Block 9's:
+
+| Metric | Block 9 | Block 14 |
+|---|---|---|
+| alerts reported | +0.0522 | -0.0923 |
+| contact follow-up | -0.0475 | -0.0563 |
+| lab positivity | -0.1078 | +0.1291 |
+| new confirmed deaths | +0.0285 | -0.0792 |
+| new confirmed cases | -0.0779 | +0.0367 |
+| isolation, Nord-Kivu | +0.4855 | +0.2465 |
+| publication lag | -0.0832 | -0.0874 |
+
+All 7 metrics are scoreable, so the requirement is 5 of 7. The mean is +0.0139 and the challenger is better on 4, so under the rule written into the block before any outcome the level bootstrap stays the forecaster of record for fluctuating series. `paired_block_decision(need=6, of_metrics=9)`, passed the incumbent's probability first, returns `keep_incumbent`. The decision was computed three ways: from the resolver before the outcomes were appended, and from the ledger alone afterwards, both through `forecast_scoring` and by hand. All three agree. Over the 33 questions (15 resolved YES), mean Brier is 0.169 for the incumbent and 0.189 for the challenger. Block 9 and Block 14 both kept the incumbent. As in Block 9, the challenger's largest loss is the Nord-Kivu census: 684 is above the highest rung, 670, and the challenger priced every rung from 600 up at 0.90 or more. It also priced lab positivity at or below 18 percent at 0.89, and the rate printed last was 20.3.
+
+**Block 15, low counts and the feed.** The lowest daily count of new confirmed cases in the window was 39 (SitRep 190, data 2026-11-20), so the rungs at 0, 15 and 30 resolve NO and those at 45 and 60 resolve YES. The feed delivered 28 data days from 2026-11-19 to 2026-12-16 with no gap longer than one day, so both feed questions resolve YES. Over its 7 pins (4 YES), mean Brier is 0.164. The registered prediction was not falsified: the lowest count, 39, stayed above 10.67. The five rung prices sum to 3.43 and 2 rungs resolved YES, fewer than the prices imply; one realised value is a single observation.
+
+**Reported descriptively, with no significance claim.**
+- Exact sign-flip p-value over metrics: 0.828 (smallest attainable 0.0156 for seven metrics). National series move together, so the value is descriptive, not calibrated evidence.
+- Pins priced at or below 0.20: 4 incumbent pins with no YES, and 8 challenger pins with 1 YES.
+- Brier against the pooled base rate (0.466, over the 163 resolved operational pins of record): 0.248 for Block 14's questions, beside 0.169 for the incumbent and 0.189 for the challenger.
+- PIT position of each realised value among a metric's thresholds, as the interval its ladder allows:
+
+| Metric | Level bootstrap | 21-day levels |
+|---|---|---|
+| alerts reported | 0.73 to 0.84 | 0.67 to 0.95 |
+| contact follow-up | 0.17 to 0.37 | 0.05 to 0.24 |
+| lab positivity | 0.53 to 0.80 | 0.89 to 1.00 |
+| new confirmed deaths | 0.45 to 0.60 | 0.15 to 0.67 |
+| new confirmed cases | 0.22 to 0.46 | 0.00 to 0.19 |
+| isolation, Nord-Kivu | 0.80 to 1.00 | 1.00 to 1.00 |
+| publication lag | 0.36 to 0.57 | 0.28 to 1.00 |
+
+- Each metric's threshold questions are rungs of one ladder on one realised value. With these blocks the operational record of record holds 163 resolved pins (mean Brier 0.163 against 0.249 for the pooled base rate); read the per-block figures beside the pooled one.

@@ -165,6 +165,44 @@ class ResolverTests(unittest.TestCase):
         self.assertEqual({p["status"] for p in self._september(report)}, {ores.STATUS_PENDING})
         self.assertEqual(len(self._september(report)), 25)
 
+    def _stopped_metric(self, shape):
+        """A current extract whose metric stops being printed mid-window."""
+        block = {"block_id": "operational-block:test", "window_opens": "2026-11-01",
+                 "resolves_at": "2026-11-10T23:59:59Z", "pinned_at": "2026-10-31"}
+        pin = {"pin_id": "operational-pin:test", "metric": "lab_positivity_percent",
+               "shape": shape, "threshold": 14, "probability": 0.4}
+        rows = [{"sitrep": 900 + d, "data_as_of": f"2026-11-{d:02d}",
+                 "lab_positivity_percent": (10.0 + d if d <= 5 else None)} for d in range(1, 12)]
+        return ores.resolve_pin(pin, block, rows, dt.date(2026, 11, 12))
+
+    def test_end_of_window_question_reads_the_last_day_that_reports_the_metric(self):
+        """The extract covers the window; the source stopped printing the metric on day 5.
+
+        An end-of-window question reads the last in-window data day that reports it
+        (Block 14's wording), so it is decided by day 5 and not marked stale.
+        """
+        got = self._stopped_metric("ends_below")
+        self.assertEqual(got["status"], ores.STATUS_NO)
+        self.assertEqual(got["observed_final_date"], "2026-11-05")
+        self.assertEqual(got["observed_final_value"], 15.0)
+
+    def test_end_of_window_question_with_no_in_window_value_is_unscoreable(self):
+        """The extract is current but the metric was last printed before the window opened."""
+        block = {"block_id": "operational-block:test", "window_opens": "2026-11-06",
+                 "resolves_at": "2026-11-10T23:59:59Z", "pinned_at": "2026-11-05"}
+        pin = {"pin_id": "operational-pin:test", "metric": "lab_positivity_percent",
+               "shape": "ends_below", "threshold": 14, "probability": 0.4}
+        rows = [{"sitrep": 900 + d, "data_as_of": f"2026-11-{d:02d}",
+                 "lab_positivity_percent": (10.0 + d if d <= 5 else None)} for d in range(1, 12)]
+        got = ores.resolve_pin(pin, block, rows, dt.date(2026, 11, 12))
+        self.assertEqual(got["status"], ores.STATUS_NO_DATA)
+        self.assertNotIn("outcome", got)
+
+    def test_whole_window_question_stays_stale_when_the_metric_stops(self):
+        """An unprinted day is not a NO for a question that reads every day of the window."""
+        got = self._stopped_metric("ever_above")
+        self.assertEqual(got["status"], ores.STATUS_STALE)
+
     def test_resolver_never_writes_the_ledger(self):
         before = LEDGER.read_bytes()
         ores.build_report(self.ledger, self.rows, dt.date(2026, 10, 2))

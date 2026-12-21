@@ -8146,7 +8146,11 @@
      "resolution_rule": {
       "rule": "extract_column",
       "column": "contact_followup_percent"
-     }
+     },
+     "outcome": 0,
+     "resolved_as_of": "2026-12-19",
+     "outcome_series": "data/operational-series-2026-12-17.json",
+     "resolution_provenance": "lovs/forecast/opsresolver.py --as-of 2026-12-19 --series data/operational-series-2026-12-17.json (run 2026-12-19; series through SitRep 217, data 2026-12-17; the window's last data day is SitRep 216, data 2026-12-16). The extract reproduces byte for byte from the evidence store's SitRep packets at lovs-evidence-mcp 57419a0 with tools/extract_operational_series.py, and was checked value by value against data/sitrep_promotions/ for data days 2026-11-19 to 2026-12-16 (252 value pairs over 28 SitReps, no mismatch; seven laboratory positivity values appear only in the extract, withheld by the review, and none decides a question). No question void under questions_decided_before at the 2026-11-18 receipt. Laboratory positivity was last printed nationally on 2026-12-05 (SitRep 205); the reviewed records for 2026-12-06 onward mark it not printed, so its questions read 2026-12-05, the last data day in the window that reports it, as their text says. The resolver first marked them stale because it dated coverage by the metric rather than the extract; that was corrected before this append, and no other resolution in the ledger changes."
     },
     {
      "pin_id": "operational-pin:bdbv-uga-cod-2026:2026-11-18:31d:followup-le-70-levels21",
@@ -8177,7 +8181,11 @@
      "resolution_rule": {
       "rule": "extract_column",
       "column": "contact_followup_percent"
-     }
+     },
+     "outcome": 0,
+     "resolved_as_of": "2026-12-19",
+     "outcome_series": "data/operational-series-2026-12-17.json",
+     "resolution_provenance": "lovs/forecast/opsresolver.py --as-of 2026-12-19 --series data/operational-series-2026-12-17.json (run 2026-12-19; series through SitRep 217, data 2026-12-17; the window's last data day is SitRep 216, data 2026-12-16). The extract reproduces byte for byte from the evidence store's SitRep packets at lovs-evidence-mcp 57419a0 with tools/extract_operational_series.py, and was checked value by value against data/sitrep_promotions/ for data days 2026-11-19 to 2026-12-16 (252 value pairs over 28 SitReps, no mismatch; seven laboratory positivity values appear only in the extract, withheld by the review, and none decides a question). No question void under questions_decided_before at the 2026-11-18 receipt. Laboratory positivity was last printed nationally on 2026-12-05 (SitRep 205); the reviewed records for 2026-12-06 onward mark it not printed, so its questions read 2026-12-05, the last data day in the window that reports it, as their text says. The resolver first marked them stale because it dated coverage by the metric rather than the extract; that was corrected before this append, and no other resolution in the ledger changes."
     },
     {
      "pin_id": "operational-pin:bdbv-uga-cod-2026:2026-11-18:31d:followup-le-81-inc",
@@ -8210,7 +8218,11 @@
      "resolution_rule": {
       "rule": "extract_column",
       "column": "contact_followup_percent"
-     }
+     },
+     "outcome": 1,
+     "resolved_as_of": "2026-12-19",
+     "outcome_series": "data/operational-series-2026-12-17.json",
+     "resolution_provenance": "lovs/forecast/opsresolver.py --as-of 2026-12-19 --series data/operational-series-2026-12-17.json (run 2026-12-19; series through SitRep 217, data 2026-12-17; the window's last data day is SitRep 216, data 2026-12-16). The extract reproduces byte for byte from the evidence store's SitRep packets at lovs-evidence-mcp 57419a0 with tools/extract_operational_series.py, and was checked value by value against data/sitrep_promotions/ for data days 2026-11-19 to 2026-12-16 (252 value pairs over 28 SitReps, no mismatch; seven laboratory positivity values appear only in the extract, withheld by the review, and none decides a question). No question void under questions_decided_before at the 2026-11-18 receipt. Laboratory positivity was last printed nationally on 2026-12-05 (SitRep 205); the reviewed records for 2026-12-06 onward mark it not printed, so its questions read 2026-12-05, the last data day in the window that reports it, as their text says. The resolver first marked them stale because it dated coverage by the metric rather than the extract; that was corrected before this append, and no other resolution in the ledger changes."
     },
     {
      "pin_id": "operational-pin:bdbv-uga-cod-2026:2026-11-18:31d:followup-le-81-levels21",
@@ -8241,7 +8253,11 @@
      "resolution_rule": {
       "rule": "extract_column",
       "column": "contact_followup_percent"
-     }
+     },
+     "outcome": 1,
+     "resolved_as_of": "2026-12-19",
+     "outcome_series": "data/operational-series-2026-12-17.json",
+     "resolution_provenance": "lovs/forecast/opsresolver.py --as-of 2026-12-19 --series data/operational-series-2026-12-17.json (run 2026-12-19; series through SitRep 217, data 2026-12-17; the window's last data day is SitRep 216, data 2026-12-16). The extract reproduces byte for byte from the evidence store's SitRep packets at lovs-evidence-mcp 57419a0 with tools/extract_operational_series.py, and was checked value by value against data/sitrep_promotions/ for data days 2026-11-19 to 2026-12-16 (252 value pairs over 28 SitReps, no mismatch; seven laboratory positivity values appear only in the extract, withheld by the review, and none decides a question). No question void under questions_decided_before at the 2026-11-18 receipt. Laboratory positivity was last printed nationally on 2026-12-05 (SitRep 205); the reviewed records for 2026-12-06 onward mark it not printed, so its questions read 2026-12-05, the last data day in the window that reports it, as their text says. The resolver first marked them stale because it dated coverage by the metric rather than the extract; that was corrected before this append, and no other resolution in the ledger changes."
     },
     {
      "pin_id": "operational-pin:bdbv-uga-cod-2026:2026-11-18:31d:followup-le-84-inc",
@@ -8274,7 +8290,11 @@
      "resolution_rule": {
       "rule": "extract_column",
       "column": "contact_followup_percent"
-     }
+     },
+     "outcome": 1,
+     "resolved_as_of": "2026-12-19",
+     "outcome_series": "data/operational-series-2026-12-17.json",
+     "resolution_provenance": "lovs/forecast/opsresolver.py --as-of 2026-12-19 --series data/operational-series-2026-12-17.json (run 2026-12-19; series through SitRep 217, data 2026-12-17; the window's last data day is SitRep 216, data 2026-12-16). The extract reproduces byte for byte from the evidence store's SitRep packets at lovs-evidence-mcp 57419a0 with tools/extract_operational_series.py, and was checked value by value against data/sitrep_promotions/ for data days 2026-11-19 to 2026-12-16 (252 value pairs over 28 SitReps, no mismatch; seven laboratory positivity values appear only in the extract, withheld by the review, and none decides a question). No question void under questions_decided_before at the 2026-11-18 receipt. Laboratory positivity was last printed nationally on 2026-12-05 (SitRep 205); the reviewed records for 2026-12-06 onward mark it not printed, so its questions read 2026-12-05, the last data day in the window that reports it, as their text says. The resolver first marked them stale because it dated coverage by the metric rather than the extract; that was corrected before this append, and no other resolution in the ledger changes."
     },
     {
      "pin_id": "operational-pin:bdbv-uga-cod-2026:2026-11-18:31d:followup-le-84-levels21",
@@ -8305,7 +8325,11 @@
      "resolution_rule": {
       "rule": "extract_column",
       "column": "contact_followup_percent"
-     }
+     },
+     "outcome": 1,
+     "resolved_as_of": "2026-12-19",
+     "outcome_series": "data/operational-series-2026-12-17.json",
+     "resolution_provenance": "lovs/forecast/opsresolver.py --as-of 2026-12-19 --series data/operational-series-2026-12-17.json (run 2026-12-19; series through SitRep 217, data 2026-12-17; the window's last data day is SitRep 216, data 2026-12-16). The extract reproduces byte for byte from the evidence store's SitRep packets at lovs-evidence-mcp 57419a0 with tools/extract_operational_series.py, and was checked value by value against data/sitrep_promotions/ for data days 2026-11-19 to 2026-12-16 (252 value pairs over 28 SitReps, no mismatch; seven laboratory positivity values appear only in the extract, withheld by the review, and none decides a question). No question void under questions_decided_before at the 2026-11-18 receipt. Laboratory positivity was last printed nationally on 2026-12-05 (SitRep 205); the reviewed records for 2026-12-06 onward mark it not printed, so its questions read 2026-12-05, the last data day in the window that reports it, as their text says. The resolver first marked them stale because it dated coverage by the metric rather than the extract; that was corrected before this append, and no other resolution in the ledger changes."
     },
     {
      "pin_id": "operational-pin:bdbv-uga-cod-2026:2026-11-18:31d:followup-le-86-inc",
@@ -8338,7 +8362,11 @@
      "resolution_rule": {
       "rule": "extract_column",
       "column": "contact_followup_percent"
-     }
+     },
+     "outcome": 1,
+     "resolved_as_of": "2026-12-19",
+     "outcome_series": "data/operational-series-2026-12-17.json",
+     "resolution_provenance": "lovs/forecast/opsresolver.py --as-of 2026-12-19 --series data/operational-series-2026-12-17.json (run 2026-12-19; series through SitRep 217, data 2026-12-17; the window's last data day is SitRep 216, data 2026-12-16). The extract reproduces byte for byte from the evidence store's SitRep packets at lovs-evidence-mcp 57419a0 with tools/extract_operational_series.py, and was checked value by value against data/sitrep_promotions/ for data days 2026-11-19 to 2026-12-16 (252 value pairs over 28 SitReps, no mismatch; seven laboratory positivity values appear only in the extract, withheld by the review, and none decides a question). No question void under questions_decided_before at the 2026-11-18 receipt. Laboratory positivity was last printed nationally on 2026-12-05 (SitRep 205); the reviewed records for 2026-12-06 onward mark it not printed, so its questions read 2026-12-05, the last data day in the window that reports it, as their text says. The resolver first marked them stale because it dated coverage by the metric rather than the extract; that was corrected before this append, and no other resolution in the ledger changes."
     },
     {
      "pin_id": "operational-pin:bdbv-uga-cod-2026:2026-11-18:31d:followup-le-86-levels21",
@@ -8369,7 +8397,11 @@
      "resolution_rule": {
       "rule": "extract_column",
       "column": "contact_followup_percent"
-     }
+     },
+     "outcome": 1,
+     "resolved_as_of": "2026-12-19",
+     "outcome_series": "data/operational-series-2026-12-17.json",
+     "resolution_provenance": "lovs/forecast/opsresolver.py --as-of 2026-12-19 --series data/operational-series-2026-12-17.json (run 2026-12-19; series through SitRep 217, data 2026-12-17; the window's last data day is SitRep 216, data 2026-12-16). The extract reproduces byte for byte from the evidence store's SitRep packets at lovs-evidence-mcp 57419a0 with tools/extract_operational_series.py, and was checked value by value against data/sitrep_promotions/ for data days 2026-11-19 to 2026-12-16 (252 value pairs over 28 SitReps, no mismatch; seven laboratory positivity values appear only in the extract, withheld by the review, and none decides a question). No question void under questions_decided_before at the 2026-11-18 receipt. Laboratory positivity was last printed nationally on 2026-12-05 (SitRep 205); the reviewed records for 2026-12-06 onward mark it not printed, so its questions read 2026-12-05, the last data day in the window that reports it, as their text says. The resolver first marked them stale because it dated coverage by the metric rather than the extract; that was corrected before this append, and no other resolution in the ledger changes."
     },
     {
      "pin_id": "operational-pin:bdbv-uga-cod-2026:2026-11-18:31d:followup-le-96-inc",
@@ -8402,7 +8434,11 @@
      "resolution_rule": {
       "rule": "extract_column",
       "column": "contact_followup_percent"
-     }
+     },
+     "outcome": 1,
+     "resolved_as_of": "2026-12-19",
+     "outcome_series": "data/operational-series-2026-12-17.json",
+     "resolution_provenance": "lovs/forecast/opsresolver.py --as-of 2026-12-19 --series data/operational-series-2026-12-17.json (run 2026-12-19; series through SitRep 217, data 2026-12-17; the window's last data day is SitRep 216, data 2026-12-16). The extract reproduces byte for byte from the evidence store's SitRep packets at lovs-evidence-mcp 57419a0 with tools/extract_operational_series.py, and was checked value by value against data/sitrep_promotions/ for data days 2026-11-19 to 2026-12-16 (252 value pairs over 28 SitReps, no mismatch; seven laboratory positivity values appear only in the extract, withheld by the review, and none decides a question). No question void under questions_decided_before at the 2026-11-18 receipt. Laboratory positivity was last printed nationally on 2026-12-05 (SitRep 205); the reviewed records for 2026-12-06 onward mark it not printed, so its questions read 2026-12-05, the last data day in the window that reports it, as their text says. The resolver first marked them stale because it dated coverage by the metric rather than the extract; that was corrected before this append, and no other resolution in the ledger changes."
     },
     {
      "pin_id": "operational-pin:bdbv-uga-cod-2026:2026-11-18:31d:followup-le-96-levels21",
@@ -8433,7 +8469,11 @@
      "resolution_rule": {
       "rule": "extract_column",
       "column": "contact_followup_percent"
-     }
+     },
+     "outcome": 1,
+     "resolved_as_of": "2026-12-19",
+     "outcome_series": "data/operational-series-2026-12-17.json",
+     "resolution_provenance": "lovs/forecast/opsresolver.py --as-of 2026-12-19 --series data/operational-series-2026-12-17.json (run 2026-12-19; series through SitRep 217, data 2026-12-17; the window's last data day is SitRep 216, data 2026-12-16). The extract reproduces byte for byte from the evidence store's SitRep packets at lovs-evidence-mcp 57419a0 with tools/extract_operational_series.py, and was checked value by value against data/sitrep_promotions/ for data days 2026-11-19 to 2026-12-16 (252 value pairs over 28 SitReps, no mismatch; seven laboratory positivity values appear only in the extract, withheld by the review, and none decides a question). No question void under questions_decided_before at the 2026-11-18 receipt. Laboratory positivity was last printed nationally on 2026-12-05 (SitRep 205); the reviewed records for 2026-12-06 onward mark it not printed, so its questions read 2026-12-05, the last data day in the window that reports it, as their text says. The resolver first marked them stale because it dated coverage by the metric rather than the extract; that was corrected before this append, and no other resolution in the ledger changes."
     },
     {
      "pin_id": "operational-pin:bdbv-uga-cod-2026:2026-11-18:31d:positivity-le-6-inc",
@@ -8466,7 +8506,11 @@
      "resolution_rule": {
       "rule": "extract_column",
       "column": "lab_positivity_percent"
-     }
+     },
+     "outcome": 0,
+     "resolved_as_of": "2026-12-19",
+     "outcome_series": "data/operational-series-2026-12-17.json",
+     "resolution_provenance": "lovs/forecast/opsresolver.py --as-of 2026-12-19 --series data/operational-series-2026-12-17.json (run 2026-12-19; series through SitRep 217, data 2026-12-17; the window's last data day is SitRep 216, data 2026-12-16). The extract reproduces byte for byte from the evidence store's SitRep packets at lovs-evidence-mcp 57419a0 with tools/extract_operational_series.py, and was checked value by value against data/sitrep_promotions/ for data days 2026-11-19 to 2026-12-16 (252 value pairs over 28 SitReps, no mismatch; seven laboratory positivity values appear only in the extract, withheld by the review, and none decides a question). No question void under questions_decided_before at the 2026-11-18 receipt. Laboratory positivity was last printed nationally on 2026-12-05 (SitRep 205); the reviewed records for 2026-12-06 onward mark it not printed, so its questions read 2026-12-05, the last data day in the window that reports it, as their text says. The resolver first marked them stale because it dated coverage by the metric rather than the extract; that was corrected before this append, and no other resolution in the ledger changes."
     },
     {
      "pin_id": "operational-pin:bdbv-uga-cod-2026:2026-11-18:31d:positivity-le-6-levels21",
@@ -8497,7 +8541,11 @@
      "resolution_rule": {
       "rule": "extract_column",
       "column": "lab_positivity_percent"
-     }
+     },
+     "outcome": 0,
+     "resolved_as_of": "2026-12-19",
+     "outcome_series": "data/operational-series-2026-12-17.json",
+     "resolution_provenance": "lovs/forecast/opsresolver.py --as-of 2026-12-19 --series data/operational-series-2026-12-17.json (run 2026-12-19; series through SitRep 217, data 2026-12-17; the window's last data day is SitRep 216, data 2026-12-16). The extract reproduces byte for byte from the evidence store's SitRep packets at lovs-evidence-mcp 57419a0 with tools/extract_operational_series.py, and was checked value by value against data/sitrep_promotions/ for data days 2026-11-19 to 2026-12-16 (252 value pairs over 28 SitReps, no mismatch; seven laboratory positivity values appear only in the extract, withheld by the review, and none decides a question). No question void under questions_decided_before at the 2026-11-18 receipt. Laboratory positivity was last printed nationally on 2026-12-05 (SitRep 205); the reviewed records for 2026-12-06 onward mark it not printed, so its questions read 2026-12-05, the last data day in the window that reports it, as their text says. The resolver first marked them stale because it dated coverage by the metric rather than the extract; that was corrected before this append, and no other resolution in the ledger changes."
     },
     {
      "pin_id": "operational-pin:bdbv-uga-cod-2026:2026-11-18:31d:positivity-le-12-inc",
@@ -8530,7 +8578,11 @@
      "resolution_rule": {
       "rule": "extract_column",
       "column": "lab_positivity_percent"
-     }
+     },
+     "outcome": 0,
+     "resolved_as_of": "2026-12-19",
+     "outcome_series": "data/operational-series-2026-12-17.json",
+     "resolution_provenance": "lovs/forecast/opsresolver.py --as-of 2026-12-19 --series data/operational-series-2026-12-17.json (run 2026-12-19; series through SitRep 217, data 2026-12-17; the window's last data day is SitRep 216, data 2026-12-16). The extract reproduces byte for byte from the evidence store's SitRep packets at lovs-evidence-mcp 57419a0 with tools/extract_operational_series.py, and was checked value by value against data/sitrep_promotions/ for data days 2026-11-19 to 2026-12-16 (252 value pairs over 28 SitReps, no mismatch; seven laboratory positivity values appear only in the extract, withheld by the review, and none decides a question). No question void under questions_decided_before at the 2026-11-18 receipt. Laboratory positivity was last printed nationally on 2026-12-05 (SitRep 205); the reviewed records for 2026-12-06 onward mark it not printed, so its questions read 2026-12-05, the last data day in the window that reports it, as their text says. The resolver first marked them stale because it dated coverage by the metric rather than the extract; that was corrected before this append, and no other resolution in the ledger changes."
     },
     {
      "pin_id": "operational-pin:bdbv-uga-cod-2026:2026-11-18:31d:positivity-le-12-levels21",
@@ -8561,7 +8613,11 @@
      "resolution_rule": {
       "rule": "extract_column",
       "column": "lab_positivity_percent"
-     }
+     },
+     "outcome": 0,
+     "resolved_as_of": "2026-12-19",
+     "outcome_series": "data/operational-series-2026-12-17.json",
+     "resolution_provenance": "lovs/forecast/opsresolver.py --as-of 2026-12-19 --series data/operational-series-2026-12-17.json (run 2026-12-19; series through SitRep 217, data 2026-12-17; the window's last data day is SitRep 216, data 2026-12-16). The extract reproduces byte for byte from the evidence store's SitRep packets at lovs-evidence-mcp 57419a0 with tools/extract_operational_series.py, and was checked value by value against data/sitrep_promotions/ for data days 2026-11-19 to 2026-12-16 (252 value pairs over 28 SitReps, no mismatch; seven laboratory positivity values appear only in the extract, withheld by the review, and none decides a question). No question void under questions_decided_before at the 2026-11-18 receipt. Laboratory positivity was last printed nationally on 2026-12-05 (SitRep 205); the reviewed records for 2026-12-06 onward mark it not printed, so its questions read 2026-12-05, the last data day in the window that reports it, as their text says. The resolver first marked them stale because it dated coverage by the metric rather than the extract; that was corrected before this append, and no other resolution in the ledger changes."
     },
     {
      "pin_id": "operational-pin:bdbv-uga-cod-2026:2026-11-18:31d:positivity-le-14-inc",
@@ -8594,7 +8650,11 @@
      "resolution_rule": {
       "rule": "extract_column",
       "column": "lab_positivity_percent"
-     }
+     },
+     "outcome": 0,
+     "resolved_as_of": "2026-12-19",
+     "outcome_series": "data/operational-series-2026-12-17.json",
+     "resolution_provenance": "lovs/forecast/opsresolver.py --as-of 2026-12-19 --series data/operational-series-2026-12-17.json (run 2026-12-19; series through SitRep 217, data 2026-12-17; the window's last data day is SitRep 216, data 2026-12-16). The extract reproduces byte for byte from the evidence store's SitRep packets at lovs-evidence-mcp 57419a0 with tools/extract_operational_series.py, and was checked value by value against data/sitrep_promotions/ for data days 2026-11-19 to 2026-12-16 (252 value pairs over 28 SitReps, no mismatch; seven laboratory positivity values appear only in the extract, withheld by the review, and none decides a question). No question void under questions_decided_before at the 2026-11-18 receipt. Laboratory positivity was last printed nationally on 2026-12-05 (SitRep 205); the reviewed records for 2026-12-06 onward mark it not printed, so its questions read 2026-12-05, the last data day in the window that reports it, as their text says. The resolver first marked them stale because it dated coverage by the metric rather than the extract; that was corrected before this append, and no other resolution in the ledger changes."
     },
     {
      "pin_id": "operational-pin:bdbv-uga-cod-2026:2026-11-18:31d:positivity-le-14-levels21",
@@ -8625,7 +8685,11 @@
      "resolution_rule": {
       "rule": "extract_column",
       "column": "lab_positivity_percent"
-     }
+     },
+     "outcome": 0,
+     "resolved_as_of": "2026-12-19",
+     "outcome_series": "data/operational-series-2026-12-17.json",
+     "resolution_provenance": "lovs/forecast/opsresolver.py --as-of 2026-12-19 --series data/operational-series-2026-12-17.json (run 2026-12-19; series through SitRep 217, data 2026-12-17; the window's last data day is SitRep 216, data 2026-12-16). The extract reproduces byte for byte from the evidence store's SitRep packets at lovs-evidence-mcp 57419a0 with tools/extract_operational_series.py, and was checked value by value against data/sitrep_promotions/ for data days 2026-11-19 to 2026-12-16 (252 value pairs over 28 SitReps, no mismatch; seven laboratory positivity values appear only in the extract, withheld by the review, and none decides a question). No question void under questions_decided_before at the 2026-11-18 receipt. Laboratory positivity was last printed nationally on 2026-12-05 (SitRep 205); the reviewed records for 2026-12-06 onward mark it not printed, so its questions read 2026-12-05, the last data day in the window that reports it, as their text says. The resolver first marked them stale because it dated coverage by the metric rather than the extract; that was corrected before this append, and no other resolution in the ledger changes."
     },
     {
      "pin_id": "operational-pin:bdbv-uga-cod-2026:2026-11-18:31d:positivity-le-18-inc",
@@ -8658,7 +8722,11 @@
      "resolution_rule": {
       "rule": "extract_column",
       "column": "lab_positivity_percent"
-     }
+     },
+     "outcome": 0,
+     "resolved_as_of": "2026-12-19",
+     "outcome_series": "data/operational-series-2026-12-17.json",
+     "resolution_provenance": "lovs/forecast/opsresolver.py --as-of 2026-12-19 --series data/operational-series-2026-12-17.json (run 2026-12-19; series through SitRep 217, data 2026-12-17; the window's last data day is SitRep 216, data 2026-12-16). The extract reproduces byte for byte from the evidence store's SitRep packets at lovs-evidence-mcp 57419a0 with tools/extract_operational_series.py, and was checked value by value against data/sitrep_promotions/ for data days 2026-11-19 to 2026-12-16 (252 value pairs over 28 SitReps, no mismatch; seven laboratory positivity values appear only in the extract, withheld by the review, and none decides a question). No question void under questions_decided_before at the 2026-11-18 receipt. Laboratory positivity was last printed nationally on 2026-12-05 (SitRep 205); the reviewed records for 2026-12-06 onward mark it not printed, so its questions read 2026-12-05, the last data day in the window that reports it, as their text says. The resolver first marked them stale because it dated coverage by the metric rather than the extract; that was corrected before this append, and no other resolution in the ledger changes."
     },
     {
      "pin_id": "operational-pin:bdbv-uga-cod-2026:2026-11-18:31d:positivity-le-18-levels21",
@@ -8689,7 +8757,11 @@
      "resolution_rule": {
       "rule": "extract_column",
       "column": "lab_positivity_percent"
-     }
+     },
+     "outcome": 0,
+     "resolved_as_of": "2026-12-19",
+     "outcome_series": "data/operational-series-2026-12-17.json",
+     "resolution_provenance": "lovs/forecast/opsresolver.py --as-of 2026-12-19 --series data/operational-series-2026-12-17.json (run 2026-12-19; series through SitRep 217, data 2026-12-17; the window's last data day is SitRep 216, data 2026-12-16). The extract reproduces byte for byte from the evidence store's SitRep packets at lovs-evidence-mcp 57419a0 with tools/extract_operational_series.py, and was checked value by value against data/sitrep_promotions/ for data days 2026-11-19 to 2026-12-16 (252 value pairs over 28 SitReps, no mismatch; seven laboratory positivity values appear only in the extract, withheld by the review, and none decides a question). No question void under questions_decided_before at the 2026-11-18 receipt. Laboratory positivity was last printed nationally on 2026-12-05 (SitRep 205); the reviewed records for 2026-12-06 onward mark it not printed, so its questions read 2026-12-05, the last data day in the window that reports it, as their text says. The resolver first marked them stale because it dated coverage by the metric rather than the extract; that was corrected before this append, and no other resolution in the ledger changes."
     },
     {
      "pin_id": "operational-pin:bdbv-uga-cod-2026:2026-11-18:31d:positivity-le-30-inc",
@@ -8722,7 +8794,11 @@
      "resolution_rule": {
       "rule": "extract_column",
       "column": "lab_positivity_percent"
-     }
+     },
+     "outcome": 1,
+     "resolved_as_of": "2026-12-19",
+     "outcome_series": "data/operational-series-2026-12-17.json",
+     "resolution_provenance": "lovs/forecast/opsresolver.py --as-of 2026-12-19 --series data/operational-series-2026-12-17.json (run 2026-12-19; series through SitRep 217, data 2026-12-17; the window's last data day is SitRep 216, data 2026-12-16). The extract reproduces byte for byte from the evidence store's SitRep packets at lovs-evidence-mcp 57419a0 with tools/extract_operational_series.py, and was checked value by value against data/sitrep_promotions/ for data days 2026-11-19 to 2026-12-16 (252 value pairs over 28 SitReps, no mismatch; seven laboratory positivity values appear only in the extract, withheld by the review, and none decides a question). No question void under questions_decided_before at the 2026-11-18 receipt. Laboratory positivity was last printed nationally on 2026-12-05 (SitRep 205); the reviewed records for 2026-12-06 onward mark it not printed, so its questions read 2026-12-05, the last data day in the window that reports it, as their text says. The resolver first marked them stale because it dated coverage by the metric rather than the extract; that was corrected before this append, and no other resolution in the ledger changes."
     },
     {
      "pin_id": "operational-pin:bdbv-uga-cod-2026:2026-11-18:31d:positivity-le-30-levels21",
@@ -8753,7 +8829,11 @@
      "resolution_rule": {
       "rule": "extract_column",
       "column": "lab_positivity_percent"
-     }
+     },
+     "outcome": 1,
+     "resolved_as_of": "2026-12-19",
+     "outcome_series": "data/operational-series-2026-12-17.json",
+     "resolution_provenance": "lovs/forecast/opsresolver.py --as-of 2026-12-19 --series data/operational-series-2026-12-17.json (run 2026-12-19; series through SitRep 217, data 2026-12-17; the window's last data day is SitRep 216, data 2026-12-16). The extract reproduces byte for byte from the evidence store's SitRep packets at lovs-evidence-mcp 57419a0 with tools/extract_operational_series.py, and was checked value by value against data/sitrep_promotions/ for data days 2026-11-19 to 2026-12-16 (252 value pairs over 28 SitReps, no mismatch; seven laboratory positivity values appear only in the extract, withheld by the review, and none decides a question). No question void under questions_decided_before at the 2026-11-18 receipt. Laboratory positivity was last printed nationally on 2026-12-05 (SitRep 205); the reviewed records for 2026-12-06 onward mark it not printed, so its questions read 2026-12-05, the last data day in the window that reports it, as their text says. The resolver first marked them stale because it dated coverage by the metric rather than the extract; that was corrected before this append, and no other resolution in the ledger changes."
     },
     {
      "pin_id": "operational-pin:bdbv-uga-cod-2026:2026-11-18:31d:alerts-le-1800-inc",
@@ -8786,7 +8866,11 @@
      "resolution_rule": {
       "rule": "extract_column",
       "column": "alerts_reported"
-     }
+     },
+     "outcome": 0,
+     "resolved_as_of": "2026-12-19",
+     "outcome_series": "data/operational-series-2026-12-17.json",
+     "resolution_provenance": "lovs/forecast/opsresolver.py --as-of 2026-12-19 --series data/operational-series-2026-12-17.json (run 2026-12-19; series through SitRep 217, data 2026-12-17; the window's last data day is SitRep 216, data 2026-12-16). The extract reproduces byte for byte from the evidence store's SitRep packets at lovs-evidence-mcp 57419a0 with tools/extract_operational_series.py, and was checked value by value against data/sitrep_promotions/ for data days 2026-11-19 to 2026-12-16 (252 value pairs over 28 SitReps, no mismatch; seven laboratory positivity values appear only in the extract, withheld by the review, and none decides a question). No question void under questions_decided_before at the 2026-11-18 receipt. Laboratory positivity was last printed nationally on 2026-12-05 (SitRep 205); the reviewed records for 2026-12-06 onward mark it not printed, so its questions read 2026-12-05, the last data day in the window that reports it, as their text says. The resolver first marked them stale because it dated coverage by the metric rather than the extract; that was corrected before this append, and no other resolution in the ledger changes."
     },
     {
      "pin_id": "operational-pin:bdbv-uga-cod-2026:2026-11-18:31d:alerts-le-1800-levels21",
@@ -8817,7 +8901,11 @@
      "resolution_rule": {
       "rule": "extract_column",
       "column": "alerts_reported"
-     }
+     },
+     "outcome": 0,
+     "resolved_as_of": "2026-12-19",
+     "outcome_series": "data/operational-series-2026-12-17.json",
+     "resolution_provenance": "lovs/forecast/opsresolver.py --as-of 2026-12-19 --series data/operational-series-2026-12-17.json (run 2026-12-19; series through SitRep 217, data 2026-12-17; the window's last data day is SitRep 216, data 2026-12-16). The extract reproduces byte for byte from the evidence store's SitRep packets at lovs-evidence-mcp 57419a0 with tools/extract_operational_series.py, and was checked value by value against data/sitrep_promotions/ for data days 2026-11-19 to 2026-12-16 (252 value pairs over 28 SitReps, no mismatch; seven laboratory positivity values appear only in the extract, withheld by the review, and none decides a question). No question void under questions_decided_before at the 2026-11-18 receipt. Laboratory positivity was last printed nationally on 2026-12-05 (SitRep 205); the reviewed records for 2026-12-06 onward mark it not printed, so its questions read 2026-12-05, the last data day in the window that reports it, as their text says. The resolver first marked them stale because it dated coverage by the metric rather than the extract; that was corrected before this append, and no other resolution in the ledger changes."
     },
     {
      "pin_id": "operational-pin:bdbv-uga-cod-2026:2026-11-18:31d:alerts-le-2800-inc",
@@ -8850,7 +8938,11 @@
      "resolution_rule": {
       "rule": "extract_column",
       "column": "alerts_reported"
-     }
+     },
+     "outcome": 0,
+     "resolved_as_of": "2026-12-19",
+     "outcome_series": "data/operational-series-2026-12-17.json",
+     "resolution_provenance": "lovs/forecast/opsresolver.py --as-of 2026-12-19 --series data/operational-series-2026-12-17.json (run 2026-12-19; series through SitRep 217, data 2026-12-17; the window's last data day is SitRep 216, data 2026-12-16). The extract reproduces byte for byte from the evidence store's SitRep packets at lovs-evidence-mcp 57419a0 with tools/extract_operational_series.py, and was checked value by value against data/sitrep_promotions/ for data days 2026-11-19 to 2026-12-16 (252 value pairs over 28 SitReps, no mismatch; seven laboratory positivity values appear only in the extract, withheld by the review, and none decides a question). No question void under questions_decided_before at the 2026-11-18 receipt. Laboratory positivity was last printed nationally on 2026-12-05 (SitRep 205); the reviewed records for 2026-12-06 onward mark it not printed, so its questions read 2026-12-05, the last data day in the window that reports it, as their text says. The resolver first marked them stale because it dated coverage by the metric rather than the extract; that was corrected before this append, and no other resolution in the ledger changes."
     },
     {
      "pin_id": "operational-pin:bdbv-uga-cod-2026:2026-11-18:31d:alerts-le-2800-levels21",
@@ -8881,7 +8973,11 @@
      "resolution_rule": {
       "rule": "extract_column",
       "column": "alerts_reported"
-     }
+     },
+     "outcome": 0,
+     "resolved_as_of": "2026-12-19",
+     "outcome_series": "data/operational-series-2026-12-17.json",
+     "resolution_provenance": "lovs/forecast/opsresolver.py --as-of 2026-12-19 --series data/operational-series-2026-12-17.json (run 2026-12-19; series through SitRep 217, data 2026-12-17; the window's last data day is SitRep 216, data 2026-12-16). The extract reproduces byte for byte from the evidence store's SitRep packets at lovs-evidence-mcp 57419a0 with tools/extract_operational_series.py, and was checked value by value against data/sitrep_promotions/ for data days 2026-11-19 to 2026-12-16 (252 value pairs over 28 SitReps, no mismatch; seven laboratory positivity values appear only in the extract, withheld by the review, and none decides a question). No question void under questions_decided_before at the 2026-11-18 receipt. Laboratory positivity was last printed nationally on 2026-12-05 (SitRep 205); the reviewed records for 2026-12-06 onward mark it not printed, so its questions read 2026-12-05, the last data day in the window that reports it, as their text says. The resolver first marked them stale because it dated coverage by the metric rather than the extract; that was corrected before this append, and no other resolution in the ledger changes."
     },
     {
      "pin_id": "operational-pin:bdbv-uga-cod-2026:2026-11-18:31d:alerts-le-3700-inc",
@@ -8914,7 +9010,11 @@
      "resolution_rule": {
       "rule": "extract_column",
       "column": "alerts_reported"
-     }
+     },
+     "outcome": 0,
+     "resolved_as_of": "2026-12-19",
+     "outcome_series": "data/operational-series-2026-12-17.json",
+     "resolution_provenance": "lovs/forecast/opsresolver.py --as-of 2026-12-19 --series data/operational-series-2026-12-17.json (run 2026-12-19; series through SitRep 217, data 2026-12-17; the window's last data day is SitRep 216, data 2026-12-16). The extract reproduces byte for byte from the evidence store's SitRep packets at lovs-evidence-mcp 57419a0 with tools/extract_operational_series.py, and was checked value by value against data/sitrep_promotions/ for data days 2026-11-19 to 2026-12-16 (252 value pairs over 28 SitReps, no mismatch; seven laboratory positivity values appear only in the extract, withheld by the review, and none decides a question). No question void under questions_decided_before at the 2026-11-18 receipt. Laboratory positivity was last printed nationally on 2026-12-05 (SitRep 205); the reviewed records for 2026-12-06 onward mark it not printed, so its questions read 2026-12-05, the last data day in the window that reports it, as their text says. The resolver first marked them stale because it dated coverage by the metric rather than the extract; that was corrected before this append, and no other resolution in the ledger changes."
     },
     {
      "pin_id": "operational-pin:bdbv-uga-cod-2026:2026-11-18:31d:alerts-le-3700-levels21",
@@ -8945,7 +9045,11 @@
      "resolution_rule": {
       "rule": "extract_column",
       "column": "alerts_reported"
-     }
+     },
+     "outcome": 0,
+     "resolved_as_of": "2026-12-19",
+     "outcome_series": "data/operational-series-2026-12-17.json",
+     "resolution_provenance": "lovs/forecast/opsresolver.py --as-of 2026-12-19 --series data/operational-series-2026-12-17.json (run 2026-12-19; series through SitRep 217, data 2026-12-17; the window's last data day is SitRep 216, data 2026-12-16). The extract reproduces byte for byte from the evidence store's SitRep packets at lovs-evidence-mcp 57419a0 with tools/extract_operational_series.py, and was checked value by value against data/sitrep_promotions/ for data days 2026-11-19 to 2026-12-16 (252 value pairs over 28 SitReps, no mismatch; seven laboratory positivity values appear only in the extract, withheld by the review, and none decides a question). No question void under questions_decided_before at the 2026-11-18 receipt. Laboratory positivity was last printed nationally on 2026-12-05 (SitRep 205); the reviewed records for 2026-12-06 onward mark it not printed, so its questions read 2026-12-05, the last data day in the window that reports it, as their text says. The resolver first marked them stale because it dated coverage by the metric rather than the extract; that was corrected before this append, and no other resolution in the ledger changes."
     },
     {
      "pin_id": "operational-pin:bdbv-uga-cod-2026:2026-11-18:31d:alerts-le-4100-inc",
@@ -8978,7 +9082,11 @@
      "resolution_rule": {
       "rule": "extract_column",
       "column": "alerts_reported"
-     }
+     },
+     "outcome": 0,
+     "resolved_as_of": "2026-12-19",
+     "outcome_series": "data/operational-series-2026-12-17.json",
+     "resolution_provenance": "lovs/forecast/opsresolver.py --as-of 2026-12-19 --series data/operational-series-2026-12-17.json (run 2026-12-19; series through SitRep 217, data 2026-12-17; the window's last data day is SitRep 216, data 2026-12-16). The extract reproduces byte for byte from the evidence store's SitRep packets at lovs-evidence-mcp 57419a0 with tools/extract_operational_series.py, and was checked value by value against data/sitrep_promotions/ for data days 2026-11-19 to 2026-12-16 (252 value pairs over 28 SitReps, no mismatch; seven laboratory positivity values appear only in the extract, withheld by the review, and none decides a question). No question void under questions_decided_before at the 2026-11-18 receipt. Laboratory positivity was last printed nationally on 2026-12-05 (SitRep 205); the reviewed records for 2026-12-06 onward mark it not printed, so its questions read 2026-12-05, the last data day in the window that reports it, as their text says. The resolver first marked them stale because it dated coverage by the metric rather than the extract; that was corrected before this append, and no other resolution in the ledger changes."
     },
     {
      "pin_id": "operational-pin:bdbv-uga-cod-2026:2026-11-18:31d:alerts-le-4100-levels21",
@@ -9009,7 +9117,11 @@
      "resolution_rule": {
       "rule": "extract_column",
       "column": "alerts_reported"
-     }
+     },
+     "outcome": 0,
+     "resolved_as_of": "2026-12-19",
+     "outcome_series": "data/operational-series-2026-12-17.json",
+     "resolution_provenance": "lovs/forecast/opsresolver.py --as-of 2026-12-19 --series data/operational-series-2026-12-17.json (run 2026-12-19; series through SitRep 217, data 2026-12-17; the window's last data day is SitRep 216, data 2026-12-16). The extract reproduces byte for byte from the evidence store's SitRep packets at lovs-evidence-mcp 57419a0 with tools/extract_operational_series.py, and was checked value by value against data/sitrep_promotions/ for data days 2026-11-19 to 2026-12-16 (252 value pairs over 28 SitReps, no mismatch; seven laboratory positivity values appear only in the extract, withheld by the review, and none decides a question). No question void under questions_decided_before at the 2026-11-18 receipt. Laboratory positivity was last printed nationally on 2026-12-05 (SitRep 205); the reviewed records for 2026-12-06 onward mark it not printed, so its questions read 2026-12-05, the last data day in the window that reports it, as their text says. The resolver first marked them stale because it dated coverage by the metric rather than the extract; that was corrected before this append, and no other resolution in the ledger changes."
     },
     {
      "pin_id": "operational-pin:bdbv-uga-cod-2026:2026-11-18:31d:alerts-le-4700-inc",
@@ -9042,7 +9154,11 @@
      "resolution_rule": {
       "rule": "extract_column",
       "column": "alerts_reported"
-     }
+     },
+     "outcome": 1,
+     "resolved_as_of": "2026-12-19",
+     "outcome_series": "data/operational-series-2026-12-17.json",
+     "resolution_provenance": "lovs/forecast/opsresolver.py --as-of 2026-12-19 --series data/operational-series-2026-12-17.json (run 2026-12-19; series through SitRep 217, data 2026-12-17; the window's last data day is SitRep 216, data 2026-12-16). The extract reproduces byte for byte from the evidence store's SitRep packets at lovs-evidence-mcp 57419a0 with tools/extract_operational_series.py, and was checked value by value against data/sitrep_promotions/ for data days 2026-11-19 to 2026-12-16 (252 value pairs over 28 SitReps, no mismatch; seven laboratory positivity values appear only in the extract, withheld by the review, and none decides a question). No question void under questions_decided_before at the 2026-11-18 receipt. Laboratory positivity was last printed nationally on 2026-12-05 (SitRep 205); the reviewed records for 2026-12-06 onward mark it not printed, so its questions read 2026-12-05, the last data day in the window that reports it, as their text says. The resolver first marked them stale because it dated coverage by the metric rather than the extract; that was corrected before this append, and no other resolution in the ledger changes."
     },
     {
      "pin_id": "operational-pin:bdbv-uga-cod-2026:2026-11-18:31d:alerts-le-4700-levels21",
@@ -9073,7 +9189,11 @@
      "resolution_rule": {
       "rule": "extract_column",
       "column": "alerts_reported"
-     }
+     },
+     "outcome": 1,
+     "resolved_as_of": "2026-12-19",
+     "outcome_series": "data/operational-series-2026-12-17.json",
+     "resolution_provenance": "lovs/forecast/opsresolver.py --as-of 2026-12-19 --series data/operational-series-2026-12-17.json (run 2026-12-19; series through SitRep 217, data 2026-12-17; the window's last data day is SitRep 216, data 2026-12-16). The extract reproduces byte for byte from the evidence store's SitRep packets at lovs-evidence-mcp 57419a0 with tools/extract_operational_series.py, and was checked value by value against data/sitrep_promotions/ for data days 2026-11-19 to 2026-12-16 (252 value pairs over 28 SitReps, no mismatch; seven laboratory positivity values appear only in the extract, withheld by the review, and none decides a question). No question void under questions_decided_before at the 2026-11-18 receipt. Laboratory positivity was last printed nationally on 2026-12-05 (SitRep 205); the reviewed records for 2026-12-06 onward mark it not printed, so its questions read 2026-12-05, the last data day in the window that reports it, as their text says. The resolver first marked them stale because it dated coverage by the metric rather than the extract; that was corrected before this append, and no other resolution in the ledger changes."
     },
     {
      "pin_id": "operational-pin:bdbv-uga-cod-2026:2026-11-18:31d:newcases-le-25-inc",
@@ -9106,7 +9226,11 @@
      "resolution_rule": {
       "rule": "extract_column",
       "column": "new_confirmed_today"
-     }
+     },
+     "outcome": 0,
+     "resolved_as_of": "2026-12-19",
+     "outcome_series": "data/operational-series-2026-12-17.json",
+     "resolution_provenance": "lovs/forecast/opsresolver.py --as-of 2026-12-19 --series data/operational-series-2026-12-17.json (run 2026-12-19; series through SitRep 217, data 2026-12-17; the window's last data day is SitRep 216, data 2026-12-16). The extract reproduces byte for byte from the evidence store's SitRep packets at lovs-evidence-mcp 57419a0 with tools/extract_operational_series.py, and was checked value by value against data/sitrep_promotions/ for data days 2026-11-19 to 2026-12-16 (252 value pairs over 28 SitReps, no mismatch; seven laboratory positivity values appear only in the extract, withheld by the review, and none decides a question). No question void under questions_decided_before at the 2026-11-18 receipt. Laboratory positivity was last printed nationally on 2026-12-05 (SitRep 205); the reviewed records for 2026-12-06 onward mark it not printed, so its questions read 2026-12-05, the last data day in the window that reports it, as their text says. The resolver first marked them stale because it dated coverage by the metric rather than the extract; that was corrected before this append, and no other resolution in the ledger changes."
     },
     {
      "pin_id": "operational-pin:bdbv-uga-cod-2026:2026-11-18:31d:newcases-le-25-levels21",
@@ -9137,7 +9261,11 @@
      "resolution_rule": {
       "rule": "extract_column",
       "column": "new_confirmed_today"
-     }
+     },
+     "outcome": 0,
+     "resolved_as_of": "2026-12-19",
+     "outcome_series": "data/operational-series-2026-12-17.json",
+     "resolution_provenance": "lovs/forecast/opsresolver.py --as-of 2026-12-19 --series data/operational-series-2026-12-17.json (run 2026-12-19; series through SitRep 217, data 2026-12-17; the window's last data day is SitRep 216, data 2026-12-16). The extract reproduces byte for byte from the evidence store's SitRep packets at lovs-evidence-mcp 57419a0 with tools/extract_operational_series.py, and was checked value by value against data/sitrep_promotions/ for data days 2026-11-19 to 2026-12-16 (252 value pairs over 28 SitReps, no mismatch; seven laboratory positivity values appear only in the extract, withheld by the review, and none decides a question). No question void under questions_decided_before at the 2026-11-18 receipt. Laboratory positivity was last printed nationally on 2026-12-05 (SitRep 205); the reviewed records for 2026-12-06 onward mark it not printed, so its questions read 2026-12-05, the last data day in the window that reports it, as their text says. The resolver first marked them stale because it dated coverage by the metric rather than the extract; that was corrected before this append, and no other resolution in the ledger changes."
     },
     {
      "pin_id": "operational-pin:bdbv-uga-cod-2026:2026-11-18:31d:newcases-le-55-inc",
@@ -9170,7 +9298,11 @@
      "resolution_rule": {
       "rule": "extract_column",
       "column": "new_confirmed_today"
-     }
+     },
+     "outcome": 1,
+     "resolved_as_of": "2026-12-19",
+     "outcome_series": "data/operational-series-2026-12-17.json",
+     "resolution_provenance": "lovs/forecast/opsresolver.py --as-of 2026-12-19 --series data/operational-series-2026-12-17.json (run 2026-12-19; series through SitRep 217, data 2026-12-17; the window's last data day is SitRep 216, data 2026-12-16). The extract reproduces byte for byte from the evidence store's SitRep packets at lovs-evidence-mcp 57419a0 with tools/extract_operational_series.py, and was checked value by value against data/sitrep_promotions/ for data days 2026-11-19 to 2026-12-16 (252 value pairs over 28 SitReps, no mismatch; seven laboratory positivity values appear only in the extract, withheld by the review, and none decides a question). No question void under questions_decided_before at the 2026-11-18 receipt. Laboratory positivity was last printed nationally on 2026-12-05 (SitRep 205); the reviewed records for 2026-12-06 onward mark it not printed, so its questions read 2026-12-05, the last data day in the window that reports it, as their text says. The resolver first marked them stale because it dated coverage by the metric rather than the extract; that was corrected before this append, and no other resolution in the ledger changes."
     },
     {
      "pin_id": "operational-pin:bdbv-uga-cod-2026:2026-11-18:31d:newcases-le-55-levels21",
@@ -9201,7 +9333,11 @@
      "resolution_rule": {
       "rule": "extract_column",
       "column": "new_confirmed_today"
-     }
+     },
+     "outcome": 1,
+     "resolved_as_of": "2026-12-19",
+     "outcome_series": "data/operational-series-2026-12-17.json",
+     "resolution_provenance": "lovs/forecast/opsresolver.py --as-of 2026-12-19 --series data/operational-series-2026-12-17.json (run 2026-12-19; series through SitRep 217, data 2026-12-17; the window's last data day is SitRep 216, data 2026-12-16). The extract reproduces byte for byte from the evidence store's SitRep packets at lovs-evidence-mcp 57419a0 with tools/extract_operational_series.py, and was checked value by value against data/sitrep_promotions/ for data days 2026-11-19 to 2026-12-16 (252 value pairs over 28 SitReps, no mismatch; seven laboratory positivity values appear only in the extract, withheld by the review, and none decides a question). No question void under questions_decided_before at the 2026-11-18 receipt. Laboratory positivity was last printed nationally on 2026-12-05 (SitRep 205); the reviewed records for 2026-12-06 onward mark it not printed, so its questions read 2026-12-05, the last data day in the window that reports it, as their text says. The resolver first marked them stale because it dated coverage by the metric rather than the extract; that was corrected before this append, and no other resolution in the ledger changes."
     },
     {
      "pin_id": "operational-pin:bdbv-uga-cod-2026:2026-11-18:31d:newcases-le-65-inc",
@@ -9234,7 +9370,11 @@
      "resolution_rule": {
       "rule": "extract_column",
       "column": "new_confirmed_today"
-     }
+     },
+     "outcome": 1,
+     "resolved_as_of": "2026-12-19",
+     "outcome_series": "data/operational-series-2026-12-17.json",
+     "resolution_provenance": "lovs/forecast/opsresolver.py --as-of 2026-12-19 --series data/operational-series-2026-12-17.json (run 2026-12-19; series through SitRep 217, data 2026-12-17; the window's last data day is SitRep 216, data 2026-12-16). The extract reproduces byte for byte from the evidence store's SitRep packets at lovs-evidence-mcp 57419a0 with tools/extract_operational_series.py, and was checked value by value against data/sitrep_promotions/ for data days 2026-11-19 to 2026-12-16 (252 value pairs over 28 SitReps, no mismatch; seven laboratory positivity values appear only in the extract, withheld by the review, and none decides a question). No question void under questions_decided_before at the 2026-11-18 receipt. Laboratory positivity was last printed nationally on 2026-12-05 (SitRep 205); the reviewed records for 2026-12-06 onward mark it not printed, so its questions read 2026-12-05, the last data day in the window that reports it, as their text says. The resolver first marked them stale because it dated coverage by the metric rather than the extract; that was corrected before this append, and no other resolution in the ledger changes."
     },
     {
      "pin_id": "operational-pin:bdbv-uga-cod-2026:2026-11-18:31d:newcases-le-65-levels21",
@@ -9265,7 +9405,11 @@
      "resolution_rule": {
       "rule": "extract_column",
       "column": "new_confirmed_today"
-     }
+     },
+     "outcome": 1,
+     "resolved_as_of": "2026-12-19",
+     "outcome_series": "data/operational-series-2026-12-17.json",
+     "resolution_provenance": "lovs/forecast/opsresolver.py --as-of 2026-12-19 --series data/operational-series-2026-12-17.json (run 2026-12-19; series through SitRep 217, data 2026-12-17; the window's last data day is SitRep 216, data 2026-12-16). The extract reproduces byte for byte from the evidence store's SitRep packets at lovs-evidence-mcp 57419a0 with tools/extract_operational_series.py, and was checked value by value against data/sitrep_promotions/ for data days 2026-11-19 to 2026-12-16 (252 value pairs over 28 SitReps, no mismatch; seven laboratory positivity values appear only in the extract, withheld by the review, and none decides a question). No question void under questions_decided_before at the 2026-11-18 receipt. Laboratory positivity was last printed nationally on 2026-12-05 (SitRep 205); the reviewed records for 2026-12-06 onward mark it not printed, so its questions read 2026-12-05, the last data day in the window that reports it, as their text says. The resolver first marked them stale because it dated coverage by the metric rather than the extract; that was corrected before this append, and no other resolution in the ledger changes."
     },
     {
      "pin_id": "operational-pin:bdbv-uga-cod-2026:2026-11-18:31d:newcases-le-75-inc",
@@ -9298,7 +9442,11 @@
      "resolution_rule": {
       "rule": "extract_column",
       "column": "new_confirmed_today"
-     }
+     },
+     "outcome": 1,
+     "resolved_as_of": "2026-12-19",
+     "outcome_series": "data/operational-series-2026-12-17.json",
+     "resolution_provenance": "lovs/forecast/opsresolver.py --as-of 2026-12-19 --series data/operational-series-2026-12-17.json (run 2026-12-19; series through SitRep 217, data 2026-12-17; the window's last data day is SitRep 216, data 2026-12-16). The extract reproduces byte for byte from the evidence store's SitRep packets at lovs-evidence-mcp 57419a0 with tools/extract_operational_series.py, and was checked value by value against data/sitrep_promotions/ for data days 2026-11-19 to 2026-12-16 (252 value pairs over 28 SitReps, no mismatch; seven laboratory positivity values appear only in the extract, withheld by the review, and none decides a question). No question void under questions_decided_before at the 2026-11-18 receipt. Laboratory positivity was last printed nationally on 2026-12-05 (SitRep 205); the reviewed records for 2026-12-06 onward mark it not printed, so its questions read 2026-12-05, the last data day in the window that reports it, as their text says. The resolver first marked them stale because it dated coverage by the metric rather than the extract; that was corrected before this append, and no other resolution in the ledger changes."
     },
     {
      "pin_id": "operational-pin:bdbv-uga-cod-2026:2026-11-18:31d:newcases-le-75-levels21",
@@ -9329,7 +9477,11 @@
      "resolution_rule": {
       "rule": "extract_column",
       "column": "new_confirmed_today"
-     }
+     },
+     "outcome": 1,
+     "resolved_as_of": "2026-12-19",
+     "outcome_series": "data/operational-series-2026-12-17.json",
+     "resolution_provenance": "lovs/forecast/opsresolver.py --as-of 2026-12-19 --series data/operational-series-2026-12-17.json (run 2026-12-19; series through SitRep 217, data 2026-12-17; the window's last data day is SitRep 216, data 2026-12-16). The extract reproduces byte for byte from the evidence store's SitRep packets at lovs-evidence-mcp 57419a0 with tools/extract_operational_series.py, and was checked value by value against data/sitrep_promotions/ for data days 2026-11-19 to 2026-12-16 (252 value pairs over 28 SitReps, no mismatch; seven laboratory positivity values appear only in the extract, withheld by the review, and none decides a question). No question void under questions_decided_before at the 2026-11-18 receipt. Laboratory positivity was last printed nationally on 2026-12-05 (SitRep 205); the reviewed records for 2026-12-06 onward mark it not printed, so its questions read 2026-12-05, the last data day in the window that reports it, as their text says. The resolver first marked them stale because it dated coverage by the metric rather than the extract; that was corrected before this append, and no other resolution in the ledger changes."
     },
     {
      "pin_id": "operational-pin:bdbv-uga-cod-2026:2026-11-18:31d:newcases-le-105-inc",
@@ -9362,7 +9514,11 @@
      "resolution_rule": {
       "rule": "extract_column",
       "column": "new_confirmed_today"
-     }
+     },
+     "outcome": 1,
+     "resolved_as_of": "2026-12-19",
+     "outcome_series": "data/operational-series-2026-12-17.json",
+     "resolution_provenance": "lovs/forecast/opsresolver.py --as-of 2026-12-19 --series data/operational-series-2026-12-17.json (run 2026-12-19; series through SitRep 217, data 2026-12-17; the window's last data day is SitRep 216, data 2026-12-16). The extract reproduces byte for byte from the evidence store's SitRep packets at lovs-evidence-mcp 57419a0 with tools/extract_operational_series.py, and was checked value by value against data/sitrep_promotions/ for data days 2026-11-19 to 2026-12-16 (252 value pairs over 28 SitReps, no mismatch; seven laboratory positivity values appear only in the extract, withheld by the review, and none decides a question). No question void under questions_decided_before at the 2026-11-18 receipt. Laboratory positivity was last printed nationally on 2026-12-05 (SitRep 205); the reviewed records for 2026-12-06 onward mark it not printed, so its questions read 2026-12-05, the last data day in the window that reports it, as their text says. The resolver first marked them stale because it dated coverage by the metric rather than the extract; that was corrected before this append, and no other resolution in the ledger changes."
     },
     {
      "pin_id": "operational-pin:bdbv-uga-cod-2026:2026-11-18:31d:newcases-le-105-levels21",
@@ -9393,7 +9549,11 @@
      "resolution_rule": {
       "rule": "extract_column",
       "column": "new_confirmed_today"
-     }
+     },
+     "outcome": 1,
+     "resolved_as_of": "2026-12-19",
+     "outcome_series": "data/operational-series-2026-12-17.json",
+     "resolution_provenance": "lovs/forecast/opsresolver.py --as-of 2026-12-19 --series data/operational-series-2026-12-17.json (run 2026-12-19; series through SitRep 217, data 2026-12-17; the window's last data day is SitRep 216, data 2026-12-16). The extract reproduces byte for byte from the evidence store's SitRep packets at lovs-evidence-mcp 57419a0 with tools/extract_operational_series.py, and was checked value by value against data/sitrep_promotions/ for data days 2026-11-19 to 2026-12-16 (252 value pairs over 28 SitReps, no mismatch; seven laboratory positivity values appear only in the extract, withheld by the review, and none decides a question). No question void under questions_decided_before at the 2026-11-18 receipt. Laboratory positivity was last printed nationally on 2026-12-05 (SitRep 205); the reviewed records for 2026-12-06 onward mark it not printed, so its questions read 2026-12-05, the last data day in the window that reports it, as their text says. The resolver first marked them stale because it dated coverage by the metric rather than the extract; that was corrected before this append, and no other resolution in the ledger changes."
     },
     {
      "pin_id": "operational-pin:bdbv-uga-cod-2026:2026-11-18:31d:newdeaths-le-10-inc",
@@ -9426,7 +9586,11 @@
      "resolution_rule": {
       "rule": "extract_column",
       "column": "new_confirmed_deaths_today"
-     }
+     },
+     "outcome": 0,
+     "resolved_as_of": "2026-12-19",
+     "outcome_series": "data/operational-series-2026-12-17.json",
+     "resolution_provenance": "lovs/forecast/opsresolver.py --as-of 2026-12-19 --series data/operational-series-2026-12-17.json (run 2026-12-19; series through SitRep 217, data 2026-12-17; the window's last data day is SitRep 216, data 2026-12-16). The extract reproduces byte for byte from the evidence store's SitRep packets at lovs-evidence-mcp 57419a0 with tools/extract_operational_series.py, and was checked value by value against data/sitrep_promotions/ for data days 2026-11-19 to 2026-12-16 (252 value pairs over 28 SitReps, no mismatch; seven laboratory positivity values appear only in the extract, withheld by the review, and none decides a question). No question void under questions_decided_before at the 2026-11-18 receipt. Laboratory positivity was last printed nationally on 2026-12-05 (SitRep 205); the reviewed records for 2026-12-06 onward mark it not printed, so its questions read 2026-12-05, the last data day in the window that reports it, as their text says. The resolver first marked them stale because it dated coverage by the metric rather than the extract; that was corrected before this append, and no other resolution in the ledger changes."
     },
     {
      "pin_id": "operational-pin:bdbv-uga-cod-2026:2026-11-18:31d:newdeaths-le-10-levels21",
@@ -9457,7 +9621,11 @@
      "resolution_rule": {
       "rule": "extract_column",
       "column": "new_confirmed_deaths_today"
-     }
+     },
+     "outcome": 0,
+     "resolved_as_of": "2026-12-19",
+     "outcome_series": "data/operational-series-2026-12-17.json",
+     "resolution_provenance": "lovs/forecast/opsresolver.py --as-of 2026-12-19 --series data/operational-series-2026-12-17.json (run 2026-12-19; series through SitRep 217, data 2026-12-17; the window's last data day is SitRep 216, data 2026-12-16). The extract reproduces byte for byte from the evidence store's SitRep packets at lovs-evidence-mcp 57419a0 with tools/extract_operational_series.py, and was checked value by value against data/sitrep_promotions/ for data days 2026-11-19 to 2026-12-16 (252 value pairs over 28 SitReps, no mismatch; seven laboratory positivity values appear only in the extract, withheld by the review, and none decides a question). No question void under questions_decided_before at the 2026-11-18 receipt. Laboratory positivity was last printed nationally on 2026-12-05 (SitRep 205); the reviewed records for 2026-12-06 onward mark it not printed, so its questions read 2026-12-05, the last data day in the window that reports it, as their text says. The resolver first marked them stale because it dated coverage by the metric rather than the extract; that was corrected before this append, and no other resolution in the ledger changes."
     },
     {
      "pin_id": "operational-pin:bdbv-uga-cod-2026:2026-11-18:31d:newdeaths-le-25-inc",
@@ -9490,7 +9658,11 @@
      "resolution_rule": {
       "rule": "extract_column",
       "column": "new_confirmed_deaths_today"
-     }
+     },
+     "outcome": 0,
+     "resolved_as_of": "2026-12-19",
+     "outcome_series": "data/operational-series-2026-12-17.json",
+     "resolution_provenance": "lovs/forecast/opsresolver.py --as-of 2026-12-19 --series data/operational-series-2026-12-17.json (run 2026-12-19; series through SitRep 217, data 2026-12-17; the window's last data day is SitRep 216, data 2026-12-16). The extract reproduces byte for byte from the evidence store's SitRep packets at lovs-evidence-mcp 57419a0 with tools/extract_operational_series.py, and was checked value by value against data/sitrep_promotions/ for data days 2026-11-19 to 2026-12-16 (252 value pairs over 28 SitReps, no mismatch; seven laboratory positivity values appear only in the extract, withheld by the review, and none decides a question). No question void under questions_decided_before at the 2026-11-18 receipt. Laboratory positivity was last printed nationally on 2026-12-05 (SitRep 205); the reviewed records for 2026-12-06 onward mark it not printed, so its questions read 2026-12-05, the last data day in the window that reports it, as their text says. The resolver first marked them stale because it dated coverage by the metric rather than the extract; that was corrected before this append, and no other resolution in the ledger changes."
     },
     {
      "pin_id": "operational-pin:bdbv-uga-cod-2026:2026-11-18:31d:newdeaths-le-25-levels21",
@@ -9521,7 +9693,11 @@
      "resolution_rule": {
       "rule": "extract_column",
       "column": "new_confirmed_deaths_today"
-     }
+     },
+     "outcome": 0,
+     "resolved_as_of": "2026-12-19",
+     "outcome_series": "data/operational-series-2026-12-17.json",
+     "resolution_provenance": "lovs/forecast/opsresolver.py --as-of 2026-12-19 --series data/operational-series-2026-12-17.json (run 2026-12-19; series through SitRep 217, data 2026-12-17; the window's last data day is SitRep 216, data 2026-12-16). The extract reproduces byte for byte from the evidence store's SitRep packets at lovs-evidence-mcp 57419a0 with tools/extract_operational_series.py, and was checked value by value against data/sitrep_promotions/ for data days 2026-11-19 to 2026-12-16 (252 value pairs over 28 SitReps, no mismatch; seven laboratory positivity values appear only in the extract, withheld by the review, and none decides a question). No question void under questions_decided_before at the 2026-11-18 receipt. Laboratory positivity was last printed nationally on 2026-12-05 (SitRep 205); the reviewed records for 2026-12-06 onward mark it not printed, so its questions read 2026-12-05, the last data day in the window that reports it, as their text says. The resolver first marked them stale because it dated coverage by the metric rather than the extract; that was corrected before this append, and no other resolution in the ledger changes."
     },
     {
      "pin_id": "operational-pin:bdbv-uga-cod-2026:2026-11-18:31d:newdeaths-le-35-inc",
@@ -9554,7 +9730,11 @@
      "resolution_rule": {
       "rule": "extract_column",
       "column": "new_confirmed_deaths_today"
-     }
+     },
+     "outcome": 1,
+     "resolved_as_of": "2026-12-19",
+     "outcome_series": "data/operational-series-2026-12-17.json",
+     "resolution_provenance": "lovs/forecast/opsresolver.py --as-of 2026-12-19 --series data/operational-series-2026-12-17.json (run 2026-12-19; series through SitRep 217, data 2026-12-17; the window's last data day is SitRep 216, data 2026-12-16). The extract reproduces byte for byte from the evidence store's SitRep packets at lovs-evidence-mcp 57419a0 with tools/extract_operational_series.py, and was checked value by value against data/sitrep_promotions/ for data days 2026-11-19 to 2026-12-16 (252 value pairs over 28 SitReps, no mismatch; seven laboratory positivity values appear only in the extract, withheld by the review, and none decides a question). No question void under questions_decided_before at the 2026-11-18 receipt. Laboratory positivity was last printed nationally on 2026-12-05 (SitRep 205); the reviewed records for 2026-12-06 onward mark it not printed, so its questions read 2026-12-05, the last data day in the window that reports it, as their text says. The resolver first marked them stale because it dated coverage by the metric rather than the extract; that was corrected before this append, and no other resolution in the ledger changes."
     },
     {
      "pin_id": "operational-pin:bdbv-uga-cod-2026:2026-11-18:31d:newdeaths-le-35-levels21",
@@ -9585,7 +9765,11 @@
      "resolution_rule": {
       "rule": "extract_column",
       "column": "new_confirmed_deaths_today"
-     }
+     },
+     "outcome": 1,
+     "resolved_as_of": "2026-12-19",
+     "outcome_series": "data/operational-series-2026-12-17.json",
+     "resolution_provenance": "lovs/forecast/opsresolver.py --as-of 2026-12-19 --series data/operational-series-2026-12-17.json (run 2026-12-19; series through SitRep 217, data 2026-12-17; the window's last data day is SitRep 216, data 2026-12-16). The extract reproduces byte for byte from the evidence store's SitRep packets at lovs-evidence-mcp 57419a0 with tools/extract_operational_series.py, and was checked value by value against data/sitrep_promotions/ for data days 2026-11-19 to 2026-12-16 (252 value pairs over 28 SitReps, no mismatch; seven laboratory positivity values appear only in the extract, withheld by the review, and none decides a question). No question void under questions_decided_before at the 2026-11-18 receipt. Laboratory positivity was last printed nationally on 2026-12-05 (SitRep 205); the reviewed records for 2026-12-06 onward mark it not printed, so its questions read 2026-12-05, the last data day in the window that reports it, as their text says. The resolver first marked them stale because it dated coverage by the metric rather than the extract; that was corrected before this append, and no other resolution in the ledger changes."
     },
     {
      "pin_id": "operational-pin:bdbv-uga-cod-2026:2026-11-18:31d:newdeaths-le-40-inc",
@@ -9618,7 +9802,11 @@
      "resolution_rule": {
       "rule": "extract_column",
       "column": "new_confirmed_deaths_today"
-     }
+     },
+     "outcome": 1,
+     "resolved_as_of": "2026-12-19",
+     "outcome_series": "data/operational-series-2026-12-17.json",
+     "resolution_provenance": "lovs/forecast/opsresolver.py --as-of 2026-12-19 --series data/operational-series-2026-12-17.json (run 2026-12-19; series through SitRep 217, data 2026-12-17; the window's last data day is SitRep 216, data 2026-12-16). The extract reproduces byte for byte from the evidence store's SitRep packets at lovs-evidence-mcp 57419a0 with tools/extract_operational_series.py, and was checked value by value against data/sitrep_promotions/ for data days 2026-11-19 to 2026-12-16 (252 value pairs over 28 SitReps, no mismatch; seven laboratory positivity values appear only in the extract, withheld by the review, and none decides a question). No question void under questions_decided_before at the 2026-11-18 receipt. Laboratory positivity was last printed nationally on 2026-12-05 (SitRep 205); the reviewed records for 2026-12-06 onward mark it not printed, so its questions read 2026-12-05, the last data day in the window that reports it, as their text says. The resolver first marked them stale because it dated coverage by the metric rather than the extract; that was corrected before this append, and no other resolution in the ledger changes."
     },
     {
      "pin_id": "operational-pin:bdbv-uga-cod-2026:2026-11-18:31d:newdeaths-le-40-levels21",
@@ -9649,7 +9837,11 @@
      "resolution_rule": {
       "rule": "extract_column",
       "column": "new_confirmed_deaths_today"
-     }
+     },
+     "outcome": 1,
+     "resolved_as_of": "2026-12-19",
+     "outcome_series": "data/operational-series-2026-12-17.json",
+     "resolution_provenance": "lovs/forecast/opsresolver.py --as-of 2026-12-19 --series data/operational-series-2026-12-17.json (run 2026-12-19; series through SitRep 217, data 2026-12-17; the window's last data day is SitRep 216, data 2026-12-16). The extract reproduces byte for byte from the evidence store's SitRep packets at lovs-evidence-mcp 57419a0 with tools/extract_operational_series.py, and was checked value by value against data/sitrep_promotions/ for data days 2026-11-19 to 2026-12-16 (252 value pairs over 28 SitReps, no mismatch; seven laboratory positivity values appear only in the extract, withheld by the review, and none decides a question). No question void under questions_decided_before at the 2026-11-18 receipt. Laboratory positivity was last printed nationally on 2026-12-05 (SitRep 205); the reviewed records for 2026-12-06 onward mark it not printed, so its questions read 2026-12-05, the last data day in the window that reports it, as their text says. The resolver first marked them stale because it dated coverage by the metric rather than the extract; that was corrected before this append, and no other resolution in the ledger changes."
     },
     {
      "pin_id": "operational-pin:bdbv-uga-cod-2026:2026-11-18:31d:newdeaths-le-50-inc",
@@ -9682,7 +9874,11 @@
      "resolution_rule": {
       "rule": "extract_column",
       "column": "new_confirmed_deaths_today"
-     }
+     },
+     "outcome": 1,
+     "resolved_as_of": "2026-12-19",
+     "outcome_series": "data/operational-series-2026-12-17.json",
+     "resolution_provenance": "lovs/forecast/opsresolver.py --as-of 2026-12-19 --series data/operational-series-2026-12-17.json (run 2026-12-19; series through SitRep 217, data 2026-12-17; the window's last data day is SitRep 216, data 2026-12-16). The extract reproduces byte for byte from the evidence store's SitRep packets at lovs-evidence-mcp 57419a0 with tools/extract_operational_series.py, and was checked value by value against data/sitrep_promotions/ for data days 2026-11-19 to 2026-12-16 (252 value pairs over 28 SitReps, no mismatch; seven laboratory positivity values appear only in the extract, withheld by the review, and none decides a question). No question void under questions_decided_before at the 2026-11-18 receipt. Laboratory positivity was last printed nationally on 2026-12-05 (SitRep 205); the reviewed records for 2026-12-06 onward mark it not printed, so its questions read 2026-12-05, the last data day in the window that reports it, as their text says. The resolver first marked them stale because it dated coverage by the metric rather than the extract; that was corrected before this append, and no other resolution in the ledger changes."
     },
     {
      "pin_id": "operational-pin:bdbv-uga-cod-2026:2026-11-18:31d:newdeaths-le-50-levels21",
@@ -9713,7 +9909,11 @@
      "resolution_rule": {
       "rule": "extract_column",
       "column": "new_confirmed_deaths_today"
-     }
+     },
+     "outcome": 1,
+     "resolved_as_of": "2026-12-19",
+     "outcome_series": "data/operational-series-2026-12-17.json",
+     "resolution_provenance": "lovs/forecast/opsresolver.py --as-of 2026-12-19 --series data/operational-series-2026-12-17.json (run 2026-12-19; series through SitRep 217, data 2026-12-17; the window's last data day is SitRep 216, data 2026-12-16). The extract reproduces byte for byte from the evidence store's SitRep packets at lovs-evidence-mcp 57419a0 with tools/extract_operational_series.py, and was checked value by value against data/sitrep_promotions/ for data days 2026-11-19 to 2026-12-16 (252 value pairs over 28 SitReps, no mismatch; seven laboratory positivity values appear only in the extract, withheld by the review, and none decides a question). No question void under questions_decided_before at the 2026-11-18 receipt. Laboratory positivity was last printed nationally on 2026-12-05 (SitRep 205); the reviewed records for 2026-12-06 onward mark it not printed, so its questions read 2026-12-05, the last data day in the window that reports it, as their text says. The resolver first marked them stale because it dated coverage by the metric rather than the extract; that was corrected before this append, and no other resolution in the ledger changes."
     },
     {
      "pin_id": "operational-pin:bdbv-uga-cod-2026:2026-11-18:31d:lag-le-1-inc",
@@ -9747,7 +9947,11 @@
      "resolution_rule": {
       "rule": "derived_series",
       "builder": "publication_lag"
-     }
+     },
+     "outcome": 0,
+     "resolved_as_of": "2026-12-19",
+     "outcome_series": "data/operational-series-2026-12-17.json",
+     "resolution_provenance": "lovs/forecast/opsresolver.py --as-of 2026-12-19 --series data/operational-series-2026-12-17.json (run 2026-12-19; series through SitRep 217, data 2026-12-17; the window's last data day is SitRep 216, data 2026-12-16). The extract reproduces byte for byte from the evidence store's SitRep packets at lovs-evidence-mcp 57419a0 with tools/extract_operational_series.py, and was checked value by value against data/sitrep_promotions/ for data days 2026-11-19 to 2026-12-16 (252 value pairs over 28 SitReps, no mismatch; seven laboratory positivity values appear only in the extract, withheld by the review, and none decides a question). No question void under questions_decided_before at the 2026-11-18 receipt. Laboratory positivity was last printed nationally on 2026-12-05 (SitRep 205); the reviewed records for 2026-12-06 onward mark it not printed, so its questions read 2026-12-05, the last data day in the window that reports it, as their text says. The resolver first marked them stale because it dated coverage by the metric rather than the extract; that was corrected before this append, and no other resolution in the ledger changes."
     },
     {
      "pin_id": "operational-pin:bdbv-uga-cod-2026:2026-11-18:31d:lag-le-1-levels21",
@@ -9779,7 +9983,11 @@
      "resolution_rule": {
       "rule": "derived_series",
       "builder": "publication_lag"
-     }
+     },
+     "outcome": 0,
+     "resolved_as_of": "2026-12-19",
+     "outcome_series": "data/operational-series-2026-12-17.json",
+     "resolution_provenance": "lovs/forecast/opsresolver.py --as-of 2026-12-19 --series data/operational-series-2026-12-17.json (run 2026-12-19; series through SitRep 217, data 2026-12-17; the window's last data day is SitRep 216, data 2026-12-16). The extract reproduces byte for byte from the evidence store's SitRep packets at lovs-evidence-mcp 57419a0 with tools/extract_operational_series.py, and was checked value by value against data/sitrep_promotions/ for data days 2026-11-19 to 2026-12-16 (252 value pairs over 28 SitReps, no mismatch; seven laboratory positivity values appear only in the extract, withheld by the review, and none decides a question). No question void under questions_decided_before at the 2026-11-18 receipt. Laboratory positivity was last printed nationally on 2026-12-05 (SitRep 205); the reviewed records for 2026-12-06 onward mark it not printed, so its questions read 2026-12-05, the last data day in the window that reports it, as their text says. The resolver first marked them stale because it dated coverage by the metric rather than the extract; that was corrected before this append, and no other resolution in the ledger changes."
     },
     {
      "pin_id": "operational-pin:bdbv-uga-cod-2026:2026-11-18:31d:lag-le-2-inc",
@@ -9813,7 +10021,11 @@
      "resolution_rule": {
       "rule": "derived_series",
       "builder": "publication_lag"
-     }
+     },
+     "outcome": 1,
+     "resolved_as_of": "2026-12-19",
+     "outcome_series": "data/operational-series-2026-12-17.json",
+     "resolution_provenance": "lovs/forecast/opsresolver.py --as-of 2026-12-19 --series data/operational-series-2026-12-17.json (run 2026-12-19; series through SitRep 217, data 2026-12-17; the window's last data day is SitRep 216, data 2026-12-16). The extract reproduces byte for byte from the evidence store's SitRep packets at lovs-evidence-mcp 57419a0 with tools/extract_operational_series.py, and was checked value by value against data/sitrep_promotions/ for data days 2026-11-19 to 2026-12-16 (252 value pairs over 28 SitReps, no mismatch; seven laboratory positivity values appear only in the extract, withheld by the review, and none decides a question). No question void under questions_decided_before at the 2026-11-18 receipt. Laboratory positivity was last printed nationally on 2026-12-05 (SitRep 205); the reviewed records for 2026-12-06 onward mark it not printed, so its questions read 2026-12-05, the last data day in the window that reports it, as their text says. The resolver first marked them stale because it dated coverage by the metric rather than the extract; that was corrected before this append, and no other resolution in the ledger changes."
     },
     {
      "pin_id": "operational-pin:bdbv-uga-cod-2026:2026-11-18:31d:lag-le-2-levels21",
@@ -9845,7 +10057,11 @@
      "resolution_rule": {
       "rule": "derived_series",
       "builder": "publication_lag"
-     }
+     },
+     "outcome": 1,
+     "resolved_as_of": "2026-12-19",
+     "outcome_series": "data/operational-series-2026-12-17.json",
+     "resolution_provenance": "lovs/forecast/opsresolver.py --as-of 2026-12-19 --series data/operational-series-2026-12-17.json (run 2026-12-19; series through SitRep 217, data 2026-12-17; the window's last data day is SitRep 216, data 2026-12-16). The extract reproduces byte for byte from the evidence store's SitRep packets at lovs-evidence-mcp 57419a0 with tools/extract_operational_series.py, and was checked value by value against data/sitrep_promotions/ for data days 2026-11-19 to 2026-12-16 (252 value pairs over 28 SitReps, no mismatch; seven laboratory positivity values appear only in the extract, withheld by the review, and none decides a question). No question void under questions_decided_before at the 2026-11-18 receipt. Laboratory positivity was last printed nationally on 2026-12-05 (SitRep 205); the reviewed records for 2026-12-06 onward mark it not printed, so its questions read 2026-12-05, the last data day in the window that reports it, as their text says. The resolver first marked them stale because it dated coverage by the metric rather than the extract; that was corrected before this append, and no other resolution in the ledger changes."
     },
     {
      "pin_id": "operational-pin:bdbv-uga-cod-2026:2026-11-18:31d:lag-le-4-inc",
@@ -9878,7 +10094,11 @@
      "resolution_rule": {
       "rule": "derived_series",
       "builder": "publication_lag"
-     }
+     },
+     "outcome": 1,
+     "resolved_as_of": "2026-12-19",
+     "outcome_series": "data/operational-series-2026-12-17.json",
+     "resolution_provenance": "lovs/forecast/opsresolver.py --as-of 2026-12-19 --series data/operational-series-2026-12-17.json (run 2026-12-19; series through SitRep 217, data 2026-12-17; the window's last data day is SitRep 216, data 2026-12-16). The extract reproduces byte for byte from the evidence store's SitRep packets at lovs-evidence-mcp 57419a0 with tools/extract_operational_series.py, and was checked value by value against data/sitrep_promotions/ for data days 2026-11-19 to 2026-12-16 (252 value pairs over 28 SitReps, no mismatch; seven laboratory positivity values appear only in the extract, withheld by the review, and none decides a question). No question void under questions_decided_before at the 2026-11-18 receipt. Laboratory positivity was last printed nationally on 2026-12-05 (SitRep 205); the reviewed records for 2026-12-06 onward mark it not printed, so its questions read 2026-12-05, the last data day in the window that reports it, as their text says. The resolver first marked them stale because it dated coverage by the metric rather than the extract; that was corrected before this append, and no other resolution in the ledger changes."
     },
     {
      "pin_id": "operational-pin:bdbv-uga-cod-2026:2026-11-18:31d:lag-le-4-levels21",
@@ -9909,7 +10129,11 @@
      "resolution_rule": {
       "rule": "derived_series",
       "builder": "publication_lag"
-     }
+     },
+     "outcome": 1,
+     "resolved_as_of": "2026-12-19",
+     "outcome_series": "data/operational-series-2026-12-17.json",
+     "resolution_provenance": "lovs/forecast/opsresolver.py --as-of 2026-12-19 --series data/operational-series-2026-12-17.json (run 2026-12-19; series through SitRep 217, data 2026-12-17; the window's last data day is SitRep 216, data 2026-12-16). The extract reproduces byte for byte from the evidence store's SitRep packets at lovs-evidence-mcp 57419a0 with tools/extract_operational_series.py, and was checked value by value against data/sitrep_promotions/ for data days 2026-11-19 to 2026-12-16 (252 value pairs over 28 SitReps, no mismatch; seven laboratory positivity values appear only in the extract, withheld by the review, and none decides a question). No question void under questions_decided_before at the 2026-11-18 receipt. Laboratory positivity was last printed nationally on 2026-12-05 (SitRep 205); the reviewed records for 2026-12-06 onward mark it not printed, so its questions read 2026-12-05, the last data day in the window that reports it, as their text says. The resolver first marked them stale because it dated coverage by the metric rather than the extract; that was corrected before this append, and no other resolution in the ledger changes."
     },
     {
      "pin_id": "operational-pin:bdbv-uga-cod-2026:2026-11-18:31d:nkisolation-le-490-inc",
@@ -9942,7 +10166,11 @@
      "resolution_rule": {
       "rule": "derived_series",
       "builder": "nordkivu_isolation"
-     }
+     },
+     "outcome": 0,
+     "resolved_as_of": "2026-12-19",
+     "outcome_series": "data/operational-series-2026-12-17.json",
+     "resolution_provenance": "lovs/forecast/opsresolver.py --as-of 2026-12-19 --series data/operational-series-2026-12-17.json (run 2026-12-19; series through SitRep 217, data 2026-12-17; the window's last data day is SitRep 216, data 2026-12-16). The extract reproduces byte for byte from the evidence store's SitRep packets at lovs-evidence-mcp 57419a0 with tools/extract_operational_series.py, and was checked value by value against data/sitrep_promotions/ for data days 2026-11-19 to 2026-12-16 (252 value pairs over 28 SitReps, no mismatch; seven laboratory positivity values appear only in the extract, withheld by the review, and none decides a question). No question void under questions_decided_before at the 2026-11-18 receipt. Laboratory positivity was last printed nationally on 2026-12-05 (SitRep 205); the reviewed records for 2026-12-06 onward mark it not printed, so its questions read 2026-12-05, the last data day in the window that reports it, as their text says. The resolver first marked them stale because it dated coverage by the metric rather than the extract; that was corrected before this append, and no other resolution in the ledger changes."
     },
     {
      "pin_id": "operational-pin:bdbv-uga-cod-2026:2026-11-18:31d:nkisolation-le-490-levels21",
@@ -9973,7 +10201,11 @@
      "resolution_rule": {
       "rule": "derived_series",
       "builder": "nordkivu_isolation"
-     }
+     },
+     "outcome": 0,
+     "resolved_as_of": "2026-12-19",
+     "outcome_series": "data/operational-series-2026-12-17.json",
+     "resolution_provenance": "lovs/forecast/opsresolver.py --as-of 2026-12-19 --series data/operational-series-2026-12-17.json (run 2026-12-19; series through SitRep 217, data 2026-12-17; the window's last data day is SitRep 216, data 2026-12-16). The extract reproduces byte for byte from the evidence store's SitRep packets at lovs-evidence-mcp 57419a0 with tools/extract_operational_series.py, and was checked value by value against data/sitrep_promotions/ for data days 2026-11-19 to 2026-12-16 (252 value pairs over 28 SitReps, no mismatch; seven laboratory positivity values appear only in the extract, withheld by the review, and none decides a question). No question void under questions_decided_before at the 2026-11-18 receipt. Laboratory positivity was last printed nationally on 2026-12-05 (SitRep 205); the reviewed records for 2026-12-06 onward mark it not printed, so its questions read 2026-12-05, the last data day in the window that reports it, as their text says. The resolver first marked them stale because it dated coverage by the metric rather than the extract; that was corrected before this append, and no other resolution in the ledger changes."
     },
     {
      "pin_id": "operational-pin:bdbv-uga-cod-2026:2026-11-18:31d:nkisolation-le-520-inc",
@@ -10006,7 +10238,11 @@
      "resolution_rule": {
       "rule": "derived_series",
       "builder": "nordkivu_isolation"
-     }
+     },
+     "outcome": 0,
+     "resolved_as_of": "2026-12-19",
+     "outcome_series": "data/operational-series-2026-12-17.json",
+     "resolution_provenance": "lovs/forecast/opsresolver.py --as-of 2026-12-19 --series data/operational-series-2026-12-17.json (run 2026-12-19; series through SitRep 217, data 2026-12-17; the window's last data day is SitRep 216, data 2026-12-16). The extract reproduces byte for byte from the evidence store's SitRep packets at lovs-evidence-mcp 57419a0 with tools/extract_operational_series.py, and was checked value by value against data/sitrep_promotions/ for data days 2026-11-19 to 2026-12-16 (252 value pairs over 28 SitReps, no mismatch; seven laboratory positivity values appear only in the extract, withheld by the review, and none decides a question). No question void under questions_decided_before at the 2026-11-18 receipt. Laboratory positivity was last printed nationally on 2026-12-05 (SitRep 205); the reviewed records for 2026-12-06 onward mark it not printed, so its questions read 2026-12-05, the last data day in the window that reports it, as their text says. The resolver first marked them stale because it dated coverage by the metric rather than the extract; that was corrected before this append, and no other resolution in the ledger changes."
     },
     {
      "pin_id": "operational-pin:bdbv-uga-cod-2026:2026-11-18:31d:nkisolation-le-520-levels21",
@@ -10037,7 +10273,11 @@
      "resolution_rule": {
       "rule": "derived_series",
       "builder": "nordkivu_isolation"
-     }
+     },
+     "outcome": 0,
+     "resolved_as_of": "2026-12-19",
+     "outcome_series": "data/operational-series-2026-12-17.json",
+     "resolution_provenance": "lovs/forecast/opsresolver.py --as-of 2026-12-19 --series data/operational-series-2026-12-17.json (run 2026-12-19; series through SitRep 217, data 2026-12-17; the window's last data day is SitRep 216, data 2026-12-16). The extract reproduces byte for byte from the evidence store's SitRep packets at lovs-evidence-mcp 57419a0 with tools/extract_operational_series.py, and was checked value by value against data/sitrep_promotions/ for data days 2026-11-19 to 2026-12-16 (252 value pairs over 28 SitReps, no mismatch; seven laboratory positivity values appear only in the extract, withheld by the review, and none decides a question). No question void under questions_decided_before at the 2026-11-18 receipt. Laboratory positivity was last printed nationally on 2026-12-05 (SitRep 205); the reviewed records for 2026-12-06 onward mark it not printed, so its questions read 2026-12-05, the last data day in the window that reports it, as their text says. The resolver first marked them stale because it dated coverage by the metric rather than the extract; that was corrected before this append, and no other resolution in the ledger changes."
     },
     {
      "pin_id": "operational-pin:bdbv-uga-cod-2026:2026-11-18:31d:nkisolation-le-550-inc",
@@ -10070,7 +10310,11 @@
      "resolution_rule": {
       "rule": "derived_series",
       "builder": "nordkivu_isolation"
-     }
+     },
+     "outcome": 0,
+     "resolved_as_of": "2026-12-19",
+     "outcome_series": "data/operational-series-2026-12-17.json",
+     "resolution_provenance": "lovs/forecast/opsresolver.py --as-of 2026-12-19 --series data/operational-series-2026-12-17.json (run 2026-12-19; series through SitRep 217, data 2026-12-17; the window's last data day is SitRep 216, data 2026-12-16). The extract reproduces byte for byte from the evidence store's SitRep packets at lovs-evidence-mcp 57419a0 with tools/extract_operational_series.py, and was checked value by value against data/sitrep_promotions/ for data days 2026-11-19 to 2026-12-16 (252 value pairs over 28 SitReps, no mismatch; seven laboratory positivity values appear only in the extract, withheld by the review, and none decides a question). No question void under questions_decided_before at the 2026-11-18 receipt. Laboratory positivity was last printed nationally on 2026-12-05 (SitRep 205); the reviewed records for 2026-12-06 onward mark it not printed, so its questions read 2026-12-05, the last data day in the window that reports it, as their text says. The resolver first marked them stale because it dated coverage by the metric rather than the extract; that was corrected before this append, and no other resolution in the ledger changes."
     },
     {
      "pin_id": "operational-pin:bdbv-uga-cod-2026:2026-11-18:31d:nkisolation-le-550-levels21",
@@ -10101,7 +10345,11 @@
      "resolution_rule": {
       "rule": "derived_series",
       "builder": "nordkivu_isolation"
-     }
+     },
+     "outcome": 0,
+     "resolved_as_of": "2026-12-19",
+     "outcome_series": "data/operational-series-2026-12-17.json",
+     "resolution_provenance": "lovs/forecast/opsresolver.py --as-of 2026-12-19 --series data/operational-series-2026-12-17.json (run 2026-12-19; series through SitRep 217, data 2026-12-17; the window's last data day is SitRep 216, data 2026-12-16). The extract reproduces byte for byte from the evidence store's SitRep packets at lovs-evidence-mcp 57419a0 with tools/extract_operational_series.py, and was checked value by value against data/sitrep_promotions/ for data days 2026-11-19 to 2026-12-16 (252 value pairs over 28 SitReps, no mismatch; seven laboratory positivity values appear only in the extract, withheld by the review, and none decides a question). No question void under questions_decided_before at the 2026-11-18 receipt. Laboratory positivity was last printed nationally on 2026-12-05 (SitRep 205); the reviewed records for 2026-12-06 onward mark it not printed, so its questions read 2026-12-05, the last data day in the window that reports it, as their text says. The resolver first marked them stale because it dated coverage by the metric rather than the extract; that was corrected before this append, and no other resolution in the ledger changes."
     },
     {
      "pin_id": "operational-pin:bdbv-uga-cod-2026:2026-11-18:31d:nkisolation-le-600-inc",
@@ -10134,7 +10382,11 @@
      "resolution_rule": {
       "rule": "derived_series",
       "builder": "nordkivu_isolation"
-     }
+     },
+     "outcome": 0,
+     "resolved_as_of": "2026-12-19",
+     "outcome_series": "data/operational-series-2026-12-17.json",
+     "resolution_provenance": "lovs/forecast/opsresolver.py --as-of 2026-12-19 --series data/operational-series-2026-12-17.json (run 2026-12-19; series through SitRep 217, data 2026-12-17; the window's last data day is SitRep 216, data 2026-12-16). The extract reproduces byte for byte from the evidence store's SitRep packets at lovs-evidence-mcp 57419a0 with tools/extract_operational_series.py, and was checked value by value against data/sitrep_promotions/ for data days 2026-11-19 to 2026-12-16 (252 value pairs over 28 SitReps, no mismatch; seven laboratory positivity values appear only in the extract, withheld by the review, and none decides a question). No question void under questions_decided_before at the 2026-11-18 receipt. Laboratory positivity was last printed nationally on 2026-12-05 (SitRep 205); the reviewed records for 2026-12-06 onward mark it not printed, so its questions read 2026-12-05, the last data day in the window that reports it, as their text says. The resolver first marked them stale because it dated coverage by the metric rather than the extract; that was corrected before this append, and no other resolution in the ledger changes."
     },
     {
      "pin_id": "operational-pin:bdbv-uga-cod-2026:2026-11-18:31d:nkisolation-le-600-levels21",
@@ -10165,7 +10417,11 @@
      "resolution_rule": {
       "rule": "derived_series",
       "builder": "nordkivu_isolation"
-     }
+     },
+     "outcome": 0,
+     "resolved_as_of": "2026-12-19",
+     "outcome_series": "data/operational-series-2026-12-17.json",
+     "resolution_provenance": "lovs/forecast/opsresolver.py --as-of 2026-12-19 --series data/operational-series-2026-12-17.json (run 2026-12-19; series through SitRep 217, data 2026-12-17; the window's last data day is SitRep 216, data 2026-12-16). The extract reproduces byte for byte from the evidence store's SitRep packets at lovs-evidence-mcp 57419a0 with tools/extract_operational_series.py, and was checked value by value against data/sitrep_promotions/ for data days 2026-11-19 to 2026-12-16 (252 value pairs over 28 SitReps, no mismatch; seven laboratory positivity values appear only in the extract, withheld by the review, and none decides a question). No question void under questions_decided_before at the 2026-11-18 receipt. Laboratory positivity was last printed nationally on 2026-12-05 (SitRep 205); the reviewed records for 2026-12-06 onward mark it not printed, so its questions read 2026-12-05, the last data day in the window that reports it, as their text says. The resolver first marked them stale because it dated coverage by the metric rather than the extract; that was corrected before this append, and no other resolution in the ledger changes."
     },
     {
      "pin_id": "operational-pin:bdbv-uga-cod-2026:2026-11-18:31d:nkisolation-le-670-inc",
@@ -10198,7 +10454,11 @@
      "resolution_rule": {
       "rule": "derived_series",
       "builder": "nordkivu_isolation"
-     }
+     },
+     "outcome": 0,
+     "resolved_as_of": "2026-12-19",
+     "outcome_series": "data/operational-series-2026-12-17.json",
+     "resolution_provenance": "lovs/forecast/opsresolver.py --as-of 2026-12-19 --series data/operational-series-2026-12-17.json (run 2026-12-19; series through SitRep 217, data 2026-12-17; the window's last data day is SitRep 216, data 2026-12-16). The extract reproduces byte for byte from the evidence store's SitRep packets at lovs-evidence-mcp 57419a0 with tools/extract_operational_series.py, and was checked value by value against data/sitrep_promotions/ for data days 2026-11-19 to 2026-12-16 (252 value pairs over 28 SitReps, no mismatch; seven laboratory positivity values appear only in the extract, withheld by the review, and none decides a question). No question void under questions_decided_before at the 2026-11-18 receipt. Laboratory positivity was last printed nationally on 2026-12-05 (SitRep 205); the reviewed records for 2026-12-06 onward mark it not printed, so its questions read 2026-12-05, the last data day in the window that reports it, as their text says. The resolver first marked them stale because it dated coverage by the metric rather than the extract; that was corrected before this append, and no other resolution in the ledger changes."
     },
     {
      "pin_id": "operational-pin:bdbv-uga-cod-2026:2026-11-18:31d:nkisolation-le-670-levels21",
@@ -10229,7 +10489,11 @@
      "resolution_rule": {
       "rule": "derived_series",
       "builder": "nordkivu_isolation"
-     }
+     },
+     "outcome": 0,
+     "resolved_as_of": "2026-12-19",
+     "outcome_series": "data/operational-series-2026-12-17.json",
+     "resolution_provenance": "lovs/forecast/opsresolver.py --as-of 2026-12-19 --series data/operational-series-2026-12-17.json (run 2026-12-19; series through SitRep 217, data 2026-12-17; the window's last data day is SitRep 216, data 2026-12-16). The extract reproduces byte for byte from the evidence store's SitRep packets at lovs-evidence-mcp 57419a0 with tools/extract_operational_series.py, and was checked value by value against data/sitrep_promotions/ for data days 2026-11-19 to 2026-12-16 (252 value pairs over 28 SitReps, no mismatch; seven laboratory positivity values appear only in the extract, withheld by the review, and none decides a question). No question void under questions_decided_before at the 2026-11-18 receipt. Laboratory positivity was last printed nationally on 2026-12-05 (SitRep 205); the reviewed records for 2026-12-06 onward mark it not printed, so its questions read 2026-12-05, the last data day in the window that reports it, as their text says. The resolver first marked them stale because it dated coverage by the metric rather than the extract; that was corrected before this append, and no other resolution in the ledger changes."
     }
    ]
   },
@@ -10306,7 +10570,11 @@
       "rule": "any_day_at_or_below",
       "metric": "new_confirmed_today",
       "value": 0
-     }
+     },
+     "outcome": 0,
+     "resolved_as_of": "2026-12-19",
+     "outcome_series": "data/operational-series-2026-12-17.json",
+     "resolution_provenance": "lovs/forecast/opsresolver.py --as-of 2026-12-19 --series data/operational-series-2026-12-17.json (run 2026-12-19; series through SitRep 217, data 2026-12-17; the window's last data day is SitRep 216, data 2026-12-16). The extract reproduces byte for byte from the evidence store's SitRep packets at lovs-evidence-mcp 57419a0 with tools/extract_operational_series.py, and was checked value by value against data/sitrep_promotions/ for data days 2026-11-19 to 2026-12-16 (252 value pairs over 28 SitReps, no mismatch; seven laboratory positivity values appear only in the extract, withheld by the review, and none decides a question). The low count questions read every data day from 2026-11-19 to 2026-12-16."
     },
     {
      "pin_id": "operational-pin:bdbv-uga-cod-2026:2026-11-18:31d:newcases-any-le-15",
@@ -10334,7 +10602,11 @@
       "rule": "any_day_at_or_below",
       "metric": "new_confirmed_today",
       "value": 15
-     }
+     },
+     "outcome": 0,
+     "resolved_as_of": "2026-12-19",
+     "outcome_series": "data/operational-series-2026-12-17.json",
+     "resolution_provenance": "lovs/forecast/opsresolver.py --as-of 2026-12-19 --series data/operational-series-2026-12-17.json (run 2026-12-19; series through SitRep 217, data 2026-12-17; the window's last data day is SitRep 216, data 2026-12-16). The extract reproduces byte for byte from the evidence store's SitRep packets at lovs-evidence-mcp 57419a0 with tools/extract_operational_series.py, and was checked value by value against data/sitrep_promotions/ for data days 2026-11-19 to 2026-12-16 (252 value pairs over 28 SitReps, no mismatch; seven laboratory positivity values appear only in the extract, withheld by the review, and none decides a question). The low count questions read every data day from 2026-11-19 to 2026-12-16."
     },
     {
      "pin_id": "operational-pin:bdbv-uga-cod-2026:2026-11-18:31d:newcases-any-le-30",
@@ -10362,7 +10634,11 @@
       "rule": "any_day_at_or_below",
       "metric": "new_confirmed_today",
       "value": 30
-     }
+     },
+     "outcome": 0,
+     "resolved_as_of": "2026-12-19",
+     "outcome_series": "data/operational-series-2026-12-17.json",
+     "resolution_provenance": "lovs/forecast/opsresolver.py --as-of 2026-12-19 --series data/operational-series-2026-12-17.json (run 2026-12-19; series through SitRep 217, data 2026-12-17; the window's last data day is SitRep 216, data 2026-12-16). The extract reproduces byte for byte from the evidence store's SitRep packets at lovs-evidence-mcp 57419a0 with tools/extract_operational_series.py, and was checked value by value against data/sitrep_promotions/ for data days 2026-11-19 to 2026-12-16 (252 value pairs over 28 SitReps, no mismatch; seven laboratory positivity values appear only in the extract, withheld by the review, and none decides a question). The low count questions read every data day from 2026-11-19 to 2026-12-16."
     },
     {
      "pin_id": "operational-pin:bdbv-uga-cod-2026:2026-11-18:31d:newcases-any-le-45",
@@ -10390,7 +10666,11 @@
       "rule": "any_day_at_or_below",
       "metric": "new_confirmed_today",
       "value": 45
-     }
+     },
+     "outcome": 1,
+     "resolved_as_of": "2026-12-19",
+     "outcome_series": "data/operational-series-2026-12-17.json",
+     "resolution_provenance": "lovs/forecast/opsresolver.py --as-of 2026-12-19 --series data/operational-series-2026-12-17.json (run 2026-12-19; series through SitRep 217, data 2026-12-17; the window's last data day is SitRep 216, data 2026-12-16). The extract reproduces byte for byte from the evidence store's SitRep packets at lovs-evidence-mcp 57419a0 with tools/extract_operational_series.py, and was checked value by value against data/sitrep_promotions/ for data days 2026-11-19 to 2026-12-16 (252 value pairs over 28 SitReps, no mismatch; seven laboratory positivity values appear only in the extract, withheld by the review, and none decides a question). The low count questions read every data day from 2026-11-19 to 2026-12-16."
     },
     {
      "pin_id": "operational-pin:bdbv-uga-cod-2026:2026-11-18:31d:newcases-any-le-60",
@@ -10418,7 +10698,11 @@
       "rule": "any_day_at_or_below",
       "metric": "new_confirmed_today",
       "value": 60
-     }
+     },
+     "outcome": 1,
+     "resolved_as_of": "2026-12-19",
+     "outcome_series": "data/operational-series-2026-12-17.json",
+     "resolution_provenance": "lovs/forecast/opsresolver.py --as-of 2026-12-19 --series data/operational-series-2026-12-17.json (run 2026-12-19; series through SitRep 217, data 2026-12-17; the window's last data day is SitRep 216, data 2026-12-16). The extract reproduces byte for byte from the evidence store's SitRep packets at lovs-evidence-mcp 57419a0 with tools/extract_operational_series.py, and was checked value by value against data/sitrep_promotions/ for data days 2026-11-19 to 2026-12-16 (252 value pairs over 28 SitReps, no mismatch; seven laboratory positivity values appear only in the extract, withheld by the review, and none decides a question). The low count questions read every data day from 2026-11-19 to 2026-12-16."
     },
     {
      "pin_id": "operational-pin:bdbv-uga-cod-2026:2026-11-18:31d:feed-no-gap-over-1d",
@@ -10445,7 +10729,11 @@
      "resolution_rule": {
       "rule": "no_silence_longer_than",
       "days": 1
-     }
+     },
+     "outcome": 1,
+     "resolved_as_of": "2026-12-19",
+     "outcome_series": "data/operational-series-2026-12-17.json",
+     "resolution_provenance": "lovs/forecast/opsresolver.py --as-of 2026-12-19 --series data/operational-series-2026-12-17.json (run 2026-12-19; series through SitRep 217, data 2026-12-17; the window's last data day is SitRep 216, data 2026-12-16). The extract reproduces byte for byte from the evidence store's SitRep packets at lovs-evidence-mcp 57419a0 with tools/extract_operational_series.py, and was checked value by value against data/sitrep_promotions/ for data days 2026-11-19 to 2026-12-16 (252 value pairs over 28 SitReps, no mismatch; seven laboratory positivity values appear only in the extract, withheld by the review, and none decides a question). The low count questions read every data day from 2026-11-19 to 2026-12-16."
     },
     {
      "pin_id": "operational-pin:bdbv-uga-cod-2026:2026-11-18:31d:feed-arrivals-ge-27",
@@ -10472,7 +10760,11 @@
      "resolution_rule": {
       "rule": "arrivals_at_least",
       "count": 27
-     }
+     },
+     "outcome": 1,
+     "resolved_as_of": "2026-12-19",
+     "outcome_series": "data/operational-series-2026-12-17.json",
+     "resolution_provenance": "lovs/forecast/opsresolver.py --as-of 2026-12-19 --series data/operational-series-2026-12-17.json (run 2026-12-19; series through SitRep 217, data 2026-12-17; the window's last data day is SitRep 216, data 2026-12-16). The extract reproduces byte for byte from the evidence store's SitRep packets at lovs-evidence-mcp 57419a0 with tools/extract_operational_series.py, and was checked value by value against data/sitrep_promotions/ for data days 2026-11-19 to 2026-12-16 (252 value pairs over 28 SitReps, no mismatch; seven laboratory positivity values appear only in the extract, withheld by the review, and none decides a question). The low count questions read every data day from 2026-11-19 to 2026-12-16."
     }
    ]
   },

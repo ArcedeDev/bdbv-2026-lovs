@@ -458,6 +458,29 @@ class Block14RegisterTests(unittest.TestCase):
             public_register.append_block14_15_rows()
 
 
+class Block14OutcomeTests(unittest.TestCase):
+    """Blocks 14 and 15 resolved on 2026-12-19; each row carries its ledger point's outcome."""
+
+    def test_each_resolved_row_is_its_ledger_outcome_and_nothing_more(self):
+        rows = {row["ledger_id"]: row for row in _block14_published_rows()}
+        points = public_register._block14_15_points()
+        self.assertEqual(73, len(points))
+        for ledger_id, _block_id, _block, point in points:
+            row = rows[ledger_id]
+            self.assertEqual("resolved", row["status"], ledger_id)
+            self.assertEqual({1: "yes", 0: "no"}[point["outcome"]], row["resolved_value"], ledger_id)
+            self.assertEqual("", row["score_after_resolution"], ledger_id)
+            self.assertEqual("data/operational-series-2026-12-17.json", point["outcome_series"], ledger_id)
+            self.assertIsNone(re.search(r"\d\.\d|%|\bp\s*=", row["resolution_note"]), ledger_id)
+
+    def test_paired_questions_share_one_outcome(self):
+        by_question: dict = {}
+        for _ledger_id, _block_id, _block, point in public_register._block14_15_points():
+            by_question.setdefault(point["question_id"], set()).add(point["outcome"])
+        self.assertEqual(40, len(by_question))
+        self.assertTrue(all(len(v) == 1 for v in by_question.values()))
+
+
 def _block16_published_rows():
     record = json.loads(PUBLIC_RECORD.read_text(encoding="utf-8"))
     return [row for row in record["commitments"] if row["registered_at"] == pins_block16.PINNED_AT]

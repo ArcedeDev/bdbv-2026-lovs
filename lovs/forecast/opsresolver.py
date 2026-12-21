@@ -4,8 +4,12 @@ Mirrors the corridor resolver's discipline, with the two defects that resolver
 shipped with already closed:
 
   - a pin resolves only from series data that COVERS its window. Absence of a
-    later observation is not evidence the threshold was never crossed, so a
-    series that stops short returns `unscoreable_stale_series`, never NO.
+    later observation is not evidence the threshold was never crossed, so an
+    extract that stops short returns `unscoreable_stale_series`, never NO. For
+    a question that reads every day of the window the metric itself must reach
+    the resolution date; an end-of-window question reads the last in-window
+    day that reports the metric, and one with no in-window value returns
+    `unscoreable_no_series`.
   - every pin is an independent observable. Pins sharing a metric sit at
     different thresholds or different shapes, so no two resolve from one
     boolean the way the corridor pins did.
@@ -260,10 +264,20 @@ def resolve_pin(pin: dict, block: dict, rows: Sequence[dict], as_of: dt.date,
                             f"{len(window)} in-window observations so far")
         return result
 
-    if series_as_of < resolves:
+    # Coverage is the extract's, not the metric's. An end-of-window question reads
+    # the last in-window data day that reports the metric, so a source that stops
+    # printing it mid-window leaves the question decided by that day; only an
+    # extract that stops short of the resolution date is stale. Questions that
+    # read the whole window (ever_above, sustained7_below) still need the metric
+    # itself observed through the resolution date: an unprinted day is not a NO.
+    covered_through = series_as_of
+    if pin.get("shape") in ("ends_above", "ends_below"):
+        days = _sitrep_days(rows)
+        covered_through = days[-1] if days else series_as_of
+    if covered_through < resolves:
         result["status"] = STATUS_STALE
         result["reason"] = (
-            f"series covers only through {series_as_of}, before the resolution date "
+            f"series covers only through {covered_through}, before the resolution date "
             f"{resolves}. Its silence about the rest of the window is not evidence the "
             "threshold went uncrossed. Re-extract the operational series from the SitRep "
             "packets, then re-run. Not scored."

@@ -1,7 +1,7 @@
 {
-  "as_of": "2026-12-14",
+  "as_of": "2026-12-19",
   "attribution_lag_disclosure": {
-    "narrative": "Confirmed deaths can trail the national rollup by 1-3 weeks while the INRB clinical review queue catches up; for the current cycle, confirmed-case and confirmed-death zone attribution comes from the reviewed INSP SitRep Table 1. The explicit unventilated residual is disclosed and not allocated to named health zones.",
+    "narrative": "Confirmed deaths can trail the national rollup by 1-3 weeks while the INRB clinical review queue catches up; for the current cycle, confirmed-case and confirmed-death zone attribution comes from the reviewed INSP SitRep health-zone table. The unallocated residual is disclosed and not allocated to named health zones.",
     "per_metric": [
       {
         "metric": "confirmed",
@@ -10,19 +10,19 @@
       },
       {
         "metric": "confirmed_deaths",
-        "share_attributed_to_zones": 0.9262,
+        "share_attributed_to_zones": 0.928,
         "timeliness": "near_timely"
       }
     ]
   },
   "confirmed_case_partition": {
-    "drc_confirmed_total": 13346,
-    "headline_confirmed_total": 13366,
+    "drc_confirmed_total": 13637,
+    "headline_confirmed_total": 13657,
     "unallocated_confirmed_total": 0,
-    "zone_attributed_confirmed_total": 13346,
+    "zone_attributed_confirmed_total": 13637,
     "zone_attribution_basis": "official per-health-zone source table",
     "zone_attribution_source_ids": [
-      "inrb-sitrep-214-2026-12-14"
+      "inrb-sitrep-219-2026-12-19"
     ]
   },
   "corridor_watchlist": {
@@ -123,7 +123,7 @@
       "adjusted_50_lower_pct": 100.0,
       "adjusted_50_upper_pct": 100.0,
       "source": "bunia",
-      "target": "beni-cod"
+      "target": "bundibugyo-uga"
     }
   },
   "country_scope_composition": {
@@ -132,10 +132,10 @@
         "COD",
         "UGA"
       ],
-      "drc": 13346,
-      "reported_primary": 13366,
-      "source_id": "inrb-sitrep-214-2026-12-14",
-      "total": 13366,
+      "drc": 13637,
+      "reported_primary": 13657,
+      "source_id": "inrb-sitrep-219-2026-12-19",
+      "total": 13657,
       "uganda": 20
     },
     "confirmed_deaths": {
@@ -143,10 +143,10 @@
         "COD",
         "UGA"
       ],
-      "drc": 6678,
-      "reported_primary": 6680,
-      "source_id": "inrb-sitrep-214-2026-12-14",
-      "total": 6680,
+      "drc": 6843,
+      "reported_primary": 6845,
+      "source_id": "inrb-sitrep-219-2026-12-19",
+      "total": 6845,
       "uganda": 2
     },
     "recovered": {
@@ -154,16 +154,16 @@
         "COD",
         "UGA"
       ],
-      "drc": 3760,
-      "reported_primary": 3778,
-      "source_id": "inrb-sitrep-214-2026-12-14",
-      "total": 3778,
+      "drc": 3849,
+      "reported_primary": 3867,
+      "source_id": "inrb-sitrep-219-2026-12-19",
+      "total": 3867,
       "uganda": 18
     }
   },
   "data_scale_used": "partial_per_zone",
   "insp_per_zone_block": {
-    "as_of_data_date": "2026-12-14",
+    "as_of_data_date": "2026-12-19",
     "by_lovs_zone": {
       "adja": {
         "confirmed": 11,
@@ -182,8 +182,8 @@
         "present_in_insp_classification": "present_with_data"
       },
       "ariwara": {
-        "confirmed": 11,
-        "confirmed_deaths": 2,
+        "confirmed": 12,
+        "confirmed_deaths": 3,
         "inrb_collapsed_from": [
           "Ariwara"
         ],
@@ -222,8 +222,8 @@
         "present_in_insp_classification": "present_with_data"
       },
       "beni-cod": {
-        "confirmed": 1392,
-        "confirmed_deaths": 907,
+        "confirmed": 1460,
+        "confirmed_deaths": 955,
         "inrb_collapsed_from": [
           "Beni"
         ],
@@ -262,8 +262,8 @@
         "present_in_insp_classification": "present_with_data"
       },
       "bunia": {
-        "confirmed": 2281,
-        "confirmed_deaths": 849,
+        "confirmed": 2302,
+        "confirmed_deaths": 856,
         "inrb_collapsed_from": [
           "Bunia"
         ],
@@ -278,8 +278,8 @@
         "present_in_insp_classification": "present_with_data"
       },
       "butembo": {
-        "confirmed": 382,
-        "confirmed_deaths": 239,
+        "confirmed": 393,
+        "confirmed_deaths": 243,
         "inrb_collapsed_from": [
           "Butembo"
         ],
@@ -318,7 +318,7 @@
         "present_in_insp_classification": "present_with_data"
       },
       "fataki": {
-        "confirmed": 99,
+        "confirmed": 100,
         "confirmed_deaths": 33,
         "inrb_collapsed_from": [
           "Fataki"
@@ -374,8 +374,8 @@
         "present_in_insp_classification": "present_with_data"
       },
       "kalunguta": {
-        "confirmed": 155,
-        "confirmed_deaths": 80,
+        "confirmed": 172,
+        "confirmed_deaths": 83,
         "inrb_collapsed_from": [
           "Kalunguta"
         ],
@@ -390,8 +390,8 @@
         "present_in_insp_classification": "present_with_data"
       },
       "katwa": {
-        "confirmed": 784,
-        "confirmed_deaths": 511,
+        "confirmed": 798,
+        "confirmed_deaths": 524,
         "inrb_collapsed_from": [
           "Katwa"
         ],
@@ -422,7 +422,7 @@
         "present_in_insp_classification": "present_with_data"
       },
       "komanda": {
-        "confirmed": 199,
+        "confirmed": 200,
         "confirmed_deaths": 125,
         "inrb_collapsed_from": [
           "Komanda"
@@ -430,16 +430,16 @@
         "present_in_insp_classification": "present_with_data"
       },
       "kyondo": {
-        "confirmed": 79,
-        "confirmed_deaths": 31,
+        "confirmed": 83,
+        "confirmed_deaths": 32,
         "inrb_collapsed_from": [
           "Kyondo"
         ],
         "present_in_insp_classification": "present_with_data"
       },
       "lita": {
-        "confirmed": 391,
-        "confirmed_deaths": 194,
+        "confirmed": 393,
+        "confirmed_deaths": 195,
         "inrb_collapsed_from": [
           "Lita"
         ],
@@ -454,7 +454,7 @@
         "present_in_insp_classification": "present_with_data"
       },
       "lolwa": {
-        "confirmed": 50,
+        "confirmed": 51,
         "confirmed_deaths": 12,
         "inrb_collapsed_from": [
           "Lolwa"
@@ -463,7 +463,7 @@
       },
       "lubero": {
         "confirmed": 58,
-        "confirmed_deaths": 25,
+        "confirmed_deaths": 26,
         "inrb_collapsed_from": [
           "Lubero"
         ],
@@ -478,8 +478,8 @@
         "present_in_insp_classification": "present_with_data"
       },
       "mabalako": {
-        "confirmed": 193,
-        "confirmed_deaths": 71,
+        "confirmed": 202,
+        "confirmed_deaths": 75,
         "inrb_collapsed_from": [
           "Mabalako"
         ],
@@ -502,24 +502,24 @@
         "present_in_insp_classification": "present_with_data"
       },
       "mambasa": {
-        "confirmed": 218,
-        "confirmed_deaths": 129,
+        "confirmed": 230,
+        "confirmed_deaths": 136,
         "inrb_collapsed_from": [
           "Mambasa"
         ],
         "present_in_insp_classification": "present_with_data"
       },
       "mandima": {
-        "confirmed": 800,
-        "confirmed_deaths": 396,
+        "confirmed": 814,
+        "confirmed_deaths": 403,
         "inrb_collapsed_from": [
           "Mandima"
         ],
         "present_in_insp_classification": "present_with_data"
       },
       "mangala": {
-        "confirmed": 499,
-        "confirmed_deaths": 195,
+        "confirmed": 512,
+        "confirmed_deaths": 206,
         "inrb_collapsed_from": [
           "Mangala"
         ],
@@ -542,7 +542,7 @@
         "present_in_insp_classification": "present_with_data"
       },
       "masereka": {
-        "confirmed": 79,
+        "confirmed": 83,
         "confirmed_deaths": 25,
         "inrb_collapsed_from": [
           "Masereka"
@@ -558,24 +558,24 @@
         "present_in_insp_classification": "present_with_data"
       },
       "mongbwalu": {
-        "confirmed": 769,
-        "confirmed_deaths": 388,
+        "confirmed": 772,
+        "confirmed_deaths": 389,
         "inrb_collapsed_from": [
           "Mongbwalu"
         ],
         "present_in_insp_classification": "present_with_data"
       },
       "musienene": {
-        "confirmed": 222,
-        "confirmed_deaths": 111,
+        "confirmed": 231,
+        "confirmed_deaths": 117,
         "inrb_collapsed_from": [
           "Musienene"
         ],
         "present_in_insp_classification": "present_with_data"
       },
       "mutwanga": {
-        "confirmed": 228,
-        "confirmed_deaths": 97,
+        "confirmed": 262,
+        "confirmed_deaths": 118,
         "inrb_collapsed_from": [
           "Mutwanga"
         ],
@@ -590,8 +590,8 @@
         "present_in_insp_classification": "present_with_data"
       },
       "nizi": {
-        "confirmed": 944,
-        "confirmed_deaths": 361,
+        "confirmed": 952,
+        "confirmed_deaths": 365,
         "inrb_collapsed_from": [
           "Nizi"
         ],
@@ -606,8 +606,8 @@
         "present_in_insp_classification": "present_with_data"
       },
       "oicha": {
-        "confirmed": 240,
-        "confirmed_deaths": 105,
+        "confirmed": 263,
+        "confirmed_deaths": 120,
         "inrb_collapsed_from": [
           "Oicha"
         ],
@@ -638,8 +638,8 @@
         "present_in_insp_classification": "present_with_data"
       },
       "rwampara": {
-        "confirmed": 1338,
-        "confirmed_deaths": 527,
+        "confirmed": 1352,
+        "confirmed_deaths": 535,
         "inrb_collapsed_from": [
           "Rwampara"
         ],
@@ -670,8 +670,8 @@
         "present_in_insp_classification": "present_with_data"
       },
       "vuhovi": {
-        "confirmed": 79,
-        "confirmed_deaths": 28,
+        "confirmed": 84,
+        "confirmed_deaths": 29,
         "inrb_collapsed_from": [
           "Vuhovi"
         ],
@@ -702,8 +702,8 @@
         "present_in_insp_classification": "present_with_data"
       },
       "watsa": {
-        "confirmed": 33,
-        "confirmed_deaths": 7,
+        "confirmed": 35,
+        "confirmed_deaths": 8,
         "inrb_collapsed_from": [
           "Watsa"
         ],
@@ -793,12 +793,12 @@
       ],
       "structurally_absent": []
     },
-    "method_basis": "reviewed_INSP_SitRep_214_Table_1_per_health_zone_v1",
+    "method_basis": "reviewed_INSP_SitRep_219_Table_1_per_health_zone_v1",
     "national_at_data_date": {
-      "confirmed": 13346,
-      "confirmed_deaths": 6678
+      "confirmed": 13637,
+      "confirmed_deaths": 6843
     },
-    "source_id": "inrb-sitrep-214-2026-12-14",
+    "source_id": "inrb-sitrep-219-2026-12-19",
     "unallocated_residual": {
       "confirmed": 0,
       "confirmed_deaths": 493
@@ -815,8 +815,8 @@
   },
   "narrative_required_fragments": {
     "headline_zone_unallocated": [
-      "13366 confirmed cases",
-      "13346 confirmed cases",
+      "13657 confirmed cases",
+      "13637 confirmed cases",
       "0 confirmed cases",
       "officially zone-attributed",
       "source-attribution lag",
@@ -825,7 +825,7 @@
       "619-corridor watchlist",
       "0.5-100.0% lower",
       "1.5-100.0% upper",
-      "DRC national count is 13346 confirmed cases"
+      "DRC national count is 13637 confirmed cases"
     ]
   },
   "outbreak_id": "bdbv-uga-cod-2026",
@@ -1392,6 +1392,11 @@
         "inrb-sitrep-211-2026-12-11",
         "inrb-sitrep-212-2026-12-12",
         "inrb-sitrep-213-2026-12-13",
+        "inrb-sitrep-214-2026-12-14",
+        "inrb-sitrep-215-2026-12-15",
+        "inrb-sitrep-216-2026-12-16",
+        "inrb-sitrep-217-2026-12-17",
+        "inrb-sitrep-218-2026-12-18",
         "inrb-umie-ebola-drc-2026-build-2026-05-28-bb8b7d5",
         "insp-linkedin-sitrep-086-2026-08-09",
         "insp-linkedin-sitrep-087-2026-08-10",
@@ -1406,10 +1411,10 @@
         "who-pheic-2026-05-17",
         "wikipedia-2026-ituri-epidemic-2026-05-20"
       ],
-      "max": 13366,
-      "min": 13298,
-      "primary": 13366,
-      "primary_source_id": "inrb-sitrep-214-2026-12-14"
+      "max": 13657,
+      "min": 13586,
+      "primary": 13657,
+      "primary_source_id": "inrb-sitrep-219-2026-12-19"
     },
     "probable": {
       "carried_forward_from": "2026-06-03T23:59:59Z",
@@ -1613,6 +1618,11 @@
         "inrb-sitrep-211-2026-12-11",
         "inrb-sitrep-212-2026-12-12",
         "inrb-sitrep-213-2026-12-13",
+        "inrb-sitrep-214-2026-12-14",
+        "inrb-sitrep-215-2026-12-15",
+        "inrb-sitrep-216-2026-12-16",
+        "inrb-sitrep-217-2026-12-17",
+        "inrb-sitrep-218-2026-12-18",
         "insp-linkedin-sitrep-086-2026-08-09",
         "insp-linkedin-sitrep-087-2026-08-10",
         "uganda-moh-ebola-update-2026-06-06",
@@ -1622,10 +1632,10 @@
         "who-daily-epi-bdbv-2026-06-08",
         "who-don606-bdbv-2026-06-08"
       ],
-      "max": 3778,
-      "min": 3747,
-      "primary": 3778,
-      "primary_source_id": "inrb-sitrep-214-2026-12-14"
+      "max": 3867,
+      "min": 3833,
+      "primary": 3867,
+      "primary_source_id": "inrb-sitrep-219-2026-12-19"
     }
   },
   "response_state_block": {
@@ -2078,484 +2088,484 @@
       "confirmed": 11,
       "original_zone_id": "adja",
       "province": "",
-      "source_id": "inrb-sitrep-214-2026-12-14",
-      "source_published_at": "2026-12-16T06:10:06Z"
+      "source_id": "inrb-sitrep-219-2026-12-19",
+      "source_published_at": "2026-12-21T13:14:10Z"
     },
     "alimbongo": {
       "confirmed": 6,
       "original_zone_id": "alimbongo",
       "province": "",
-      "source_id": "inrb-sitrep-214-2026-12-14",
-      "source_published_at": "2026-12-16T06:10:06Z"
+      "source_id": "inrb-sitrep-219-2026-12-19",
+      "source_published_at": "2026-12-21T13:14:10Z"
     },
     "ariwara": {
-      "confirmed": 11,
+      "confirmed": 12,
       "original_zone_id": "ariwara",
       "province": "",
-      "source_id": "inrb-sitrep-214-2026-12-14",
-      "source_published_at": "2026-12-16T06:10:06Z"
+      "source_id": "inrb-sitrep-219-2026-12-19",
+      "source_published_at": "2026-12-21T13:14:10Z"
     },
     "aru": {
       "confirmed": 28,
       "original_zone_id": "aru",
       "province": "",
-      "source_id": "inrb-sitrep-214-2026-12-14",
-      "source_published_at": "2026-12-16T06:10:06Z"
+      "source_id": "inrb-sitrep-219-2026-12-19",
+      "source_published_at": "2026-12-21T13:14:10Z"
     },
     "aungba": {
       "confirmed": 12,
       "original_zone_id": "aungba",
       "province": "",
-      "source_id": "inrb-sitrep-214-2026-12-14",
-      "source_published_at": "2026-12-16T06:10:06Z"
+      "source_id": "inrb-sitrep-219-2026-12-19",
+      "source_published_at": "2026-12-21T13:14:10Z"
     },
     "bafwasende": {
       "confirmed": 19,
       "original_zone_id": "bafwasende",
       "province": "",
-      "source_id": "inrb-sitrep-214-2026-12-14",
-      "source_published_at": "2026-12-16T06:10:06Z"
+      "source_id": "inrb-sitrep-219-2026-12-19",
+      "source_published_at": "2026-12-21T13:14:10Z"
     },
     "bambu": {
       "confirmed": 223,
       "original_zone_id": "bambu",
       "province": "",
-      "source_id": "inrb-sitrep-214-2026-12-14",
-      "source_published_at": "2026-12-16T06:10:06Z"
+      "source_id": "inrb-sitrep-219-2026-12-19",
+      "source_published_at": "2026-12-21T13:14:10Z"
     },
     "beni-cod": {
-      "confirmed": 1392,
+      "confirmed": 1460,
       "original_zone_id": "beni-cod",
       "province": "",
-      "source_id": "inrb-sitrep-214-2026-12-14",
-      "source_published_at": "2026-12-16T06:10:06Z"
+      "source_id": "inrb-sitrep-219-2026-12-19",
+      "source_published_at": "2026-12-21T13:14:10Z"
     },
     "biena": {
       "confirmed": 34,
       "original_zone_id": "biena",
       "province": "",
-      "source_id": "inrb-sitrep-214-2026-12-14",
-      "source_published_at": "2026-12-16T06:10:06Z"
+      "source_id": "inrb-sitrep-219-2026-12-19",
+      "source_published_at": "2026-12-21T13:14:10Z"
     },
     "boga": {
       "confirmed": 2,
       "original_zone_id": "boga",
       "province": "",
-      "source_id": "inrb-sitrep-214-2026-12-14",
-      "source_published_at": "2026-12-16T06:10:06Z"
+      "source_id": "inrb-sitrep-219-2026-12-19",
+      "source_published_at": "2026-12-21T13:14:10Z"
     },
     "boma-mangbetu": {
       "confirmed": 57,
       "original_zone_id": "boma-mangbetu",
       "province": "",
-      "source_id": "inrb-sitrep-214-2026-12-14",
-      "source_published_at": "2026-12-16T06:10:06Z"
+      "source_id": "inrb-sitrep-219-2026-12-19",
+      "source_published_at": "2026-12-21T13:14:10Z"
     },
     "bulu": {
       "confirmed": 2,
       "original_zone_id": "bulu",
       "province": "",
-      "source_id": "inrb-sitrep-214-2026-12-14",
-      "source_published_at": "2026-12-16T06:10:06Z"
+      "source_id": "inrb-sitrep-219-2026-12-19",
+      "source_published_at": "2026-12-21T13:14:10Z"
     },
     "bunia": {
-      "confirmed": 2281,
+      "confirmed": 2302,
       "original_zone_id": "bunia",
       "province": "",
-      "source_id": "inrb-sitrep-214-2026-12-14",
-      "source_published_at": "2026-12-16T06:10:06Z"
+      "source_id": "inrb-sitrep-219-2026-12-19",
+      "source_published_at": "2026-12-21T13:14:10Z"
     },
     "buta": {
       "confirmed": 1,
       "original_zone_id": "buta",
       "province": "",
-      "source_id": "inrb-sitrep-214-2026-12-14",
-      "source_published_at": "2026-12-16T06:10:06Z"
+      "source_id": "inrb-sitrep-219-2026-12-19",
+      "source_published_at": "2026-12-21T13:14:10Z"
     },
     "butembo": {
-      "confirmed": 382,
+      "confirmed": 393,
       "original_zone_id": "butembo",
       "province": "",
-      "source_id": "inrb-sitrep-214-2026-12-14",
-      "source_published_at": "2026-12-16T06:10:06Z"
+      "source_id": "inrb-sitrep-219-2026-12-19",
+      "source_published_at": "2026-12-21T13:14:10Z"
     },
     "dakwa": {
       "confirmed": 1,
       "original_zone_id": "dakwa",
       "province": "",
-      "source_id": "inrb-sitrep-214-2026-12-14",
-      "source_published_at": "2026-12-16T06:10:06Z"
+      "source_id": "inrb-sitrep-219-2026-12-19",
+      "source_published_at": "2026-12-21T13:14:10Z"
     },
     "damas": {
       "confirmed": 41,
       "original_zone_id": "damas",
       "province": "",
-      "source_id": "inrb-sitrep-214-2026-12-14",
-      "source_published_at": "2026-12-16T06:10:06Z"
+      "source_id": "inrb-sitrep-219-2026-12-19",
+      "source_published_at": "2026-12-21T13:14:10Z"
     },
     "drodro": {
       "confirmed": 19,
       "original_zone_id": "drodro",
       "province": "",
-      "source_id": "inrb-sitrep-214-2026-12-14",
-      "source_published_at": "2026-12-16T06:10:06Z"
+      "source_id": "inrb-sitrep-219-2026-12-19",
+      "source_published_at": "2026-12-21T13:14:10Z"
     },
     "dungu": {
       "confirmed": 1,
       "original_zone_id": "dungu",
       "province": "",
-      "source_id": "inrb-sitrep-214-2026-12-14",
-      "source_published_at": "2026-12-16T06:10:06Z"
+      "source_id": "inrb-sitrep-219-2026-12-19",
+      "source_published_at": "2026-12-21T13:14:10Z"
     },
     "fataki": {
-      "confirmed": 99,
+      "confirmed": 100,
       "original_zone_id": "fataki",
       "province": "",
-      "source_id": "inrb-sitrep-214-2026-12-14",
-      "source_published_at": "2026-12-16T06:10:06Z"
+      "source_id": "inrb-sitrep-219-2026-12-19",
+      "source_published_at": "2026-12-21T13:14:10Z"
     },
     "ganga": {
       "confirmed": 5,
       "original_zone_id": "ganga",
       "province": "",
-      "source_id": "inrb-sitrep-214-2026-12-14",
-      "source_published_at": "2026-12-16T06:10:06Z"
+      "source_id": "inrb-sitrep-219-2026-12-19",
+      "source_published_at": "2026-12-21T13:14:10Z"
     },
     "gety": {
       "confirmed": 11,
       "original_zone_id": "gety",
       "province": "",
-      "source_id": "inrb-sitrep-214-2026-12-14",
-      "source_published_at": "2026-12-16T06:10:06Z"
+      "source_id": "inrb-sitrep-219-2026-12-19",
+      "source_published_at": "2026-12-21T13:14:10Z"
     },
     "goma-cod": {
       "confirmed": 1,
       "original_zone_id": "goma-cod",
       "province": "",
-      "source_id": "inrb-sitrep-214-2026-12-14",
-      "source_published_at": "2026-12-16T06:10:06Z"
+      "source_id": "inrb-sitrep-219-2026-12-19",
+      "source_published_at": "2026-12-21T13:14:10Z"
     },
     "gombari": {
       "confirmed": 3,
       "original_zone_id": "gombari",
       "province": "",
-      "source_id": "inrb-sitrep-214-2026-12-14",
-      "source_published_at": "2026-12-16T06:10:06Z"
+      "source_id": "inrb-sitrep-219-2026-12-19",
+      "source_published_at": "2026-12-21T13:14:10Z"
     },
     "isiro": {
       "confirmed": 131,
       "original_zone_id": "isiro",
       "province": "",
-      "source_id": "inrb-sitrep-214-2026-12-14",
-      "source_published_at": "2026-12-16T06:10:06Z"
+      "source_id": "inrb-sitrep-219-2026-12-19",
+      "source_published_at": "2026-12-21T13:14:10Z"
     },
     "kabondo": {
       "confirmed": 33,
       "original_zone_id": "kabondo",
       "province": "",
-      "source_id": "inrb-sitrep-214-2026-12-14",
-      "source_published_at": "2026-12-16T06:10:06Z"
+      "source_id": "inrb-sitrep-219-2026-12-19",
+      "source_published_at": "2026-12-21T13:14:10Z"
     },
     "kalunguta": {
-      "confirmed": 155,
+      "confirmed": 172,
       "original_zone_id": "kalunguta",
       "province": "",
-      "source_id": "inrb-sitrep-214-2026-12-14",
-      "source_published_at": "2026-12-16T06:10:06Z"
+      "source_id": "inrb-sitrep-219-2026-12-19",
+      "source_published_at": "2026-12-21T13:14:10Z"
     },
     "kambala": {
       "confirmed": 4,
       "original_zone_id": "kambala",
       "province": "",
-      "source_id": "inrb-sitrep-214-2026-12-14",
-      "source_published_at": "2026-12-16T06:10:06Z"
+      "source_id": "inrb-sitrep-219-2026-12-19",
+      "source_published_at": "2026-12-21T13:14:10Z"
     },
     "katwa": {
-      "confirmed": 784,
+      "confirmed": 798,
       "original_zone_id": "katwa",
       "province": "",
-      "source_id": "inrb-sitrep-214-2026-12-14",
-      "source_published_at": "2026-12-16T06:10:06Z"
+      "source_id": "inrb-sitrep-219-2026-12-19",
+      "source_published_at": "2026-12-21T13:14:10Z"
     },
     "kayna": {
       "confirmed": 3,
       "original_zone_id": "kayna",
       "province": "",
-      "source_id": "inrb-sitrep-214-2026-12-14",
-      "source_published_at": "2026-12-16T06:10:06Z"
+      "source_id": "inrb-sitrep-219-2026-12-19",
+      "source_published_at": "2026-12-21T13:14:10Z"
     },
     "kibirizi": {
       "confirmed": 1,
       "original_zone_id": "kibirizi",
       "province": "",
-      "source_id": "inrb-sitrep-214-2026-12-14",
-      "source_published_at": "2026-12-16T06:10:06Z"
+      "source_id": "inrb-sitrep-219-2026-12-19",
+      "source_published_at": "2026-12-21T13:14:10Z"
     },
     "kilo": {
       "confirmed": 47,
       "original_zone_id": "kilo",
       "province": "",
-      "source_id": "inrb-sitrep-214-2026-12-14",
-      "source_published_at": "2026-12-16T06:10:06Z"
+      "source_id": "inrb-sitrep-219-2026-12-19",
+      "source_published_at": "2026-12-21T13:14:10Z"
     },
     "komanda": {
-      "confirmed": 199,
+      "confirmed": 200,
       "original_zone_id": "komanda",
       "province": "",
-      "source_id": "inrb-sitrep-214-2026-12-14",
-      "source_published_at": "2026-12-16T06:10:06Z"
+      "source_id": "inrb-sitrep-219-2026-12-19",
+      "source_published_at": "2026-12-21T13:14:10Z"
     },
     "kyondo": {
-      "confirmed": 79,
+      "confirmed": 83,
       "original_zone_id": "kyondo",
       "province": "",
-      "source_id": "inrb-sitrep-214-2026-12-14",
-      "source_published_at": "2026-12-16T06:10:06Z"
+      "source_id": "inrb-sitrep-219-2026-12-19",
+      "source_published_at": "2026-12-21T13:14:10Z"
     },
     "lita": {
-      "confirmed": 391,
+      "confirmed": 393,
       "original_zone_id": "lita",
       "province": "",
-      "source_id": "inrb-sitrep-214-2026-12-14",
-      "source_published_at": "2026-12-16T06:10:06Z"
+      "source_id": "inrb-sitrep-219-2026-12-19",
+      "source_published_at": "2026-12-21T13:14:10Z"
     },
     "logo": {
       "confirmed": 14,
       "original_zone_id": "logo",
       "province": "",
-      "source_id": "inrb-sitrep-214-2026-12-14",
-      "source_published_at": "2026-12-16T06:10:06Z"
+      "source_id": "inrb-sitrep-219-2026-12-19",
+      "source_published_at": "2026-12-21T13:14:10Z"
     },
     "lolwa": {
-      "confirmed": 50,
+      "confirmed": 51,
       "original_zone_id": "lolwa",
       "province": "",
-      "source_id": "inrb-sitrep-214-2026-12-14",
-      "source_published_at": "2026-12-16T06:10:06Z"
+      "source_id": "inrb-sitrep-219-2026-12-19",
+      "source_published_at": "2026-12-21T13:14:10Z"
     },
     "lubero": {
       "confirmed": 58,
       "original_zone_id": "lubero",
       "province": "",
-      "source_id": "inrb-sitrep-214-2026-12-14",
-      "source_published_at": "2026-12-16T06:10:06Z"
+      "source_id": "inrb-sitrep-219-2026-12-19",
+      "source_published_at": "2026-12-21T13:14:10Z"
     },
     "lubunga": {
       "confirmed": 1,
       "original_zone_id": "lubunga",
       "province": "",
-      "source_id": "inrb-sitrep-214-2026-12-14",
-      "source_published_at": "2026-12-16T06:10:06Z"
+      "source_id": "inrb-sitrep-219-2026-12-19",
+      "source_published_at": "2026-12-21T13:14:10Z"
     },
     "mabalako": {
-      "confirmed": 193,
+      "confirmed": 202,
       "original_zone_id": "mabalako",
       "province": "",
-      "source_id": "inrb-sitrep-214-2026-12-14",
-      "source_published_at": "2026-12-16T06:10:06Z"
+      "source_id": "inrb-sitrep-219-2026-12-19",
+      "source_published_at": "2026-12-21T13:14:10Z"
     },
     "mahagi-cod": {
       "confirmed": 7,
       "original_zone_id": "mahagi-cod",
       "province": "",
-      "source_id": "inrb-sitrep-214-2026-12-14",
-      "source_published_at": "2026-12-16T06:10:06Z"
+      "source_id": "inrb-sitrep-219-2026-12-19",
+      "source_published_at": "2026-12-21T13:14:10Z"
     },
     "makiso-kisangani-cod": {
       "confirmed": 50,
       "original_zone_id": "makiso-kisangani-cod",
       "province": "",
-      "source_id": "inrb-sitrep-214-2026-12-14",
-      "source_published_at": "2026-12-16T06:10:06Z"
+      "source_id": "inrb-sitrep-219-2026-12-19",
+      "source_published_at": "2026-12-21T13:14:10Z"
     },
     "mambasa": {
-      "confirmed": 218,
+      "confirmed": 230,
       "original_zone_id": "mambasa",
       "province": "",
-      "source_id": "inrb-sitrep-214-2026-12-14",
-      "source_published_at": "2026-12-16T06:10:06Z"
+      "source_id": "inrb-sitrep-219-2026-12-19",
+      "source_published_at": "2026-12-21T13:14:10Z"
     },
     "mandima": {
-      "confirmed": 800,
+      "confirmed": 814,
       "original_zone_id": "mandima",
       "province": "",
-      "source_id": "inrb-sitrep-214-2026-12-14",
-      "source_published_at": "2026-12-16T06:10:06Z"
+      "source_id": "inrb-sitrep-219-2026-12-19",
+      "source_published_at": "2026-12-21T13:14:10Z"
     },
     "mangala": {
-      "confirmed": 499,
+      "confirmed": 512,
       "original_zone_id": "mangala",
       "province": "",
-      "source_id": "inrb-sitrep-214-2026-12-14",
-      "source_published_at": "2026-12-16T06:10:06Z"
+      "source_id": "inrb-sitrep-219-2026-12-19",
+      "source_published_at": "2026-12-21T13:14:10Z"
     },
     "mangobo": {
       "confirmed": 11,
       "original_zone_id": "mangobo",
       "province": "",
-      "source_id": "inrb-sitrep-214-2026-12-14",
-      "source_published_at": "2026-12-16T06:10:06Z"
+      "source_id": "inrb-sitrep-219-2026-12-19",
+      "source_published_at": "2026-12-21T13:14:10Z"
     },
     "manguredjipa": {
       "confirmed": 16,
       "original_zone_id": "manguredjipa",
       "province": "",
-      "source_id": "inrb-sitrep-214-2026-12-14",
-      "source_published_at": "2026-12-16T06:10:06Z"
+      "source_id": "inrb-sitrep-219-2026-12-19",
+      "source_published_at": "2026-12-21T13:14:10Z"
     },
     "masereka": {
-      "confirmed": 79,
+      "confirmed": 83,
       "original_zone_id": "masereka",
       "province": "",
-      "source_id": "inrb-sitrep-214-2026-12-14",
-      "source_published_at": "2026-12-16T06:10:06Z"
+      "source_id": "inrb-sitrep-219-2026-12-19",
+      "source_published_at": "2026-12-21T13:14:10Z"
     },
     "miti-murhesa": {
       "confirmed": 3,
       "original_zone_id": "miti-murhesa",
       "province": "",
-      "source_id": "inrb-sitrep-214-2026-12-14",
-      "source_published_at": "2026-12-16T06:10:06Z"
+      "source_id": "inrb-sitrep-219-2026-12-19",
+      "source_published_at": "2026-12-21T13:14:10Z"
     },
     "mongbwalu": {
-      "confirmed": 769,
+      "confirmed": 772,
       "original_zone_id": "mongbwalu",
       "province": "",
-      "source_id": "inrb-sitrep-214-2026-12-14",
-      "source_published_at": "2026-12-16T06:10:06Z"
+      "source_id": "inrb-sitrep-219-2026-12-19",
+      "source_published_at": "2026-12-21T13:14:10Z"
     },
     "musienene": {
-      "confirmed": 222,
+      "confirmed": 231,
       "original_zone_id": "musienene",
       "province": "",
-      "source_id": "inrb-sitrep-214-2026-12-14",
-      "source_published_at": "2026-12-16T06:10:06Z"
+      "source_id": "inrb-sitrep-219-2026-12-19",
+      "source_published_at": "2026-12-21T13:14:10Z"
     },
     "mutwanga": {
-      "confirmed": 228,
+      "confirmed": 262,
       "original_zone_id": "mutwanga",
       "province": "",
-      "source_id": "inrb-sitrep-214-2026-12-14",
-      "source_published_at": "2026-12-16T06:10:06Z"
+      "source_id": "inrb-sitrep-219-2026-12-19",
+      "source_published_at": "2026-12-21T13:14:10Z"
     },
     "nia-nia": {
       "confirmed": 351,
       "original_zone_id": "nia-nia",
       "province": "",
-      "source_id": "inrb-sitrep-214-2026-12-14",
-      "source_published_at": "2026-12-16T06:10:06Z"
+      "source_id": "inrb-sitrep-219-2026-12-19",
+      "source_published_at": "2026-12-21T13:14:10Z"
     },
     "nizi": {
-      "confirmed": 944,
+      "confirmed": 952,
       "original_zone_id": "nizi",
       "province": "",
-      "source_id": "inrb-sitrep-214-2026-12-14",
-      "source_published_at": "2026-12-16T06:10:06Z"
+      "source_id": "inrb-sitrep-219-2026-12-19",
+      "source_published_at": "2026-12-21T13:14:10Z"
     },
     "nyankunde": {
       "confirmed": 146,
       "original_zone_id": "nyankunde",
       "province": "",
-      "source_id": "inrb-sitrep-214-2026-12-14",
-      "source_published_at": "2026-12-16T06:10:06Z"
+      "source_id": "inrb-sitrep-219-2026-12-19",
+      "source_published_at": "2026-12-21T13:14:10Z"
     },
     "oicha": {
-      "confirmed": 240,
+      "confirmed": 263,
       "original_zone_id": "oicha",
       "province": "",
-      "source_id": "inrb-sitrep-214-2026-12-14",
-      "source_published_at": "2026-12-16T06:10:06Z"
+      "source_id": "inrb-sitrep-219-2026-12-19",
+      "source_published_at": "2026-12-21T13:14:10Z"
     },
     "pawa": {
       "confirmed": 164,
       "original_zone_id": "pawa",
       "province": "",
-      "source_id": "inrb-sitrep-214-2026-12-14",
-      "source_published_at": "2026-12-16T06:10:06Z"
+      "source_id": "inrb-sitrep-219-2026-12-19",
+      "source_published_at": "2026-12-21T13:14:10Z"
     },
     "rimba": {
       "confirmed": 31,
       "original_zone_id": "rimba",
       "province": "",
-      "source_id": "inrb-sitrep-214-2026-12-14",
-      "source_published_at": "2026-12-16T06:10:06Z"
+      "source_id": "inrb-sitrep-219-2026-12-19",
+      "source_published_at": "2026-12-21T13:14:10Z"
     },
     "rungu": {
       "confirmed": 12,
       "original_zone_id": "rungu",
       "province": "",
-      "source_id": "inrb-sitrep-214-2026-12-14",
-      "source_published_at": "2026-12-16T06:10:06Z"
+      "source_id": "inrb-sitrep-219-2026-12-19",
+      "source_published_at": "2026-12-21T13:14:10Z"
     },
     "rwampara": {
-      "confirmed": 1338,
+      "confirmed": 1352,
       "original_zone_id": "rwampara",
       "province": "",
-      "source_id": "inrb-sitrep-214-2026-12-14",
-      "source_published_at": "2026-12-16T06:10:06Z"
+      "source_id": "inrb-sitrep-219-2026-12-19",
+      "source_published_at": "2026-12-21T13:14:10Z"
     },
     "tchomia": {
       "confirmed": 86,
       "original_zone_id": "tchomia",
       "province": "",
-      "source_id": "inrb-sitrep-214-2026-12-14",
-      "source_published_at": "2026-12-16T06:10:06Z"
+      "source_id": "inrb-sitrep-219-2026-12-19",
+      "source_published_at": "2026-12-21T13:14:10Z"
     },
     "tshopo-cod": {
       "confirmed": 6,
       "original_zone_id": "tshopo-cod",
       "province": "",
-      "source_id": "inrb-sitrep-214-2026-12-14",
-      "source_published_at": "2026-12-16T06:10:06Z"
+      "source_id": "inrb-sitrep-219-2026-12-19",
+      "source_published_at": "2026-12-21T13:14:10Z"
     },
     "viadana": {
       "confirmed": 6,
       "original_zone_id": "viadana",
       "province": "",
-      "source_id": "inrb-sitrep-214-2026-12-14",
-      "source_published_at": "2026-12-16T06:10:06Z"
+      "source_id": "inrb-sitrep-219-2026-12-19",
+      "source_published_at": "2026-12-21T13:14:10Z"
     },
     "vuhovi": {
-      "confirmed": 79,
+      "confirmed": 84,
       "original_zone_id": "vuhovi",
       "province": "",
-      "source_id": "inrb-sitrep-214-2026-12-14",
-      "source_published_at": "2026-12-16T06:10:06Z"
+      "source_id": "inrb-sitrep-219-2026-12-19",
+      "source_published_at": "2026-12-21T13:14:10Z"
     },
     "wamba": {
       "confirmed": 211,
       "original_zone_id": "wamba",
       "province": "",
-      "source_id": "inrb-sitrep-214-2026-12-14",
-      "source_published_at": "2026-12-16T06:10:06Z"
+      "source_id": "inrb-sitrep-219-2026-12-19",
+      "source_published_at": "2026-12-21T13:14:10Z"
     },
     "wanie-rukula": {
       "confirmed": 1,
       "original_zone_id": "wanie-rukula",
       "province": "",
-      "source_id": "inrb-sitrep-214-2026-12-14",
-      "source_published_at": "2026-12-16T06:10:06Z"
+      "source_id": "inrb-sitrep-219-2026-12-19",
+      "source_published_at": "2026-12-21T13:14:10Z"
     },
     "wapinda": {
       "confirmed": 7,
       "original_zone_id": "wapinda",
       "province": "",
-      "source_id": "inrb-sitrep-214-2026-12-14",
-      "source_published_at": "2026-12-16T06:10:06Z"
+      "source_id": "inrb-sitrep-219-2026-12-19",
+      "source_published_at": "2026-12-21T13:14:10Z"
     },
     "watsa": {
-      "confirmed": 33,
+      "confirmed": 35,
       "original_zone_id": "watsa",
       "province": "",
-      "source_id": "inrb-sitrep-214-2026-12-14",
-      "source_published_at": "2026-12-16T06:10:06Z"
+      "source_id": "inrb-sitrep-219-2026-12-19",
+      "source_published_at": "2026-12-21T13:14:10Z"
     },
     "yakoma": {
       "confirmed": 4,
       "original_zone_id": "yakoma",
       "province": "",
-      "source_id": "inrb-sitrep-214-2026-12-14",
-      "source_published_at": "2026-12-16T06:10:06Z"
+      "source_id": "inrb-sitrep-219-2026-12-19",
+      "source_published_at": "2026-12-21T13:14:10Z"
     }
   }
 }

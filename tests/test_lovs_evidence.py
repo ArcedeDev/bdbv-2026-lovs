@@ -42,7 +42,10 @@ class TestEvidenceChains(unittest.TestCase):
         # +2: the SitRep 211 and SitRep 212 reviewed promotion chains.
         # +1: the SitRep 213 reviewed promotion chain.
         # +1: the SitRep 214 reviewed promotion chain.
-        self.assertEqual(summary["supported"], 288)
+        # +1: the SitRep 215 reviewed promotion chain.
+        # +2: the SitRep 216 and 217 reviewed promotion chains.
+        # +1: the SitRep 219 reviewed promotion chain.
+        self.assertEqual(summary["supported"], 293)
 
     def test_bdbv_r_prior_chain_is_registered(self):
         payload = lovs_evidence.load_registry()
@@ -98,7 +101,7 @@ class TestEvidenceChains(unittest.TestCase):
             # plus the separately sourced Uganda 20; the DRC zone residual is
             # 11254 - 11254 = 0 across 68 monitored INSP per-zone source zones.
             # Uganda's cases are never reported as a DRC zone residual.
-            "13366 = DRC national 13346 + separately dated historical Uganda anchor 20",
+            "13657 = DRC national 13637 + separately dated historical Uganda anchor 20",
             "0 DRC confirmed cases remain unallocated",
             "never assigned to DRC zones",
             "69 monitored INSP per-zone source zones",

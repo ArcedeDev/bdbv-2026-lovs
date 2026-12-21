@@ -29,6 +29,15 @@ class UnpublishedIsolationCensus(unittest.TestCase):
         promotion['figures']['patients_en_isolement_hospitalisation'] = 651
         self.assertIn('patients en isolement-hospitalisation 651', pipeline._promotion_note(164, promotion))
 
+    def test_withheld_census_uses_the_reviewed_reason_without_assuming_a_sum_mismatch(self):
+        promotion = copy.deepcopy(pipeline._SITREP_PROMOTIONS_BY_NUMBER[219])
+        note = pipeline._promotion_note(219, promotion)
+        self.assertIn(promotion["figures"]["narrative"]["care_continuity"][0], note)
+        self.assertIn("Bas-Uele movement report", note)
+        self.assertNotIn("conflicts with its own provincial census figures", note)
+        promotion["figures"]["narrative"]["care_continuity"] = []
+        self.assertIn("due to a source conflict", pipeline._promotion_note(219, promotion))
+
     def test_existing_published_census_still_requires_an_integer(self):
         promotion = copy.deepcopy(pipeline._SITREP_PROMOTIONS_BY_NUMBER[162])
         for bad in [False, -0.5, '1108']:
