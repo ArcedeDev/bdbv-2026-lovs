@@ -407,8 +407,9 @@ class TestPublicExports(unittest.TestCase):
         # 91 after the 2026-06-04 block's rows (088-091) joined on 2026-09-26; 224 with
         # Blocks 8, 9 and 10 (092-224, registered 2026-10-04); 233 with Block 11 (225-233,
         # registered 2026-10-07); 279 with Blocks 12 and 13 (234-279, registered 2026-11-12);
-        # 352 with Blocks 14 and 15 (280-352, registered 2026-11-18).
-        self.assertEqual(352, len(rows))
+        # 352 with Blocks 14 and 15 (280-352, registered 2026-11-18); 436 with Blocks 16 and 17
+        # (353-436, registered 2026-12-17).
+        self.assertEqual(436, len(rows))
         self.assertEqual("bdbv-2026-cal-001", rows[0]["ledger_id"])
         # Rows are open at registration and move to resolved as commitments are
         # scored against public reports; both are valid public states
@@ -437,7 +438,7 @@ class TestPublicExports(unittest.TestCase):
 
     def test_public_calibration_status_summarizes_blocks(self):
         status = json.loads((REPO_ROOT / "data/public_calibration_status.json").read_text())
-        self.assertEqual(352, status["ledger_rows"])
+        self.assertEqual(436, status["ledger_rows"])
         # The first five blocks have passed their resolution dates. Block 4
         # (2026-08-04) resolved 39 of its 41 pins; SP7 and SP8 are carried as
         # not_evaluable because their conditional antecedents never fired, so
@@ -451,15 +452,16 @@ class TestPublicExports(unittest.TestCase):
         # after its coverage review was recorded. Blocks 12 and 13 (46 pins, registered
         # 2026-11-12, resolution dates 2026-12-10 and 2026-12-08) resolved on 2026-12-14.
         # Blocks 14 and 15 (73 pins, registered 2026-11-18, resolution date 2026-12-16)
-        # resolved on 2026-12-19, so every commitment is resolved or not evaluable.
-        self.assertEqual(0, status["open_commitments"])
+        # resolved on 2026-12-19. Blocks 16 and 17 (84 pins, registered 2026-12-17,
+        # resolving 2027-01-14) are open.
+        self.assertEqual(84, status["open_commitments"])
         self.assertEqual(350, status["resolved_commitments"])
         self.assertEqual(2, status["not_evaluable_commitments"])
-        self.assertEqual("all_commitments_resolved", status["status"])
-        self.assertIsNone(status["next_resolution_date"])
-        # Nothing is open, so nothing is overdue at the 2026-12-17 snapshot.
+        self.assertEqual("partially_resolved", status["status"])
+        self.assertEqual("2027-01-14", status["next_resolution_date"])
+        # Nothing open is past its resolution date at the current snapshot.
         self.assertEqual([], status["overdue_open_commitments"])
-        self.assertEqual(11, len(status["blocks"]))
+        self.assertEqual(12, len(status["blocks"]))
         ids = [block["public_group_id"] for block in status["blocks"]]
         self.assertEqual(len(ids), len(set(ids)))
         self.assertIn("public_group_id", status["blocks"][0])
@@ -480,10 +482,17 @@ class TestPublicExports(unittest.TestCase):
         self.assertEqual(("resolved", 73, 0, "2026-12-16", "bdbv-2026-public-calibration-2026-11-18"),
                          (late["status"], late["commitment_count"], late["open_count"], late["resolution_date"],
                           late["public_group_id"]))
+        # Blocks 16 and 17 likewise share one registration and one resolution date.
+        december = next(block for block in status["blocks"] if block["registered_at"] == "2026-12-17")
+        self.assertEqual(("awaiting_resolution", 84, 84, "2027-01-14", "bdbv-2026-public-calibration-2026-12-17",
+                          "2026-12-17"),
+                         (december["status"], december["commitment_count"], december["open_count"],
+                          december["resolution_date"], december["public_group_id"], december["first_published_at"]))
         june = next(block for block in status["blocks"] if block["registered_at"] == "2026-06-04")
         self.assertEqual(("resolved", 4, 0, "2026-06-12"), (june["status"], june["resolved_count"], june["open_count"], june["first_published_at"]))
         self.assertEqual(
-            ["2026-06-04", "2026-09-01", "2026-10-04", "2026-10-07", "2026-11-12", "2026-11-12", "2026-11-18"],
+            ["2026-06-04", "2026-09-01", "2026-10-04", "2026-10-07", "2026-11-12", "2026-11-12", "2026-11-18",
+             "2026-12-17"],
             [block["registered_at"] for block in status["blocks"] if "first_published_at" in block],
         )
         self.assertNotIn("public_block_id", status["blocks"][0])
@@ -494,7 +503,7 @@ class TestPublicExports(unittest.TestCase):
     def test_public_precommitment_targets_explain_roles(self):
         with (REPO_ROOT / "data/public_precommitment_targets.csv").open() as handle:
             rows = list(csv.DictReader(handle))
-        self.assertEqual(352, len(rows))  # 87, the 2026-06-04 block (2026-09-26), Blocks 8-10 (2026-10-04), Block 11 (2026-10-07), Blocks 12-13 (2026-11-12), Blocks 14-15 (2026-11-18)
+        self.assertEqual(436, len(rows))  # 87, the 2026-06-04 block (2026-09-26), Blocks 8-10 (2026-10-04), Block 11 (2026-10-07), Blocks 12-13 (2026-11-12), Blocks 14-15 (2026-11-18), Blocks 16-17 (2026-12-17)
         roles = {row["target_set_role"] for row in rows}
         self.assertIn("watch_target", roles)
         self.assertIn("likely_positive_control", roles)
@@ -632,7 +641,7 @@ class TestPublicExports(unittest.TestCase):
         self.assertIn("BDBV Public Package Summary", result.stdout)
         self.assertIn("confirmed cases: 13657", result.stdout)
         self.assertIn("health-zone rows: 69", result.stdout)
-        self.assertIn("open commitments: 0", result.stdout)
+        self.assertIn("open commitments: 84", result.stdout)
         self.assertIn("resolved commitments: 350", result.stdout)
         for term in ("risk_adj", "risk_raw", "feature_weights", "posterior_parameters"):
             self.assertNotIn(term, result.stdout)
@@ -651,7 +660,7 @@ class TestPublicExports(unittest.TestCase):
         self.assertIn("confirmed primary: 13657", result.stdout)
         self.assertIn("documented attribution gap: 20", result.stdout)
         self.assertIn("rows missing data_as_of for latency: 20", result.stdout)
-        self.assertIn("open commitments: 0", result.stdout)
+        self.assertIn("open commitments: 84", result.stdout)
         self.assertIn("resolved commitments: 350", result.stdout)
         self.assertIn("interface_defined_not_issued_for_this_snapshot", result.stdout)
         for term in ("risk_adj", "risk_raw", "feature_weights", "posterior_parameters"):
@@ -769,9 +778,9 @@ class TestPublicExports(unittest.TestCase):
         self.assertEqual(0, result.returncode)
         self.assertIn("BDBV Public Calibration Record", result.stdout)
         # 91 with the 2026-06-04 block's four rows (2026-09-26); 224 with Blocks 8-10; 233 with Block 11;
-        # 279 with Blocks 12 and 13; 352 with Blocks 14 and 15.
-        self.assertIn("commitments: 352", result.stdout)
-        self.assertIn("verified pre-registration hash: 352/352", result.stdout)
+        # 279 with Blocks 12 and 13; 352 with Blocks 14 and 15; 436 with Blocks 16 and 17.
+        self.assertIn("commitments: 436", result.stdout)
+        self.assertIn("verified pre-registration hash: 436/436", result.stdout)
         self.assertIn("every row matches its pre-registered hash", result.stdout)
         for term in ("risk_adj", "risk_raw", "feature_weights", "posterior_parameters"):
             self.assertNotIn(term, result.stdout)
@@ -786,7 +795,7 @@ class TestPublicExports(unittest.TestCase):
         spec.loader.exec_module(inspector)
         with (REPO_ROOT / "data/public_calibration_ledger.csv").open(newline="", encoding="utf-8") as handle:
             rows = list(csv.DictReader(handle))
-        self.assertEqual(352, len(rows))  # 87, the 2026-06-04 block (2026-09-26), Blocks 8-10 (2026-10-04), Block 11 (2026-10-07), Blocks 12-13 (2026-11-12), Blocks 14-15 (2026-11-18)
+        self.assertEqual(436, len(rows))  # 87, the 2026-06-04 block (2026-09-26), Blocks 8-10 (2026-10-04), Block 11 (2026-10-07), Blocks 12-13 (2026-11-12), Blocks 14-15 (2026-11-18), Blocks 16-17 (2026-12-17)
         for row in rows:
             self.assertEqual(row["commitment_hash"], inspector.recompute_commitment_hash(row))
 
