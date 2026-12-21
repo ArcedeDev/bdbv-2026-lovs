@@ -2016,6 +2016,15 @@ Use the public artifacts for source review, situational awareness, citation, and
 
 CHANGELOG_MD = """# Changelog
 
+## 2026-12-21
+
+- **SitRep 219 scope clarification (data 19 December).** The six current care counts add to
+  the printed 909, but Bas-Uele's movements do not reconcile and Sud-Ubangi reports an older
+  period. The national census remains withheld. Nord-Ubangi reports no new suspect admissions
+  and separately mentions a frontline admission. The overall admissions count remains unknown.
+  The vaccination notes identify the groups and locations reported and flag the absence of a
+  Tshopo vaccination line. No counts, forecasts or resolution dates changed.
+
 ## 2026-12-17
 
 - **Nord-Kivu care occupancy wording (data 14 December 2026).** The reviewed note said the
