@@ -1,6 +1,6 @@
 # Bundibugyo virus, DRC, 2026: public evidence snapshot and adaptation package
 
-This repository accompanies Arcede's public-evidence methodology brief on the 2026 Ebola disease outbreak caused by Bundibugyo virus (BDBV). It publishes the public-facing evidence package for the 18 December 2026 snapshot: browser/PDF brief, visuals, citations, source manifest, public count tables, calibration-accountability artifacts, schemas, and aggregate-only adaptation examples.
+This repository accompanies Arcede's public-evidence methodology brief on the 2026 Ebola disease outbreak caused by Bundibugyo virus (BDBV). It publishes the public-facing evidence package for the 19 December 2026 snapshot: browser/PDF brief, visuals, citations, source manifest, public count tables, calibration-accountability artifacts, schemas, and aggregate-only adaptation examples.
 
 The code that builds this package is published here under Apache 2.0 (see [`LICENSES.md`](LICENSES.md)). The repo is designed to be useful to MOH, INSP, INRB, CDC, WHO, Africa CDC, ECDC, and peer analysts; private-data workflows, private source captures, and restricted publisher bytes stay outside it.
 
@@ -49,17 +49,17 @@ This is the useful public-good surface: an evidence package, not an operational 
 
 ## Current Public Snapshot
 
-The 18 December 2026 snapshot uses independently reviewed INSP SitRep #218. The PDF gives 19 December as its publication date. INSP posted the report on 20 December at 05:01:21 UTC.
+The 19 December 2026 snapshot uses independently reviewed INSP SitRep #219. The PDF gives 20 December as its publication date. INSP posted it on 21 December at 13:14:10 UTC.
 
-- **DRC reported 13,566 confirmed cases, 6,800 confirmed deaths and 3,815 recoveries.** The historical Uganda closeout adds 20 cases, two deaths and 18 recoveries, bringing the COD|UGA totals to 13,586, 6,802 and 3,833 respectively. Kenya, Nigeria and France are tracked separately.
-- **Daily notifications** included 73 confirmed cases (53 in Nord-Kivu, 19 in Ituri and one in Haut-Uele), 33 confirmed deaths (22 in the community and 11 in treatment centres) and ten recoveries.
-- **Geography** covers 69 named zones in eight provinces. All confirmed cases and 6,307 confirmed deaths have a zone attribution. A further 493 deaths in Ituri lack a zone assignment.
-- **Care** figures conflict. The cover reports 1,036 people in care. The seven provincial censuses total 1,037. The national value is withheld. The Ituri and Bas-Uele admission and exit counts also fail to reconcile.
-- **Contact follow-up** reached 20,669 of 26,575 listed contacts (77.8%) across four reporting provinces. Ituri reported on 12 zones, excluding Bunia and Rwampara. The report gives no national laboratory volume or positivity rate.
-- **Alerts** include 5,175 received and 186 carried forward. Of 5,361 verified alerts, 542 were validated as suspected cases, 436 investigated and 299 transferred. Six provincial accounts describe point-of-entry activity.
-- **Vaccination** in Nord-Kivu reached 10,455 people cumulatively, including 113 newly reported at Katwa. Haut-Uele repeated its count of 10,077. The Ituri range of 6,235 to 6,239 conflicts with the reported local increases, so the snapshot withholds a single cumulative figure.
+- **DRC reported 13,637 confirmed cases, 6,843 confirmed deaths and 3,849 recoveries.** The historical Uganda closeout adds 20 cases, two deaths and 18 recoveries, bringing the COD|UGA totals to 13,657, 6,845 and 3,867 respectively. Kenya, Nigeria and France are tracked separately.
+- **Daily notifications** included 71 confirmed cases (46 in Nord-Kivu and 25 in Ituri), 43 confirmed deaths (28 in the community and 15 in treatment centres) and 34 recoveries.
+- **Geography** covers 69 named zones in eight provinces. All confirmed cases and 6,350 confirmed deaths have a zone attribution. A further 493 deaths in Ituri lack a zone assignment.
+- **Care** figures include conflicting patient movements in Bas-Uele and older observations in Sud-Ubangi. We withhold the national census.
+- **Contact follow-up** reached 20,494 of 25,986 listed contacts (78.9%) across four provinces. Ituri included Rwampara and excluded Bunia. The report gives no national laboratory volume or positivity rate.
+- **Alerts** included 4,904 received and 268 carried forward. Of 5,172 verified alerts, 447 were validated as suspected cases, 356 investigated and 252 transferred. Tshopo lists more transfers than investigations.
+- **Vaccination** in Nord-Kivu reached 10,643 cumulatively, including 188 newly reported at Katwa and Beni. Haut-Uele repeated its count of 10,077. Ituri reported 6,269 of 8,000 and 45 daily vaccinations. The daily number cannot be reconciled with the range in SR218.
 
-The country-scope headline is 13586 confirmed cases. The DRC national count is 13566 confirmed cases; 13566 confirmed cases are officially zone-attributed across 69 official source zones, leaving 0 confirmed cases unallocated. The descriptive 619-corridor watchlist is not a validated current-outbreak forecast; revised source allocations do not validate prediction.
+The country-scope headline is 13657 confirmed cases. The DRC national count is 13637 confirmed cases; 13637 confirmed cases are officially zone-attributed across 69 official source zones, leaving 0 confirmed cases unallocated. The descriptive 619-corridor watchlist is not a validated current-outbreak forecast; revised source allocations do not validate prediction.
 
 Cumulative confirmed cases, confirmed active cases and current operational stocks remain separate concepts. Public reporting is not complete line-list surveillance. Registered forecasts, scoring dates and historical released snapshots remain unchanged; descriptive watchlists do not recommend deployment or forecast spread.
 
