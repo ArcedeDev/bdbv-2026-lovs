@@ -1898,8 +1898,7 @@ def _promotion_note(number: int, promotion: dict[str, Any]) -> str:
         and "patients_en_isolement_hospitalisation"
         in figures.get("not_published_fields", [])
     )
-    # A printed census that contradicts the edition's own provincial census is
-    # withheld by the source review; that is not the same as an unpublished one.
+    # Withholding a printed census differs from absence of a published count.
     isolation_withheld = (
         isolation_total is None
         and "patients_en_isolement_hospitalisation"
@@ -1916,10 +1915,21 @@ def _promotion_note(number: int, promotion: dict[str, Any]) -> str:
             "No zero, prior census or sum of provincial stocks is substituted. "
         )
     elif isolation_withheld:
+        # Keep pre-SR219 archive wording. The reviewed explanation can also
+        # cover conflicting movements and periods even when the totals agree.
+        if number <= 218:
+            reason = (
+                "The source prints a national isolation/CTE census that conflicts with its "
+                "own provincial census figures, so the review withholds it."
+            )
+        else:
+            reason = next(
+                (line for line in figures.get("narrative", {}).get("care_continuity", [])
+                 if isinstance(line, str) and line.startswith("The printed national care census (")),
+                "The review withholds the printed national isolation/CTE census due to a source conflict.",
+            )
         isolation_note = (
-            "The source prints a national isolation/CTE census that conflicts with its "
-            "own provincial census figures, so the review withholds it. No zero, prior "
-            "census or sum of provincial stocks is substituted. "
+            f"{reason} No zero, prior census or sum of provincial stocks is substituted. "
         )
     elif confirmed_in_isolation is None and suspected_in_isolation is None:
         isolation_note = (
