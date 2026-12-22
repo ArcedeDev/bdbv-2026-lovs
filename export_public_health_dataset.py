@@ -1311,7 +1311,7 @@ def build_reported_counts_rows(
             "derivation_type": "snapshot_reconciled_range",
             **meta,
             "basis": death_basis(row_metric, as_of_date),
-            "correction_note": "WHO PHEIC deconfirmed the reported Kinshasa case; confirmed minimum excludes Kinshasa." if metric == "confirmed" else "",
+            "correction_note": range_note(count),
         })
 
     # Post 2026-06-01 schema split: deaths now arrive as a dict keyed by
@@ -1350,9 +1350,17 @@ def build_reported_counts_rows(
             "derivation_type": "snapshot_reconciled_range",
             **meta,
             "basis": death_basis(metric, as_of_date),
-            "correction_note": "",
+            "correction_note": range_note(deaths),
         })
     return rows
+
+
+def range_note(count: dict[str, Any]) -> str:
+    """Say what a snapshot range is: two editions' totals, not two sources' estimates."""
+    low, high = count.get("min", count.get("minimum")), count.get("max", count.get("maximum"))
+    if low is None or high is None or low == high:
+        return ""
+    return "The range runs from one edition's total to the next edition's; no source disagrees with the value."
 
 
 def kinshasa_note(source_id: str, key: str) -> str:

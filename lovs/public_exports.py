@@ -2067,6 +2067,13 @@ CHANGELOG_MD = """# Changelog
   editions, and says that death ratios for Ituri zones taken together are too low. The
   release check requires these facts and refuses the old explanation for any data date after
   19 December. The SitRep 219 snapshot and brief keep the text they were published with.
+- **Headline ranges no longer run from one day's total to the next.** Each edition's headline
+  carried the previous edition's total as its minimum (for SitRep 219, 13,586 to 13,657
+  confirmed cases), which read as a disagreement between sources. From the next edition, a
+  figure that one reviewed SitRep supplies has no range. Earlier editions stay listed as the
+  audit trail, and a cumulative total that falls still stops the release for review. In the
+  dataset, the SitRep 219 ranges now say what they are, in place of a note about a Kinshasa
+  case that had nothing to do with them.
 - **`data/public_reported_counts.csv` is labelled as May 2026 only.** It holds sources
   published from 15 to 28 May 2026. For counts to date, use `timeline.csv` or
   `reported_counts.csv` in `deliverables/public-health-dataset/`.

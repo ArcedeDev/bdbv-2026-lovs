@@ -1993,6 +1993,12 @@ def apply_reviewed_sitrep_promotion(
     health-zone display rows, and Table 4 isolation split. Country-scope totals
     are pre-composed in the reviewed promotion payload so Uganda anchoring stays
     evidence-gated outside the math kernel.
+
+    One edition supplies each figure, so its range is that one value: the total of
+    an earlier day is not another source's estimate of today's. A cumulative total
+    below the edition before keeps the earlier total as its maximum, which stops
+    the release at the reconciliation-invariant gate until the fall is reviewed.
+    Superseded editions stay in `conflicting_source_ids` as the audit trail.
     """
     figures = promotion.get("figures") or {}
     source_id = str(promotion["source_id"])
@@ -2004,7 +2010,7 @@ def apply_reviewed_sitrep_promotion(
     country_scope_confirmed = _promotion_figure(figures, "country_scope_confirmed_total", number)
     prior_confirmed_value = prior_conf.primary_value if prior_conf is not None else country_scope_confirmed
     new_counts["confirmed"] = lovs_reconciler.ReconciledCount(
-        minimum=min(prior_confirmed_value, country_scope_confirmed),
+        minimum=country_scope_confirmed,
         maximum=max(prior_confirmed_value, country_scope_confirmed),
         primary_value=country_scope_confirmed,
         primary_source_id=source_id,
@@ -2027,7 +2033,7 @@ def apply_reviewed_sitrep_promotion(
     if not isinstance(recovered_val, int) or isinstance(recovered_val, bool):
         recovered_val = _promotion_figure(figures, "gueris", number)
     new_counts["recovered"] = lovs_reconciler.ReconciledCount(
-        minimum=min(prior_recovered.primary_value if prior_recovered else recovered_val, recovered_val),
+        minimum=recovered_val,
         maximum=max(prior_recovered.primary_value if prior_recovered else recovered_val, recovered_val),
         primary_value=recovered_val,
         primary_source_id=source_id,
@@ -2042,8 +2048,9 @@ def apply_reviewed_sitrep_promotion(
     if isinstance(susp_in_isolation, int) and not isinstance(susp_in_isolation, bool):
         prior_susp = snapshot.reported_counts.get("suspected_in_isolation")
         new_counts["suspected_in_isolation"] = lovs_reconciler.ReconciledCount(
-            minimum=min(prior_susp.primary_value if prior_susp else susp_in_isolation, susp_in_isolation),
-            maximum=max(prior_susp.primary_value if prior_susp else susp_in_isolation, susp_in_isolation),
+            # A daily census rises and falls, so an earlier day's value bounds nothing.
+            minimum=susp_in_isolation,
+            maximum=susp_in_isolation,
             primary_value=susp_in_isolation,
             primary_source_id=source_id,
             conflicting_source_ids=(
@@ -2066,7 +2073,7 @@ def apply_reviewed_sitrep_promotion(
         prior_d_conf.primary_value if prior_d_conf is not None else country_scope_deaths_confirmed
     )
     new_deaths["confirmed"] = lovs_reconciler.ReconciledCount(
-        minimum=min(prior_death_value, country_scope_deaths_confirmed),
+        minimum=country_scope_deaths_confirmed,
         maximum=max(prior_death_value, country_scope_deaths_confirmed),
         primary_value=country_scope_deaths_confirmed,
         primary_source_id=source_id,
