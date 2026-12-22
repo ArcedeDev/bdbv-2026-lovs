@@ -133,8 +133,8 @@ def _snapshot_from_artifacts(artifacts: dict) -> dict:
         (REPO_ROOT / "data" / "live-bdbv-2026-output.json").read_text(encoding="utf-8")
     )
     base["data_scale_used"] = artifacts["data_scale_used"]
-    if artifacts["insp_per_zone_block"] is not None:
-        base["insp_per_zone_block"] = artifacts["insp_per_zone_block"]
+    # The live snapshot's zone table must not stay beside artifacts that have none.
+    base["insp_per_zone_block"] = artifacts["insp_per_zone_block"]
     if artifacts["per_zone_under_ascertainment_bands"] is not None:
         base["per_zone_under_ascertainment_bands"] = artifacts[
             "per_zone_under_ascertainment_bands"

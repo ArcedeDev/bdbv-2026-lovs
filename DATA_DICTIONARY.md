@@ -86,7 +86,9 @@ Read-only nowcast status for this snapshot. It defines whether a standing scored
 
 ## `data/public_reported_counts.csv`
 
-One row per reported count extracted from the public source manifest.
+May 2026 only: one row per count reported by the sources published from 15 to 28 May 2026.
+The file is not extended. Counts to date are in
+`deliverables/public-health-dataset/timeline.csv` and `reported_counts.csv`.
 
 | Column | Meaning |
 |---|---|

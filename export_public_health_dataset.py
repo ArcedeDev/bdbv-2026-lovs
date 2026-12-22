@@ -22,11 +22,15 @@ import sys
 import tempfile
 import zipfile
 import zlib
+from collections.abc import Sequence
 from typing import Any, NamedTuple
 from xml.sax.saxutils import escape as xml_escape
 
+from lovs import public_promotion_overlay
+from lovs import sitrep_corrections
 from lovs import sitrep_promotions
 from lovs import source_dates
+from lovs import unassigned_deaths
 from lovs.snapshot_contract import (
     CASE_FIELD_RE,
     PACKAGE_INPUT_ALIASES,
@@ -441,7 +445,7 @@ DATA_DICTIONARY: dict[str, dict[str, str]] = {
         "as_of_data_date": "Data date the disclosure describes.",
         "timeliness": "Spec section 2.3 attribution-lag hierarchy: timely, near_timely, or trailing.",
         "share_attributed_to_zones": "Proportion of national rollup that is zone-attributed; complementary to unallocated_residual / national.",
-        "narrative": "Cross-metric narrative; required to mention the 1-3 week INRB clinical review queue lag for confirmed_deaths.",
+        "narrative": "Cross-metric narrative. States how many confirmed deaths have no health zone and since when the number is unchanged; snapshots up to 2026-12-19 kept an earlier wording that explained them as a review delay.",
         "source_id": "INRB-UMIE consortium release source_id.",
     },
     "SitRep Narrative": {
@@ -1212,15 +1216,24 @@ def build_reported_counts_rows(
     manifest: dict[str, Any],
     lookup: dict[str, dict[str, Any]],
     public_claims: dict[str, str],
+    promotions: Sequence[dict[str, Any]] = (),
+    corrections: Sequence[dict[str, Any]] = (),
 ) -> list[dict[str, Any]]:
+    """Source and snapshot counts; `promotions` are the corrected reviewed SitReps."""
     rows: list[dict[str, Any]] = []
+    promotion_by_source = {payload["source_id"]: payload for payload in promotions}
     for entry in manifest.get("entries", []):
         if is_public_suppressed_entry(entry):
             continue  # keep source-review/superseded extracted metrics out of public rows
         source_id = entry["source_id"]
         normalized = entry.get("normalized_content", {})
         source_as_of_date = source_dates.source_data_date(entry) or ""
-        for key, value in iter_numeric_content("", normalized):
+        extracted = iter_numeric_content("", normalized)
+        if source_id in promotion_by_source:
+            fields = public_promotion_overlay.overlay(extracted, promotion_by_source[source_id], corrections)
+        else:
+            fields = [(key, value, "") for key, value in extracted]
+        for key, value, figure_note in fields:
             meta = source_meta(lookup, source_id)
             reviewed = REVIEWED_SOURCE_FIELD_LABELS.get((source_id, key), {})
             try:
@@ -1268,7 +1281,7 @@ def build_reported_counts_rows(
                 "derivation_type": derivation,
                 **meta,
                 "basis": death_basis(metric, row_date),
-                "correction_note": " ".join(filter(None, (reviewed.get("note"), kinshasa_note(source_id, key), lineage_note))),
+                "correction_note": " ".join(filter(None, (reviewed.get("note"), kinshasa_note(source_id, key), lineage_note, figure_note))),
             })
 
     for metric, count in snapshot.get("reported_counts", {}).items():
@@ -1298,7 +1311,7 @@ def build_reported_counts_rows(
             "derivation_type": "snapshot_reconciled_range",
             **meta,
             "basis": death_basis(row_metric, as_of_date),
-            "correction_note": "WHO PHEIC deconfirmed the reported Kinshasa case; confirmed minimum excludes Kinshasa." if metric == "confirmed" else "",
+            "correction_note": range_note(count),
         })
 
     # Post 2026-06-01 schema split: deaths now arrive as a dict keyed by
@@ -1337,9 +1350,17 @@ def build_reported_counts_rows(
             "derivation_type": "snapshot_reconciled_range",
             **meta,
             "basis": death_basis(metric, as_of_date),
-            "correction_note": "",
+            "correction_note": range_note(deaths),
         })
     return rows
+
+
+def range_note(count: dict[str, Any]) -> str:
+    """Say what a snapshot range is: two editions' totals, not two sources' estimates."""
+    low, high = count.get("min", count.get("minimum")), count.get("max", count.get("maximum"))
+    if low is None or high is None or low == high:
+        return ""
+    return "The range runs from one edition's total to the next edition's; no source disagrees with the value."
 
 
 def kinshasa_note(source_id: str, key: str) -> str:
@@ -2396,9 +2417,11 @@ def build_reconciliation_residuals_rows(snapshot: dict[str, Any]) -> list[dict[s
         res = int(residual.get(metric, 0))
         note = ""
         if metric == "confirmed_deaths":
+            state = unassigned_deaths.load(str(block.get("as_of_data_date", ""))[:10])
             note = (
-                "Confirmed deaths trail the national rollup by 1-3 weeks while "
-                "the INRB clinical review queue catches up; spec section 2.3."
+                unassigned_deaths.statement(state)
+                if state is not None and state.count == res
+                else unassigned_deaths.count_sentence(res)
             )
         rows.append(
             {
@@ -2679,7 +2702,11 @@ def build_sheets() -> dict[str, list[dict[str, Any]]]:
     public_claims = build_public_claim_index(evidence)
     source_ids = public_source_ids(snapshot, lookup)
 
-    reported_counts = build_reported_counts_rows(snapshot, manifest, lookup, public_claims)
+    reported_counts = build_reported_counts_rows(
+        snapshot, manifest, lookup, public_claims,
+        promotions=sitrep_corrections.corrected_promotions(),
+        corrections=sitrep_corrections.load_corrections(),
+    )
     sheets = {
         "README": build_readme_rows(snapshot, manifest, evidence, lookup),
         "Snapshot Clocks": build_snapshot_clock_rows(snapshot, manifest),

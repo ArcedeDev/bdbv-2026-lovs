@@ -231,7 +231,6 @@ DEFAULT_WEBSITE_ROOT = DEFAULT_WEBSITE_PUBLIC.parent.parent
 WEBSITE_ASSETS = (
     ("brief/visuals/ascertainment_band_per_zone.svg", "visuals/ascertainment_band_per_zone.svg"),
     ("brief/visuals/corridor_risk.svg", "visuals/corridor_risk.svg"),
-    ("brief/visuals/detection_depth.svg", "visuals/detection_depth.svg"),
     ("brief/visuals/per_zone_snapshot.svg", "visuals/per_zone_snapshot.svg"),
     ("brief/visuals/pre_registration_timeline.svg", "visuals/pre_registration_timeline.svg"),
     ("brief/visuals/visibility_gap.svg", "visuals/visibility_gap.svg"),
@@ -825,6 +824,10 @@ def _run_consistency_gate() -> bool:
         return True
     for line in result["warnings"]:
         print(f"    [warn] {line}")
+    if result["repeated_rows"]:
+        for line in result["repeated_rows"]:
+            sys.stderr.write(f"[FAIL] consistency gate: {line}\n")
+        return False
     if not result["ok"]:
         sys.stderr.write(
             f"[FAIL] consistency gate: {len(result['blocking'])} undisclosed mismatches from "

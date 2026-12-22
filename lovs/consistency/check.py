@@ -11,6 +11,10 @@ tuples carried unchanged from the previous edition, and, when a private
 reconstruction receipt is given, adds every key-message figure that its own
 edition's table does not reproduce. Mismatches with no reviewed note that
 prints both sides go to the residue ledger. Reruns give identical bytes.
+
+It also compares every province row with every earlier edition. A row that
+repeats one, with no note naming it, goes to the ledger; in the newest edition,
+the one being released, it also fails the run.
 """
 from __future__ import annotations
 
@@ -21,7 +25,7 @@ import sys
 from collections import Counter
 from typing import Any, Iterable, Mapping
 
-from lovs import sitrep_promotions
+from lovs import sitrep_corrections, sitrep_promotions
 from lovs.consistency import bdbv
 from lovs.consistency.core import MISMATCH, Finding, ResidueEntry, write_ledger
 
@@ -59,6 +63,7 @@ def run(promotions_dir: pathlib.Path, receipt: Mapping[str, Any] | None) -> tupl
         raise SystemExit("zero editions scanned")
     findings = [f for payload in promotions for f in bdbv.table_findings(payload)]
     findings += bdbv.carried_forward_findings(table_tuples(promotions), section="Tableau 3")
+    findings += bdbv.repeated_row_findings(promotions, sitrep_corrections.load_corrections())
     residue = [f.residue(TABLE_RELATIONS) for f in findings if f.unexplained]
     if receipt is not None:
         tried = [c["id"] for c in receipt["candidates"]]
@@ -81,7 +86,10 @@ def main(argv: list[str] | None = None) -> int:
     editions = len({f.edition for f in findings})
     print(f"consistency check: {editions} editions, {len(findings)} relations {dict(sorted(status.items()))}, "
           f"{count} residue entries -> {args.ledger}")
-    return 0
+    unanswered = bdbv.unanswered_repeats(findings, max(f.edition for f in findings))
+    for f in unanswered:
+        print(f"[FAIL] {bdbv.repeat_message(f)}", file=sys.stderr)
+    return 1 if unanswered else 0
 
 
 if __name__ == "__main__":

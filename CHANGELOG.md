@@ -1,5 +1,71 @@
 # Changelog
 
+## 2026-12-22
+
+- **Corrections file for reviewed SitRep figures.** `data/sitrep_promotion_corrections.json`
+  lists figures in the reviewed editions that a check against the published reports found
+  wrong, or that repeat an earlier edition. Each entry gives the stored value, the corrected
+  value (or none, when the figure is withheld), the page and the reason. The promotions
+  themselves keep their bytes, because frozen forecast rounds bind them. The main entries are
+  SitRep 60 contacts and Ituri control points (copied from SitRep 59 by mistake), SitReps 112
+  and 113 travellers (copied from SitRep 111), SitRep 117 Tshopo new cases (2, not 0), the
+  Ituri contact rows of SitReps 171, 175, 181 and 199 (repeats of earlier editions), and the
+  control-point tables of SitReps 176 and 177 (repeats of SitRep 175). No national case or
+  death total, forecast or dated snapshot changes.
+- **Details of individual people removed.** Four reviewed editions (SitReps 33, 47, 144 and
+  150), the source manifest and one resolution note described one identifiable person each. Those sentences now give only what the record needs. No figure, date, outcome
+  or status changes. `data/public_text_redactions.json` records each change to a file that a
+  frozen forecast round binds, with a hash showing that everything else in the file is the
+  same; the resolver accepts only those changes. A test refuses such details from now on.
+- **SitRep 219 alerts for Sud-Ubangi withheld.** The row repeats the one SitRep 210 printed
+  for 10 December, and SitRep 219 says that the Sud-Ubangi tables were not updated to the
+  day. The national alert total stays as printed.
+- **Daily and operational series in the public dataset run to the current edition.** In
+  `timeline.csv` and `reported_counts.csv`, daily cases and deaths, contacts, alerts,
+  laboratory and province operational figures stopped at SitRep 117 (8 September). For every
+  reviewed SitRep they now come from the reviewed edition with its corrections applied; other
+  figures still come from the source manifest. `timeline.csv` goes from 8,817 to 14,126 rows,
+  and 44 values change:
+  - SitReps 51 and 52: new confirmed deaths are 14 and 15, not 6 and 8.
+  - SitRep 60: laboratory, alert, contact, isolation and control-point figures are that
+    edition's own, not SitRep 59's (for example, 8,382 of 12,430 contacts seen, 67.4%). The
+    source manifest's entry is corrected in the same way. Nine patient-movement counts that
+    belonged to SitRep 59 are removed.
+  - SitRep 89: 118 positive samples, not 139. SitReps 112 and 113: travellers 255,169 and
+    267,016, not 252,527.
+  - Contacts seen is one series, `operational_tables_contacts_total_contacts_seen_24h`. It was
+    split over two names from SitRep 72. New confirmed deaths is one row per edition; SitReps
+    106 to 117 gave it twice.
+  - SitRep 84's positivity rate is removed because the report prints none. In SitReps 84 and
+    85, suspects are no longer filed under the alert field names.
+  - Notes now travel with the values: SitRep 86's 172 cases and 95 deaths cover two days, the
+    investigation rate from SitRep 84 is a share of validated suspects and not of all alerts,
+    and alert totals from SitRep 207 include alerts carried over from the day before.
+- **PDF brief, from the next edition: the estimate of silent transmission before detection.**
+  Section 2 gave a 100.0% probability of three or more generations before detection. That
+  figure used the current case count, so it measured the depth reached since, not the depth
+  at detection. The section now gives the estimate made from the 10 cases confirmed at
+  detection (median 5 generations, 50% interval 3 to 7, 95% interval 2 to 24 or more), and the
+  chart `detection_depth` is removed. The brief for SitRep 219 is not reissued.
+- **Deaths without a health zone are no longer explained as a review delay.** The snapshot,
+  the brief and the dataset said that zone deaths trail the national total by 1 to 3 weeks
+  while a review queue clears. INSP has printed the same 493 unassigned deaths in Ituri
+  since 19 September, apart from one edition. The text now gives the count, its share of the
+  province's deaths and the date since which it is unchanged, all computed from the reviewed
+  editions, and says that death ratios for Ituri zones taken together are too low. The
+  release check requires these facts and refuses the old explanation for any data date after
+  19 December. The SitRep 219 snapshot and brief keep the text they were published with.
+- **Headline ranges no longer run from one day's total to the next.** Each edition's headline
+  carried the previous edition's total as its minimum (for SitRep 219, 13,586 to 13,657
+  confirmed cases), which read as a disagreement between sources. From the next edition, a
+  figure that one reviewed SitRep supplies has no range. Earlier editions stay listed as the
+  audit trail, and a cumulative total that falls still stops the release for review. In the
+  dataset, the SitRep 219 ranges now say what they are, in place of a note about a Kinshasa
+  case that had nothing to do with them.
+- **`data/public_reported_counts.csv` is labelled as May 2026 only.** It holds sources
+  published from 15 to 28 May 2026. For counts to date, use `timeline.csv` or
+  `reported_counts.csv` in `deliverables/public-health-dataset/`.
+
 ## 2026-12-21
 
 - **SitRep 219 scope clarification (data 19 December).** The six current care counts add to

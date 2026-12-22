@@ -6,8 +6,11 @@ in the style of a SitRep and invented counts.
 """
 from __future__ import annotations
 
+import copy
+
 import pytest
 
+from lovs import sitrep_corrections, sitrep_promotions
 from lovs.consistency import bdbv, judge
 from lovs.consistency.core import INCOMPLETE, MISMATCH, OK, tuple_matches
 
@@ -366,3 +369,78 @@ def test_carried_forward_findings():
     findings = bdbv.carried_forward_findings(tuples, section="Tableau 3")
     assert [f.edition for f in findings] == [6]
     assert findings[0].status == MISMATCH and findings[0].relation == "Tableau 3 identical to edition 5"
+
+
+def _reviewed() -> dict[int, dict]:
+    return sitrep_promotions.reviewed_promotions_by_number()
+
+
+def _table_row(payload: dict, table: str, province: str) -> dict:
+    [row] = [r for r in payload["figures"]["operational_tables"][table] if r["province"] == province]
+    return row
+
+
+def _repeat(findings: list, edition: int, table: str, scope: str) -> list:
+    return [f for f in findings if (f.edition, f.section, f.scope) == (edition, table, scope)]
+
+
+def test_repeat_check_finds_the_reviewed_repeats_however_old():
+    promotions = _reviewed()
+    # SR219 Sud-Ubangi as it was first stored, before the row was withheld.
+    promotions[219] = copy.deepcopy(promotions[219])
+    _table_row(promotions[219], "alerts_by_province", "Sud-Ubangi").update(
+        alerts_live=29, alerts_deceased=0, alerts_reported=29, validated_living=3, validated_deaths=0,
+        invalidated_living=26, invalidated_deaths=0, suspects_investigated=0, suspects_transferred=0,
+        alerts_new=27, alerts_report_j_minus_1=2, scope_note="Table 3 includes carried alerts.")
+    findings = bdbv.repeated_row_findings(promotions.values())
+    for edition, table, province, earlier in (
+        (199, "contacts_by_province", "Ituri", 181),
+        (194, "alerts_by_province", "Tshopo", 188),
+        (176, "care_capacity_by_province", "Ituri", 175),
+        (177, "poe_poc_by_province", "Bas-Uele", 176),
+        (113, "poe_poc_national", "national", 112),
+    ):
+        [finding] = _repeat(findings, edition, table, province)
+        assert finding.unexplained and finding.relation.endswith(f"repeats edition {earlier}")
+    [finding] = _repeat(findings, 219, "alerts_by_province", "Sud-Ubangi")
+    # SR212's row is withheld without printed_ fields, so SR210 is the newest match.
+    assert finding.unexplained and finding.relation.endswith("repeats edition 210")
+    assert bdbv.unanswered_repeats(findings, 219) == [finding]
+
+
+def test_repeat_check_accepts_the_reviewed_answers():
+    findings = bdbv.repeated_row_findings(_reviewed().values(), sitrep_corrections.load_corrections())
+    for edition, table, province in (
+        (195, "alerts_by_province", "Bas-Uele"),      # the table total's note
+        (209, "contacts_by_province", "Ituri"),       # the row's own note
+        (199, "contacts_by_province", "Ituri"),       # the corrections file
+        (194, "alerts_by_province", "Tshopo"),
+    ):
+        [finding] = _repeat(findings, edition, table, province)
+        assert not finding.unexplained, finding
+    # A withheld reason about another cell is no answer.
+    [finding] = _repeat(findings, 182, "poe_poc_by_province", "Nord-Kivu")
+    assert finding.unexplained
+    assert bdbv.unanswered_repeats(findings, max(_reviewed())) == []
+
+
+def test_repeat_check_leaves_quiet_rows_alone():
+    def editions(row: dict, table: str = "contacts_by_province") -> list[dict]:
+        return [{"sitrep_number": n, "figures": {"operational_tables": {table: [{"province": "Tshopo", **row}]}}}
+                for n in (5, 6)]
+
+    full = {"contacts_under_follow_up": 4120, "contacts_seen_24h": 4120, "followup_rate_pct": 100.0}
+    zero = {"alerts_live": 0, "alerts_deceased": 0, "alerts_reported": 0, "suspects_investigated": 0}
+    small = {"patients": 6, "confirmed_patients": 2, "suspect_patients": 4}
+    assert bdbv.repeated_row_findings(editions(full)) == []
+    assert bdbv.repeated_row_findings(editions(zero, "alerts_by_province")) == []
+    assert bdbv.repeated_row_findings(editions(small, "care_capacity_by_province")) == []
+    moved = {"contacts_under_follow_up": 4120, "contacts_seen_24h": 3987}
+    [finding] = bdbv.repeated_row_findings(editions(moved))
+    assert finding.edition == 6 and finding.unexplained
+    # A row withheld with its printed cells kept is still compared against later ones.
+    first, second = editions(moved)
+    first["figures"]["operational_tables"]["contacts_by_province"][0] = {
+        "province": "Tshopo", "contacts_under_follow_up": None, "contacts_seen_24h": None,
+        "printed_contacts_under_follow_up": 4120, "printed_contacts_seen_24h": 3987}
+    assert len(bdbv.repeated_row_findings([first, second])) == 1

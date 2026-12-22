@@ -19,6 +19,7 @@ from lovs import health_zone_centroids as hzc
 from lovs import lovs_evidence as E
 from lovs import model_tournament as T
 from lovs import sitrep_promotions as P
+from lovs import text_redactions
 from lovs import tournament_candidates as C
 from lovs import tournament_geography as G
 
@@ -129,7 +130,8 @@ def _read_promotions(promotions_dir: pathlib.Path, registry: Mapping[str, Any],
         input_row = C._input_row(path, "reviewed_sitrep_promotion")
         seen_paths.add(input_row["path"])
         baseline = input_row["path"] in baseline_inputs
-        if baseline and input_row["sha256"] != baseline_inputs[input_row["path"]]:
+        # A bound promotion keeps its bytes, but for a recorded removal of one person's details.
+        if baseline and not text_redactions.accepts(input_row["path"], baseline_inputs[input_row["path"]], path.read_bytes()):
             raise ResolutionDraftError(f"{path.name}: frozen baseline promotion changed")
         receipt = promotion.get("source_receipt") or {}
         published = C.promotion_publication(promotion)

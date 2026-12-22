@@ -10,7 +10,6 @@ Inputs:
 Outputs:
  - ``brief/brief.html``: single-page WHO-readable brief (A4, print-clean).
  - ``brief/visuals/visibility_gap.svg``: under-ascertainment posterior bar.
- - ``brief/visuals/detection_depth.svg``: generations-before-detection.
  - ``brief/visuals/corridor_risk.svg``: top corridor watch list.
  - ``brief/visuals/pre_registration_timeline.svg``: declaration to resolution.
  - ``deliverables/brief.pdf``: print rendering with headless Chrome. Any earlier PDF is
@@ -326,62 +325,37 @@ def render_visibility_gap_svg(visibility: dict[str, Any]) -> str:
     return "".join(parts)
 
 
-# ----- Visual 2: detection depth (generations before detection) -----
+# ----- Section 2: detection depth (generations before detection) -----
 
 
-def render_detection_depth_svg(transmission: dict[str, Any]) -> str:
-    width, height = 600, 150
-    margin_left, margin_right = 60, 40
-    base_y = 118
-    chart_width = width - margin_left - margin_right
-    chart_height = 80
+def detection_depth_sentence(transmission: dict[str, Any]) -> str:
+    """The estimate of transmission generations before detection, in words.
 
-    gens = transmission["generations"]
-    def prob_at_least(threshold: int) -> float:
-        return sum(p for k, p in gens.items() if int(k) >= threshold)
+    It reads `silent_generations`, which is anchored on the confirmed count when
+    the outbreak was detected. `generations` is anchored on the current count: it
+    measures the depth reached since spillover and grows with every edition, so
+    it says nothing about the time before detection. Only quantiles are exported
+    for the pre-detection estimate, so no probability is stated.
+    """
+    silent = transmission["silent_generations"]
 
-    # categories: cumulative probabilities, consistent with the chart title.
-    categories = [
-        ("1+ generation", prob_at_least(1)),
-        ("2+ generations", prob_at_least(2)),
-        ("3+ generations", prob_at_least(3)),
-    ]
-    n = len(categories)
-    bar_w = chart_width / (n * 2)
-    gap = bar_w
+    def bound(value: float) -> str:
+        censored = (
+            transmission["generations_max_bin_is_censored"]
+            and value >= int(transmission["generations_max_bin_key"])
+        )
+        return f"{value:g} or more" if censored else f"{value:g}"
 
-    parts = [svg_header(width, height, "Detection generation depth posterior")]
-    parts.append(svg_text(margin_left, 18,
-                          "P(at least N transmission generations occurred before detection)",
-                          size=10, color=COLOR_INK))
+    def interval(key: str) -> str:
+        low, high = silent[key]
+        return f"{low:g} to {bound(high)}"
 
-    # y-axis
-    parts.append(svg_line(margin_left, base_y - chart_height, margin_left, base_y, COLOR_GRAY, 1))
-    parts.append(svg_line(margin_left, base_y, margin_left + chart_width, base_y, COLOR_GRAY, 1))
-    # y-axis ticks at 0, 25, 50, 75, 100
-    for pct in (0, 25, 50, 75, 100):
-        ty = base_y - (pct / 100.0) * chart_height
-        parts.append(svg_line(margin_left - 4, ty, margin_left, ty, COLOR_GRAY, 1))
-        parts.append(svg_text(margin_left - 8, ty + 3, f"{pct}%",
-                              size=9, color=COLOR_GRAY, anchor="end"))
-
-    # bars
-    for i, (label, p) in enumerate(categories):
-        bx = margin_left + gap / 2 + i * (bar_w + gap)
-        bh = p * chart_height
-        # highlight the 3+ generations bar
-        bar_color = COLOR_ACCENT if i == 2 else COLOR_PRIMARY
-        parts.append(svg_rect(bx, base_y - bh, bar_w, bh, bar_color))
-        # value label
-        parts.append(svg_text(bx + bar_w / 2, base_y - bh - 6,
-                              f"{p*100:.1f}%",
-                              size=11, color=bar_color, weight="bold", anchor="middle"))
-        # category label
-        parts.append(svg_text(bx + bar_w / 2, base_y + 18, label,
-                              size=10, color=COLOR_INK, anchor="middle"))
-
-    parts.append(svg_footer())
-    return "".join(parts)
+    return (
+        f"The outbreak was detected at {silent['anchor_confirmed']} laboratory-confirmed cases. From that count, "
+        "the branching-process model puts the number of transmission generations (person-to-person rounds of "
+        f"spread) that had already occurred at a median of {bound(silent['median'])} (50% interval "
+        f"{interval('ci_50')}, 95% interval {interval('ci_95')})."
+    )
 
 
 # ----- Visual 3: corridor watch list -----
@@ -464,6 +438,8 @@ def render_per_zone_snapshot_svg(insp_per_zone_block: dict[str, Any] | None) -> 
             svg_text(20, 40, "No INSP per-zone block in this snapshot; rendering skipped.",
                      size=10, color=COLOR_GRAY)
         ) + svg_footer()
+    from lovs import unassigned_deaths
+
     by_zone = insp_per_zone_block.get("by_lovs_zone", {}) or {}
     width = 720
     row_h = 22
@@ -530,8 +506,8 @@ def render_per_zone_snapshot_svg(insp_per_zone_block: dict[str, Any] | None) -> 
 
     parts.append(svg_text(
         20, height - 8,
-        "Sibling-HZ clusters: spec section 6.9 doctrine. Confirmed deaths trail "
-        "by 1-3 weeks per INRB clinical review queue (spec section 2.3).",
+        "Sibling-HZ clusters: spec section 6.9 doctrine. " + unassigned_deaths.count_sentence(
+            int((insp_per_zone_block.get("unallocated_residual") or {}).get("confirmed_deaths") or 0)),
         size=8, color=COLOR_GRAY,
     ))
     parts.append(svg_footer())
@@ -834,13 +810,6 @@ def render_html(pipeline: dict[str, Any], mode_a_v1: ModeAResult, mode_a_v2: Mod
     )
 
     visibility_caveat = html.escape(visibility["method_caveat"])
-    gen3_p = max(
-        0.0,
-        min(
-            100.0,
-            sum(p for k, p in transmission["generations"].items() if int(k) >= 3) * 100,
-        ),
-    )
     # Display figures are derived from reported_counts so the brief body tracks
     # the data layer and cannot silently go stale on the next dated snapshot.
     # Every current-state figure (the confirmed-deaths band, the primary
@@ -994,6 +963,17 @@ def render_html(pipeline: dict[str, Any], mode_a_v1: ModeAResult, mode_a_v2: Mod
         "assigned to DRC zones."
         if confirmed_uganda
         else ""
+    )
+    from lovs import unassigned_deaths
+
+    zone_block = pipeline.get("insp_per_zone_block") or {}
+    unassigned_state = unassigned_deaths.load(str(zone_block.get("as_of_data_date") or "")[:10])
+    unassigned_deaths_text = html.escape(
+        unassigned_deaths.statement(unassigned_state)
+        if unassigned_state is not None
+        else unassigned_deaths.count_sentence(
+            int((zone_block.get("unallocated_residual") or {}).get("confirmed_deaths") or 0)),
+        quote=False,
     )
     source_zone_count = len(zone_attributed_counts) or len(pipeline.get("affected_zones", []))
     zone_vector_date = (
@@ -1394,15 +1374,14 @@ The brief does not issue a current reporting-completeness percentage or an infer
 <div class="panel">
 <h2><span class="ord">2.</span> Detection occurred after multiple silent transmission rounds</h2>
 <p>
-Posterior probability that at least three transmission generations (person-to-person rounds of spread) had already occurred before the outbreak became visible: <strong>{gen3_p:.1f}%</strong>. With {confirmed_primary} laboratory-confirmed cases in the DRC and Uganda, the branching-process inversion places near-unity mass on three or more silent generations preceding public detection under the current R and under-ascertainment priors. Wamala 2010 and MacNeil 2010 anchor the Bundibugyo-species incubation and interval context, but the numeric bins in this chart are driven by confirmed cases, the interim R prior, and the under-ascertainment prior. The R prior remains an explicitly labeled modeling assumption because a direct Bundibugyo-virus R0 estimate has not been located.
+{detection_depth_sentence(transmission)} It describes the time before detection only; it does not grow as cases accumulate. Wamala 2010 and MacNeil 2010 anchor the Bundibugyo-species incubation and interval context, but the estimate is driven by the confirmed count at detection, the interim R prior, and the under-ascertainment prior. The R prior remains an explicitly labeled modeling assumption because a direct Bundibugyo-virus R0 estimate has not been located.
 </p>
-<div class="visual">{svgs['detection_depth']}</div>
 </div>
 
 <div class="panel">
 <h2><span class="ord">3.</span> Corridor watch list (descriptive, not a ranking, not a forecast)</h2>
 <p>
-The current {corridor_count}-corridor watchlist spans {corridor_lower_min:.1f}-{corridor_lower_max:.1f}% lower bounds and {corridor_upper_min:.1f}-{corridor_upper_max:.1f}% upper bounds at a 30-day horizon. {corridor_lag_sentence} The DRC national count is {confirmed_drc} confirmed cases, and the DRC + Uganda count is {confirmed_primary} confirmed cases; the watchlist keeps both apart from the official per-health-zone source-load vector. Corridor risk now uses {zone_attributed_confirmed} confirmed cases that are officially zone-attributed across {source_zone_count} {source_zone_label}, rather than applying a national or combined count to every source zone. {corridor_residual_sentence} {uganda_scope_sentence} Historical method documentation describes a 1-3 week confirmed-deaths attribution lag; this snapshot does not measure that delay. Per-zone deaths retain their published attribution scope, and unallocated deaths are not assigned to named zones. The remaining clustering is still a limitation signal: no single corridor stands clearly above the others; on historical data the method does not out-rank a simple proximity or caseload baseline (see calibration section).
+The current {corridor_count}-corridor watchlist spans {corridor_lower_min:.1f}-{corridor_lower_max:.1f}% lower bounds and {corridor_upper_min:.1f}-{corridor_upper_max:.1f}% upper bounds at a 30-day horizon. {corridor_lag_sentence} The DRC national count is {confirmed_drc} confirmed cases, and the DRC + Uganda count is {confirmed_primary} confirmed cases; the watchlist keeps both apart from the official per-health-zone source-load vector. Corridor risk now uses {zone_attributed_confirmed} confirmed cases that are officially zone-attributed across {source_zone_count} {source_zone_label}, rather than applying a national or combined count to every source zone. {corridor_residual_sentence} {uganda_scope_sentence} {unassigned_deaths_text} Per-zone deaths retain their published attribution scope. The remaining clustering is still a limitation signal: no single corridor stands clearly above the others; on historical data the method does not out-rank a simple proximity or caseload baseline (see calibration section).
 </p>
 <p style="font-size: 8pt; color: {COLOR_GRAY}; margin-top: 3pt;">
 <strong>Methodology caveat (load-bearing).</strong> The snapshot carries two different count concepts. The DRC national count is {confirmed_drc} confirmed cases as of {snapshot_date} ({confirmed_source_label}); with {confirmed_uganda} confirmed cases in Uganda, the DRC + Uganda count is {confirmed_primary} confirmed cases. The corridor source-load vector is spatially attributed: {source_vector_sentence} The corridor model uses that per-zone vector because it is the newest officially zone-attributed table available in the archive. It does not scale the vector up to the {confirmed_primary} DRC + Uganda count: that count includes Uganda's {confirmed_uganda} country-scoped confirmed cases, which belong to no DRC zone, and the DRC residual against the {confirmed_drc} DRC national count is {unallocated_confirmed} confirmed cases. Separately, the corridor model's gravity parameters (the population, road, healthcare-distance, and conflict exponents and the clamp) are transparent engineering heuristics, not fitted to a mobility dataset: Backer &amp; Wallinga 2016 is the West Africa 2014 validation substrate and supports the broad gravity-type model family, but it does not source-fit the current LOVS constants; the public audit trail records that limitation without exposing internal evidence-chain identifiers.
@@ -1704,7 +1683,6 @@ def main(argv: list[str] | None = None) -> int:
     print("Generating SVG visuals...", flush=True)
     svgs = {
         "visibility_gap": render_visibility_gap_svg(pipeline["visibility"]),
-        "detection_depth": render_detection_depth_svg(pipeline["transmission"]),
         "corridor_risk": render_corridor_risk_svg(pipeline["corridors"]),
         "pre_registration_timeline": render_timeline_svg(pipeline),
         "per_zone_snapshot": render_per_zone_snapshot_svg(

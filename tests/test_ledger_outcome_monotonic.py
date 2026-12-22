@@ -39,6 +39,8 @@ import subprocess
 import sys
 import unittest
 
+from lovs import text_redactions
+
 REPO_ROOT = pathlib.Path(__file__).resolve().parent.parent
 LEDGER_PATH = REPO_ROOT / "data" / "calibration-ledger.json"
 EVIDENCE_PATH = REPO_ROOT / "data" / "calibration-resolution-evidence.json"
@@ -613,7 +615,9 @@ class TestEvidenceFeedIsSupersededNeverEdited(unittest.TestCase):
         if prior_raw is None:
             self.skipTest("origin/main:data/calibration-resolution-evidence.json unreachable")
         working = json.loads(EVIDENCE_PATH.read_text(encoding="utf-8"))
-        self.assertEqual([], feed_edit_problems(json.loads(prior_raw), working))
+        # Removing one person's details is recorded; any other change to an earlier entry is still refused.
+        prior = text_redactions.redacted("data/calibration-resolution-evidence.json", json.loads(prior_raw))
+        self.assertEqual([], feed_edit_problems(prior, working))
 
 
 

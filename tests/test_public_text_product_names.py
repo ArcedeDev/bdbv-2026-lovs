@@ -21,7 +21,6 @@ which is read.
 """
 from __future__ import annotations
 
-import hashlib
 import json
 import pathlib
 import re
@@ -30,6 +29,7 @@ import unittest
 import zipfile
 
 from lovs import public_repo_hygiene
+from lovs import text_redactions
 
 REPO_ROOT = pathlib.Path(__file__).resolve().parent.parent
 ROUNDS_DIR = REPO_ROOT / "data" / "model-tournament" / "rounds"
@@ -114,7 +114,7 @@ def _texts() -> list[tuple[str, str]]:
             rel in bound
             and number is not None
             and number <= _LAST_NAMED_PROMOTION
-            and hashlib.sha256(data).hexdigest() in bound[rel]
+            and any(text_redactions.accepts(rel, digest, data) for digest in bound[rel])
         ):
             continue
         if path.suffix.lower() == ".xlsx":

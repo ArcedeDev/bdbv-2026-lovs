@@ -17,6 +17,7 @@ import sys
 from typing import Any
 
 from lovs import sitrep_promotions
+from lovs import unassigned_deaths
 from lovs.source_ids import source_ids_match
 
 
@@ -380,11 +381,12 @@ ATTRIBUTION_LAG_TIMELINESS_VOCABULARY: tuple[str, ...] = (
     "near_timely",
     "trailing",
 )
-# At least one metric must declare the 1-3 week confirmed_deaths trailing note.
-REQUIRED_ATTRIBUTION_LAG_NARRATIVE_TERMS: tuple[str, ...] = (
-    "1-3 week",
-    "INRB clinical review",
-)
+# Deaths counted in a province but in no health zone were explained as a review
+# queue that clears in 1 to 3 weeks. INSP has printed the same number since
+# SitRep 128 (19 September 2026), so the explanation was wrong. Snapshots published
+# with it keep their text; a later one may not repeat it.
+LAST_DATA_DATE_WITH_REVIEW_DELAY_TEXT = "2026-12-19"
+REVIEW_DELAY_CLAIM_RE = re.compile(r"\b1\s*(?:-|to)\s*3[\s-]weeks?\b|\bclinical review queue\b", re.IGNORECASE)
 
 
 class SnapshotContractError(ValueError):
@@ -710,7 +712,7 @@ def validate_contract(contract: dict[str, Any]) -> None:
         _validate_per_zone_bands(per_zone_bands)
     attribution_lag = contract.get("attribution_lag_disclosure")
     if attribution_lag is not None:
-        _validate_attribution_lag(attribution_lag)
+        _validate_attribution_lag(attribution_lag, contract.get("insp_per_zone_block"))
     # Cross-field: scales that require an INSP block must carry one.
     if (
         data_scale_used in SCALES_REQUIRING_PER_ZONE_BLOCK
@@ -1133,7 +1135,54 @@ def _validate_per_zone_bands(bands: dict[str, Any]) -> None:
             )
 
 
-def _validate_attribution_lag(lag: dict[str, Any]) -> None:
+def _keeps_published_delay_text(text: str, block: dict[str, Any] | None) -> bool:
+    data_date = str((block or {}).get("as_of_data_date") or "")[:10]
+    return bool(
+        data_date
+        and data_date <= LAST_DATA_DATE_WITH_REVIEW_DELAY_TEXT
+        and REVIEW_DELAY_CLAIM_RE.search(text)
+    )
+
+
+def _validate_unassigned_deaths_narrative(narrative: str, block: dict[str, Any] | None) -> None:
+    """The narrative must state how many deaths have no zone, and since when.
+
+    The count is the block's own residual. When the block is a reviewed SitRep,
+    both the count and the date come from the promotions, so the text cannot
+    drift from the editions or be carried into one where the number moved.
+    """
+    label = "attribution_lag_disclosure.narrative"
+    if _keeps_published_delay_text(narrative, block):
+        return
+    if REVIEW_DELAY_CLAIM_RE.search(narrative):
+        raise SnapshotContractError(
+            f"{label} explains deaths without a health zone as a review delay; the number has "
+            "not moved for months, so state the count and since when it is unchanged"
+        )
+    if not isinstance(block, dict):
+        return
+    count = int((block.get("unallocated_residual") or {}).get("confirmed_deaths") or 0)
+    data_date = str(block.get("as_of_data_date") or "")[:10]
+    promotions = sitrep_promotions.load_reviewed_promotions()
+    state = None
+    if any(promotion["source_id"] == block.get("source_id") for promotion in promotions):
+        state = unassigned_deaths.from_promotions(promotions, data_date)
+    if state is None:
+        expected = [f"{count:,} confirmed death", "not assigned to a health zone"] if count else [
+            unassigned_deaths.count_sentence(0)]
+    else:
+        if state.count != count:
+            raise SnapshotContractError(
+                f"insp_per_zone_block has {count} confirmed deaths without a health zone, "
+                f"the reviewed edition of {data_date} has {state.count}"
+            )
+        expected = [unassigned_deaths.statement(state)]
+    for text in expected:
+        if text not in narrative:
+            raise SnapshotContractError(f"{label} must include {text!r}")
+
+
+def _validate_attribution_lag(lag: dict[str, Any], block: dict[str, Any] | None) -> None:
     per_metric = lag.get("per_metric") or []
     metrics_seen: set[str] = set()
     for idx, row in enumerate(per_metric):
@@ -1163,13 +1212,7 @@ def _validate_attribution_lag(lag: dict[str, Any]) -> None:
         raise SnapshotContractError(
             f"attribution_lag_disclosure.per_metric is missing metrics {missing!r}"
         )
-    # The narrative must surface the 1-3 week confirmed_deaths trailing note.
-    narrative = str(lag.get("narrative", "")).lower()
-    for term in REQUIRED_ATTRIBUTION_LAG_NARRATIVE_TERMS:
-        if term.lower() not in narrative:
-            raise SnapshotContractError(
-                f"attribution_lag_disclosure.narrative must include {term!r}"
-            )
+    _validate_unassigned_deaths_narrative(str(lag.get("narrative", "")), block)
 
 
 def _project_insp_per_zone_block(block: Any) -> dict[str, Any]:
@@ -1641,7 +1684,8 @@ def validate_insp_per_zone_narrative(
 
     - The phrase 'INSP per-health-zone' (or 'INRB-UMIE INSP') anchoring the
       source vector.
-    - The phrase '1-3 week' attached to the confirmed-deaths attribution lag.
+    - The number of confirmed deaths without a health zone, when there are any,
+      and no claim that they wait in a review queue.
 
     This complements `_validate_attribution_lag` (which checks the snapshot
     JSON) by enforcing the same disclosure on public prose.
@@ -1655,10 +1699,17 @@ def validate_insp_per_zone_narrative(
             f"{label} carries an INSP per-zone surface in the contract but does "
             f"not anchor it with one of {insp_anchors!r}"
         )
-    if "attribution_lag_disclosure" in contract and "1-3 week" not in lower:
+    block = contract["insp_per_zone_block"]
+    if "attribution_lag_disclosure" not in contract or _keeps_published_delay_text(text, block):
+        return
+    if REVIEW_DELAY_CLAIM_RE.search(text):
         raise SnapshotContractError(
-            f"{label} carries an attribution_lag_disclosure but does not surface "
-            "the '1-3 week' confirmed_deaths trailing note"
+            f"{label} explains deaths without a health zone as a review delay"
+        )
+    count = int((block.get("unallocated_residual") or {}).get("confirmed_deaths") or 0)
+    if count and not any(narrative_fragment_present(text, shown) for shown in (str(count), f"{count:,}")):
+        raise SnapshotContractError(
+            f"{label} does not state the {count} confirmed deaths without a health zone"
         )
 
 

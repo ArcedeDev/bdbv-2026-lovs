@@ -37,10 +37,11 @@ the 13 July edition. SR060's `national` block is the correct half there (8382
 seen, 12430 followed, 67.4%), so the carry-forward sits on the opposite side
 from the SitRep 108 case above.
 
-It is listed rather than repaired because published snapshots are immutable; the
-figure that reached the surface on that day is part of the record. Listing it
-keeps the gate live for every future edition instead of being deleted to get
-green, and leaves the defect visible instead of silently corrected.
+It is listed rather than repaired because frozen forecast rounds bind the file's
+bytes. The printed values are in `data/sitrep_promotion_corrections.json`, which
+`lovs/sitrep_corrections.py` applies when figures are read for a new publication.
+Listing it here keeps the gate live for every future edition instead of being
+deleted to get green, and leaves the defect visible.
 """
 from __future__ import annotations
 

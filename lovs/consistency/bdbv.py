@@ -8,6 +8,7 @@ surveillance prose) into figures the core and judge can test.
 from __future__ import annotations
 
 import itertools
+import math
 import pathlib
 import re
 import unicodedata
@@ -508,3 +509,156 @@ def carried_forward_findings(editions: Mapping[int, Figures], *, section: str, s
             out.append(Finding(LANE, number, scope, f"{section} identical to edition {number - 1}", section,
                                dict(current), None, MISMATCH, None))
     return out
+
+
+# Province tables checked for a row reprinted from an earlier edition, with the
+# counts that move from day to day. Rates, bed counts and report completeness
+# are left out: they are stable by nature and would match by chance.
+REPEAT_TABLES: dict[str, tuple[str, tuple[str, ...]]] = {
+    "alerts_by_province": ("alerts", (
+        "alerts_live", "alerts_deceased", "alerts_reported", "validated_living", "validated_deaths",
+        "invalidated_living", "invalidated_deaths", "suspects_investigated", "suspects_transferred",
+        "alerts_new", "alerts_report_j_minus_1", "alerts_investigated", "alerts_validated_living",
+        "alerts_validated_deaths", "suspected_cases_day")),
+    "contacts_by_province": ("contacts", ("contacts_under_follow_up", "contacts_seen_24h", "contacts_seen")),
+    "care_capacity_by_province": ("care census", (
+        "patients", "confirmed_patients", "suspect_patients", "meals_received", "meals_expected")),
+    "patient_movement_by_province": ("patient movement", (
+        "admissions_24h", "admissions_confirmed_24h", "admissions_suspect_24h", "total_exits_24h",
+        "recovered_24h", "deaths_24h", "non_cases_discharged_24h", "patients_in_bed_j_minus_1",
+        "patients_in_isolation_end_day")),
+    "poe_poc_by_province": ("control points", (
+        "travelers_passed", "reporting_complete", "alerts_notified", "bodies_intercepted")),
+    "poe_poc_narrative_by_province": ("control points", (
+        "travelers_passed", "reporting_complete", "alerts_notified", "bodies_intercepted")),
+}
+# Sum of log10 of the distinct non-zero counts that match: 4.0 is, for example,
+# 112 and 109. Below it, small quiet rows match by chance.
+REPEAT_MIN_INFORMATION = 4.0
+# With this many comparable counts, one may differ (SR194 Tshopo differs from
+# SR188 only in the transfers).
+REPEAT_ONE_MAY_DIFFER_FROM = 6
+# One national traveller count of six digits is enough on its own.
+REPEAT_MIN_TRAVELLERS = 100_000
+
+
+def _count(value: Any) -> int | float | None:
+    return value if isinstance(value, (int, float)) and not isinstance(value, bool) else None
+
+
+def _repeat_rows(payload: Mapping[str, Any]) -> dict[tuple[str, str], Mapping[str, Any]]:
+    """Province rows of the checked tables, by (table, province)."""
+    operational = (payload.get("figures") or {}).get("operational_tables") or {}
+    out: dict[tuple[str, str], Mapping[str, Any]] = {}
+    for table in REPEAT_TABLES:
+        rows = operational.get(table)
+        for row in rows if isinstance(rows, list) else []:
+            if isinstance(row, dict) and row.get("province"):
+                out[(table, canonical_province(row["province"]))] = row
+    national = operational.get("poe_poc_national")
+    if isinstance(national, dict):
+        out[("poe_poc_national", "national")] = national
+    return out
+
+
+def _counts(table: str, row: Mapping[str, Any], *, printed: bool) -> dict[str, int | float]:
+    """The row's counts; with ``printed``, a withheld one is read from its printed_ field."""
+    keys = ("travelers_passed",) if table == "poe_poc_national" else REPEAT_TABLES[table][1]
+    out = {}
+    for key in keys:
+        value = _count(row.get(key))
+        if value is None and printed:
+            value = _count(row.get(f"printed_{key}"))
+        if value is not None:
+            # Editions store the contacts seen under two names.
+            out["contacts_seen" if key == "contacts_seen_24h" else key] = value
+    return out
+
+
+def _repeats(table: str, current: Mapping[str, int | float], earlier: Mapping[str, int | float]) -> bool:
+    shared = [key for key in current if key in earlier]
+    differing = [key for key in shared if current[key] != earlier[key]]
+    matching = {current[key] for key in shared if current[key] and current[key] == earlier[key]}
+    if table == "poe_poc_national":
+        return any(value >= REPEAT_MIN_TRAVELLERS for value in matching)
+    if len(differing) > (1 if len(shared) >= REPEAT_ONE_MAY_DIFFER_FROM else 0):
+        return False
+    return len(matching) >= 2 and sum(math.log10(value) for value in matching) >= REPEAT_MIN_INFORMATION
+
+
+_NAMED_EDITIONS = re.compile(r"\b(?:SR|SitRep) ?(\d+)(?:(?: to |-)(?:SR|SitRep)? ?(\d+))?")
+_SAYS_REPEATED = re.compile(r"repeat|identical|same|unchanged|carried", re.IGNORECASE)
+
+
+def _names_edition(text: str, editions: Iterable[int]) -> bool:
+    """The text names one of the editions, alone or inside a printed range."""
+    spans = [(int(m[1]), int(m[2] or m[1])) for m in _NAMED_EDITIONS.finditer(text)]
+    return any(first <= edition <= last for edition in editions for first, last in spans)
+
+
+def _repeat_answer(payload: Mapping[str, Any], table: str, province: str, row: Mapping[str, Any],
+                   editions: list[int], corrections: Iterable[Mapping[str, Any]]) -> str | None:
+    """The reviewed text that answers a repeat, or None.
+
+    The row's own note answers it by naming an edition repeated. A longer note
+    (the table total's, or a preserved conflict) must also name the province and
+    say so in one sentence: those lines name editions for many other reasons.
+    A withheld reason that names no such edition is about another cell.
+    """
+    for value in row.values():
+        if isinstance(value, str) and _names_edition(value, editions):
+            return value
+    figures = payload.get("figures") or {}
+    total = (figures.get("operational_tables") or {}).get(table.replace("_by_province", "_total")) or {}
+    notes = [value for value in total.values() if isinstance(value, str)] if isinstance(total, dict) else []
+    for note in notes + [line for line in figures.get("preserved_conflicts") or [] if isinstance(line, str)]:
+        for sentence in re.split(r"[.;] ", note):
+            if (province.lower() in sentence.lower() and _SAYS_REPEATED.search(sentence)
+                    and _names_edition(sentence, editions)):
+                return note
+    selector = f".{table}." if table == "poe_poc_national" else f".{table}[province={row.get('province')}]."
+    for entry in corrections:
+        if (entry["sitrep"] == payload["sitrep_number"] and selector in entry["path"]
+                and entry.get("repeats_sitrep") in editions):
+            return str(entry["reason"])
+    return None
+
+
+def repeated_row_findings(promotions: Iterable[Mapping[str, Any]],
+                          corrections: Iterable[Mapping[str, Any]] = ()) -> list[Finding]:
+    """Province rows whose day counts an earlier edition, however old, already printed.
+
+    A match is a question for the reviewer: withhold the row, or say in its note
+    which edition it repeats. It never blanks a value by itself. A 100% follow-up row
+    holds one number twice and an all-zero row holds none, so neither matches.
+    """
+    corrections = list(corrections)
+    ordered = sorted(promotions, key=lambda payload: int(payload["sitrep_number"]))
+    history: dict[tuple[str, str], list[tuple[int, dict[str, int | float]]]] = {}
+    out = []
+    for payload in ordered:
+        number = int(payload["sitrep_number"])
+        rows = _repeat_rows(payload)
+        for (table, province), row in rows.items():
+            current = _counts(table, row, printed=False)
+            editions = [n for n, earlier in reversed(history.get((table, province), []))
+                        if _repeats(table, current, earlier)]
+            if editions:
+                label = "control points" if table == "poe_poc_national" else REPEAT_TABLES[table][0]
+                out.append(Finding(
+                    LANE, number, province, f"{label} row repeats edition {editions[0]}", table, current, None,
+                    MISMATCH, _repeat_answer(payload, table, province, row, editions, corrections)))
+        for key, row in rows.items():
+            history.setdefault(key, []).append((number, _counts(key[0], row, printed=True)))
+    return out
+
+
+def unanswered_repeats(findings: Iterable[Finding], edition: int) -> list[Finding]:
+    """Repeated rows of one edition that no reviewed note answers."""
+    tables = {*REPEAT_TABLES, "poe_poc_national"}
+    return [f for f in findings if f.edition == edition and f.section in tables and f.unexplained]
+
+
+def repeat_message(finding: Finding) -> str:
+    return (f"SR{finding.edition} {finding.scope} {finding.relation} ({finding.section}); "
+            f"withhold it, or name that edition in the row's note")

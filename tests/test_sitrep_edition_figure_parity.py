@@ -48,7 +48,9 @@ Between the manifest entry and the promotion:
 
 Disagreements the source itself prints, and older ones not yet reviewed, are
 listed per edition and check in `KNOWN_EDITION_DISAGREEMENTS` rather than
-skipped; a second test fails as soon as a listed check starts passing.
+skipped; a second test fails as soon as a listed check starts passing. The checks
+read the stored bytes: `data/sitrep_promotion_corrections.json` holds the values
+that replace them, and `tests/test_sitrep_corrections.py` checks that those close.
 """
 from __future__ import annotations
 
@@ -83,9 +85,8 @@ CHECKS = (
 KNOWN_EDITION_DISAGREEMENTS: dict[int, dict[str, str]] = {
     55: {"alert_rows": "rows sum to 900 alerts and 607 investigated against the printed 898 and 605; not reviewed here"},
     60: {
-        "contact_rows": "contact rows and byProvince disagree for Ituri and Nord-Kivu; not reviewed here",
-        "national_block": "national contacts 8382 seen of 12430 against the 10156 of 12370 contact totals; not reviewed here",
-        "manifest_mirror": "the manifest entry carries SR59's national block and conflict list",
+        "contact_rows": "our transcription: the contact rows are SR59's; the printed ones are in the corrections file, bytes bound by frozen rounds",
+        "national_block": "our transcription: the contact totals are SR59's 10156 of 12370, printed 8382 of 12430; corrected in the corrections file, bytes bound by frozen rounds",
     },
     64: {"manifest_mirror": "manifest suspectsInIsolation 460 against 470 and an older conflict list; not reviewed here"},
     58: {"manifest_mirror": "the manifest entry carries an older conflict list; not reviewed here"},
@@ -95,11 +96,12 @@ KNOWN_EDITION_DISAGREEMENTS: dict[int, dict[str, str]] = {
         "province_table_totals": "printed: the province column sums to 4567 against the national 4566",
         "alert_rows": "printed: validated rows sum to 325 against the 324 the edition prints",
     },
-    117: {"province_table_totals": "printed: province rows sum to 84 new confirmations against the national 86"},
+    117: {"province_table_totals": "our transcription: Tshopo stored as 0 new confirmations, printed 2, so the rows sum to 84 against the national 86; corrected in the corrections file, bytes bound by frozen rounds"},
     159: {"alert_rows": "printed: the seven province rows sum to 3795 alerts against the 3856 total, and the printed shares use 3795"},
     181: {"alert_rows": "printed: validated rows sum to 524 (365 living, 159 deaths) against the 525 the edition prints (365 living, 160 deaths)"},
     212: {"alert_rows": "reviewed: the Sud-Ubangi row repeats SR210's and is withheld (3 validated suspects), so the rows sum to 444 validated against the printed 447 national total, which is kept as printed"},
     217: {"alert_rows": "reviewed: the Bas-Uele row's living cells repeat SR216's and are withheld (5 validated living suspects), so the rows sum to 454 validated against the printed 459 national total, which is kept as printed"},
+    219: {"alert_rows": "reviewed: the Sud-Ubangi row repeats SR210's and is withheld (3 validated suspects), so the rows sum to 444 validated against the printed 447 national total, which is kept as printed"},
 }
 
 MIRRORED_PATHS = (("province_operational", "national"), ("province_table",), ("preserved_conflicts",))

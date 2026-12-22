@@ -35,6 +35,7 @@ import pathlib
 from datetime import date
 from typing import Any
 
+from lovs import unassigned_deaths
 from lovs.insp_per_zone_loader import (
     INSPLoaderError,
     INSPPerZoneSnapshot,
@@ -135,9 +136,8 @@ def _national_fallback() -> dict[str, Any]:
             ],
             "narrative": (
                 "Snapshot has no per-zone INSP surface this cycle; counts "
-                "are at the national rollup only. Confirmed deaths still "
-                "trail by 1-3 weeks while the INRB clinical review queue "
-                "catches up."
+                "are at the national rollup only, and no confirmed death "
+                "is assigned to a health zone."
             ),
         },
         "surveillance_zones": None,
@@ -269,13 +269,15 @@ def _build_attribution_lag(snap: INSPPerZoneSnapshot) -> dict[str, Any]:
                 "share_attributed_to_zones": round(share, 4),
             }
         )
+    deaths_without_zone = max(0, int(snap.national.get("confirmed_deaths")) - sum(
+        int(zone.get("confirmed_deaths")) for zone in snap.by_lovs_zone.values()))
     return {
         "per_metric": per_metric,
-        "narrative": (
-            "Confirmed deaths trail the national rollup by 1-3 weeks while "
-            "the INRB clinical review queue catches up; confirmed case "
-            "attribution is near-timely."
-        ),
+        "narrative": " ".join([
+            unassigned_deaths.count_sentence(deaths_without_zone),
+            *([unassigned_deaths.effect_sentence()] if deaths_without_zone else []),
+            "Confirmed case attribution is near-timely.",
+        ]),
     }
 
 

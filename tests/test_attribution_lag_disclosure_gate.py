@@ -54,7 +54,7 @@ def _good_lag() -> dict:
             {"metric": "confirmed_deaths", "timeliness": "trailing", "share_attributed_to_zones": 0.29},
             {"metric": "suspected_deaths", "timeliness": "timely", "share_attributed_to_zones": 1.0},
         ],
-        "narrative": "Confirmed deaths trail by 1-3 weeks while the INRB clinical review queue catches up.",
+        "narrative": "12 confirmed deaths are not assigned to a health zone.",
     }
 
 
