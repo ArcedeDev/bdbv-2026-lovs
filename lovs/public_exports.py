@@ -2038,11 +2038,13 @@ CHANGELOG_MD = """# Changelog
   `timeline.csv` and `reported_counts.csv`, daily cases and deaths, contacts, alerts,
   laboratory and province operational figures stopped at SitRep 117 (8 September). For every
   reviewed SitRep they now come from the reviewed edition with its corrections applied; other
-  figures still come from the source manifest. `timeline.csv` goes from 8,817 to 14,135 rows,
-  and 41 values change:
+  figures still come from the source manifest. `timeline.csv` goes from 8,817 to 14,126 rows,
+  and 44 values change:
   - SitReps 51 and 52: new confirmed deaths are 14 and 15, not 6 and 8.
   - SitRep 60: laboratory, alert, contact, isolation and control-point figures are that
-    edition's own, not SitRep 59's (for example, 8,382 of 12,430 contacts seen, 67.4%).
+    edition's own, not SitRep 59's (for example, 8,382 of 12,430 contacts seen, 67.4%). The
+    source manifest's entry is corrected in the same way. Nine patient-movement counts that
+    belonged to SitRep 59 are removed.
   - SitRep 89: 118 positive samples, not 139. SitReps 112 and 113: travellers 255,169 and
     267,016, not 252,527.
   - Contacts seen is one series, `operational_tables_contacts_total_contacts_seen_24h`. It was

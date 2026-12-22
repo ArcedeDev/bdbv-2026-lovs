@@ -87,7 +87,6 @@ KNOWN_EDITION_DISAGREEMENTS: dict[int, dict[str, str]] = {
     60: {
         "contact_rows": "our transcription: the contact rows are SR59's; the printed ones are in the corrections file, bytes bound by frozen rounds",
         "national_block": "our transcription: the contact totals are SR59's 10156 of 12370, printed 8382 of 12430; corrected in the corrections file, bytes bound by frozen rounds",
-        "manifest_mirror": "the manifest entry carries SR59's national block and conflict list",
     },
     64: {"manifest_mirror": "manifest suspectsInIsolation 460 against 470 and an older conflict list; not reviewed here"},
     58: {"manifest_mirror": "the manifest entry carries an older conflict list; not reviewed here"},

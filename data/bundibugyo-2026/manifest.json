@@ -25569,51 +25569,52 @@
         },
         "lab_indicators_24h": {
           "nord_kivu_lab_reported": true,
-          "note": "National aggregate: Ituri 203 analyzed / 27 positive (13.3%); Nord-Kivu 99 analyzed / 6 positive (6.1%); Sud-Kivu 8 collected and under analysis (excluded from positivity). Positivity uses 33 positives over 302 analyzed samples.",
-          "positivity_percent": 10.9,
-          "samples_analyzed": 302,
-          "samples_collected": 310,
-          "samples_positive": 33
+          "note": "National aggregate: Ituri 229 analyzed / 42 positive (18.3%); Nord-Kivu 99 analyzed / 5 positive (5.1% computed; INSP prints 6.5%); Sud-Kivu 4 collected and under analysis (excluded from positivity). Positivity uses 47 positives over 328 analyzed samples.",
+          "positivity_percent": 14.3,
+          "samples_analyzed": 328,
+          "samples_collected": 332,
+          "samples_positive": 47
         },
         "laboratory_status": [
           {
-            "positivity_percent": 13.3,
             "province": "Ituri",
-            "samples_analyzed": 203,
-            "samples_collected": 203,
-            "samples_positive": 27
+            "samples_analyzed": 229,
+            "samples_collected": 229,
+            "samples_positive": 42,
+            "positivity_percent": 18.3
           },
           {
-            "positivity_percent": 6.1,
             "province": "Nord-Kivu",
             "samples_analyzed": 99,
             "samples_collected": 99,
-            "samples_positive": 6
+            "samples_positive": 5,
+            "positivity_percent": 5.1
           },
           {
-            "positivity_percent": 0,
             "province": "Sud-Kivu",
             "samples_analyzed": 0,
-            "samples_collected": 8,
-            "samples_positive": 0
+            "samples_collected": 4,
+            "samples_positive": 0,
+            "positivity_percent": 0.0
           }
         ],
         "model_use": "reviewed_sitrep_promotion_json; primary DRC authority count source for SitRep 60; country-scope composition uses separately cited Uganda dashboard anchor.",
         "narrative": {
           "care_continuity": [
-            "SitRep59 Tableau 5: 736 in isolation at end of day (246 confirmed / 490 suspected) at 88.3% global bed occupancy; Nord-Kivu 117.2% saturation, Ituri 82.1%, Sud-Kivu occupancy not reported this cut. Exits over 24h (108 total): 18 deaths, 65 non-cases, 15 recoveries, 9 escapes, 1 HGR transfer; 121 admissions. J-1 bed count 727.",
-            "Recovered advanced to 333 DRC cumulative (+15: Ituri 13, Nord-Kivu 2 at CTE Beni). The provincial-summed recovered (Ituri 317 + Nord-Kivu 27 = 344) is under national consolidation."
+            "SitRep60 Tableau 6: 753 in isolation at end of day (246 confirmed / 507 suspected) at 87.4% global bed occupancy; Nord-Kivu 120.6% saturation, Ituri 82.7%, Sud-Kivu 60.0%, Haut-Uele 100.0%. Exits over 24h (92 total): 18 deaths, 50 non-cases, 15 recoveries, 9 escapes, 0 HGR transfer; 103 admissions. J-1 bed count 742.",
+            "Recovered advanced to 366 DRC cumulative (+11 Ituri: Ituri 328, Nord-Kivu 38). Country-scope recovered 377 (+11 Uganda anchor)."
           ],
           "highlights": [
-            "31 new confirmed cases (Ituri 27, Nord-Kivu 4) and 10 deaths notified were reported for 2026-07-12; the 7 community deaths were all in Ituri (Bunia 3, Lita 2, Rwampara 1, Fataki 1) and the 3 Nord-Kivu deaths in Katwa (2) and Butembo (1). Confirmed cases rose to 1963 and deaths to 718; the global CFR is 36.6%.",
-            "No new health zone was notified on 12 July; the outbreak holds at 42 health zones across five provinces. Wamba (Haut-Uele) was revised to 7 confirmed / 7 deaths, all originating from Nia-Nia (Ituri); Tshopo/Kisangani holds 4 confirmed / 2 deaths (Makiso-Kisangani, Mangobo, Lubunga), all imported from the Nia-Nia/PK51 epicentre.",
-            "National isolation occupancy is 88.3% (736 patients: 246 confirmed, 490 suspected); Nord-Kivu remains saturated at 117.2% and Ituri at 82.1%. 15 patients were declared recovered (Ituri 13, Nord-Kivu 2), and 3 additional EDS teams were deployed to Nizi (6 total) against community mortality.",
-            "Ituri concentrates 27 of 31 new cases and all community deaths, at 1772 confirmed / 608 deaths (CFR 34.3%, ~90.5% of cases). Bunia (503), Rwampara (384), Mongbwalu (329), Nizi (110) and Nyankunde (97) remain the most affected; Mongbwalu shows the highest severity at 52.0%.",
-            "Nord-Kivu totals 177 confirmed / 100 deaths (CFR 56.5%), carried by Katwa (66.2%), Beni (66.7%) and Butembo (45.5%); the province retains a laboratory backlog and delayed diagnosis at 6.1% positivity.",
-            "Sud-Kivu has passed 47 consecutive days without a new confirmed case (last case 2026-05-26), holding in the residual-surveillance phase toward a provincial end-of-outbreak declaration; 17 patients remain in isolation."
+            "54 new confirmed cases (Ituri 42, Nord-Kivu 5, Haut-Uele 7) and 28 new deaths (Ituri 18, Nord-Kivu 4, Haut-Uele 6); DRC cumulative 2011 confirmed / 754 deaths (CFR 37.5%).",
+            "Haut-Uele expands to four affected health zones (Wamba, Pawa, Boma Mangbetu, Isiro); its 14 confirmed cases trace to Nia-Nia (Ituri) importations. Ituri remains the epicentre (1808 cases, 89.9% of the national burden).",
+            "Sud-Kivu passes 48 consecutive days with no new confirmed case (residual-surveillance toward end-of-outbreak declaration)."
           ]
         },
-        "new_affected_health_zones": [],
+        "new_affected_health_zones": [
+          "Pawa",
+          "Isiro",
+          "Boma Mangbetu"
+        ],
         "new_confirmed_24h": 54,
         "new_confirmed_deaths_24h": 28,
         "not_published_fields": [
@@ -25626,50 +25627,50 @@
         "operational_tables": {
           "alerts_by_province": [
             {
-              "alerts_investigated": 374,
-              "alerts_reported": 425,
-              "alerts_validated_deaths": 56,
-              "alerts_validated_living": 118,
-              "investigation_rate_pct": 88,
               "province": "Ituri",
+              "alerts_reported": 425,
+              "alerts_investigated": 348,
+              "investigation_rate_pct": 81.9,
+              "alerts_validated_living": 118,
+              "alerts_validated_deaths": 56,
               "suspected_cases_day": 174
             },
             {
-              "alerts_investigated": 665,
-              "alerts_reported": 694,
-              "alerts_validated_deaths": 39,
-              "alerts_validated_living": 23,
-              "investigation_rate_pct": 95.8,
               "province": "Nord-Kivu",
+              "alerts_reported": 694,
+              "alerts_investigated": 665,
+              "investigation_rate_pct": 95.8,
+              "alerts_validated_living": 23,
+              "alerts_validated_deaths": 39,
               "suspected_cases_day": 62
             },
             {
-              "alerts_investigated": 4,
-              "alerts_reported": 5,
-              "alerts_validated_deaths": 0,
-              "alerts_validated_living": 4,
-              "investigation_rate_pct": 80,
               "province": "Sud-Kivu",
+              "alerts_reported": 5,
+              "alerts_investigated": 5,
+              "investigation_rate_pct": 100.0,
+              "alerts_validated_living": 4,
+              "alerts_validated_deaths": 0,
               "suspected_cases_day": 4
             },
             {
-              "alerts_investigated": 31,
-              "alerts_reported": 32,
-              "alerts_validated_deaths": 17,
-              "alerts_validated_living": 11,
-              "investigation_rate_pct": 96.9,
               "province": "Haut-Uele",
+              "alerts_reported": 32,
+              "alerts_investigated": 31,
+              "investigation_rate_pct": 96.9,
+              "alerts_validated_living": 11,
+              "alerts_validated_deaths": 17,
               "suspected_cases_day": 28
             }
           ],
           "alerts_total": {
-            "alerts_investigated": 1074,
             "alerts_reported": 1156,
-            "alerts_validated_deaths": 112,
+            "alerts_investigated": 1049,
+            "investigation_rate_pct": 90.5,
             "alerts_validated_living": 156,
-            "data_gap_note": "Tableau 3 (12 July): 46 carried (J-1) + 1110 new = 1156 alerts of the day across the four active provinces. Investigated 92.9% (Ituri 88.0%, Nord-Kivu 95.8%, Sud-Kivu 80.0%, Haut-Uele 96.9%). Validated suspects 268 = 156 living + 112 community deaths under investigation. Nord-Kivu concentrates 60.0% of alerts (694).",
-            "investigation_rate_pct": 92.9,
-            "suspected_cases_day": 268
+            "alerts_validated_deaths": 112,
+            "suspected_cases_day": 268,
+            "data_gap_note": "Tableau 3 (Nord-Kivu at 13/07; others reported from 12/07): 46 carried (J-1) + 1110 new = 1156 alerts of the day across the four active provinces. Investigated 90.5% (Ituri 81.9%, Nord-Kivu 95.8%, Sud-Kivu 100.0%, Haut-Uele 96.9%). Validated suspects 268 = 156 living + 112 community deaths under investigation. Nord-Kivu concentrates 60.0% of alerts (694)."
           },
           "challenges": [
             {
@@ -25678,12 +25679,12 @@
               "topic": "reticence_post_mortem"
             },
             {
-              "finding": "Insufficient CTE/CT capacity with Nord-Kivu saturation at 117.2%; national isolation occupancy is 88.3% (736 patients), raising nosocomial-transmission risk.",
+              "finding": "Insufficient CTE/CT capacity with Nord-Kivu saturation at 120.6%; national isolation occupancy is 87.4% (753 patients), raising nosocomial-transmission risk.",
               "response": "Accelerate CTE expansion, deploy temporary structures, and open additional transit centres.",
               "topic": "case_load_and_capacity"
             },
             {
-              "finding": "Contact follow-up is under target (81.5% vs 95%) and heterogeneous (Nyankunde 28.9%, Nia-Nia 36.2%), leaving transmission chains uninterrupted.",
+              "finding": "Contact follow-up is under target (67.4% vs 95%) and heterogeneous (Haut-Uele 55.5%, Ituri 62.0%), leaving transmission chains uninterrupted.",
               "response": "Train, deploy, and motivate community relays (RECO) with reinforced supervision.",
               "topic": "contact_followup_gap"
             },
@@ -25718,7 +25719,7 @@
               "topic": "insecurity_access"
             },
             {
-              "finding": "High population mobility and urban extension toward Tshopo/Kisangani raise the risk of urban, riverine, and cross-border diffusion; 144094 travelers passed through PoE/PoC this cycle.",
+              "finding": "High population mobility and urban extension toward Tshopo/Kisangani and now Haut-Uele raise the risk of urban, riverine, and cross-border diffusion; 154481 travelers passed through PoE/PoC this cycle.",
               "response": "Reinforce PoE/PoC surveillance and cross-border/inter-provincial coordination.",
               "topic": "population_mobility"
             },
@@ -25735,60 +25736,57 @@
           ],
           "contacts_by_province": [
             {
-              "contacts_seen_24h": 7830,
-              "contacts_under_follow_up": 9866,
-              "followup_rate_pct": 79.4,
+              "contacts_seen_24h": 6206,
+              "contacts_under_follow_up": 10011,
+              "followup_rate_pct": 62.0,
               "province": "Ituri"
             },
             {
-              "contacts_seen_24h": 2152,
-              "contacts_under_follow_up": 2377,
-              "followup_rate_pct": 90.5,
+              "contacts_seen_24h": 2108,
+              "contacts_under_follow_up": 2279,
+              "followup_rate_pct": 92.0,
               "province": "Nord-Kivu"
             },
             {
               "contacts_seen_24h": 0,
               "contacts_under_follow_up": 0,
-              "followup_rate_pct": 0,
+              "followup_rate_pct": 0.0,
               "province": "Sud-Kivu"
+            },
+            {
+              "province": "Haut-Uele",
+              "contacts_under_follow_up": 140,
+              "contacts_seen_24h": 68,
+              "followup_rate_pct": 55.5
             }
           ],
           "contacts_total": {
-            "contacts_seen_24h": 10156,
-            "contacts_under_follow_up": 12370,
-            "data_gap_note": "Tableau 4 (12 July): 12370 under follow-up, 10156 seen, 82.1%. Ituri 79.4% (9866/7830), Nord-Kivu 90.5% (2377/2152). New contacts listed: Ituri 405, Nord-Kivu 164; 8 became suspect in Ituri (12 in Nord-Kivu); 364 completed 21-day follow-up. Sud-Kivu narrative reports 226 contacts under follow-up (2 became positive), not included in the Tableau-4 total. The cover KPI shows 81.5% aggregate; the internally consistent Tableau-4 total 82.1% is promoted. 0 of 27 new Ituri confirmed were previously-listed contacts.",
-            "followup_rate_pct": 82.1
+            "contacts_seen_24h": 8382,
+            "contacts_under_follow_up": 12430,
+            "data_gap_note": "Table 4 (13 July): 12,430 contacts under follow-up, 8,382 seen, 67.4%. Seven health zones of Ituri did not send a follow-up report that day.",
+            "followup_rate_pct": 67.4
           },
           "new_contacts_listed": [],
           "patient_movement_total": {
-            "admissions_24h": 121,
+            "admissions_24h": 103,
             "confirmed_in_isolation": 246,
-            "data_gap_note": "SitRep59 Tableau 5 end-of-day census 736 at 88.3% occupancy (Ituri 549 @82.1%, Nord-Kivu 170 @117.2%, Sud-Kivu 17 occupancy n.d.). The dont-rows (246 confirmed + 490 suspected) sum exactly to the 736 census this cycle. J-1 bed count 727. Exits (108 total): 18 deaths, 65 non-cases, 15 recoveries, 9 escapes, 1 HGR transfer; 121 admissions (Ituri 85, Nord-Kivu 12, Sud-Kivu 24). Two suspected cases left Ituri isolation before their result.",
-            "deaths_suspect_or_confirmed_24h": 18,
-            "escaped_suspect_or_confirmed_24h": 9,
-            "non_cases_24h": 65,
-            "non_cases_or_recovered_24h": 80,
-            "occupancy_percent": 88.3,
-            "patients_in_bed_j_minus_1": 727,
-            "patients_in_isolation_end_day": 736,
-            "recovered_24h": 15,
-            "suspects_in_isolation": 490,
-            "total_exits_24h": 108,
-            "transferred_to_hgr_24h": 1
+            "occupancy_percent": 87.4,
+            "patients_in_bed_j_minus_1": 742,
+            "data_gap_note": "SitRep60 Tableau 6 end-of-day census 753 at 87.4% occupancy (Ituri 553 @82.7%, Nord-Kivu 170 @120.6%, Sud-Kivu 27 @60.0%, Haut-Uele 3 @100.0%). Exits over 24h (92 total): 18 deaths, 50 non-cases, 15 recoveries, 9 escapes, 0 HGR transfer; 103 admissions. J-1 bed count 742."
           },
           "poe_poc_ituri": {
             "activated_poc_denominator": 57,
             "activated_poc_numerator": 57,
-            "activated_poc_percent": 100,
-            "alerts_notified": 5,
-            "alerts_transferred_to_ct_cte_or_eds": 2,
-            "alerts_validated": 2,
+            "activated_poc_percent": 100.0,
+            "alerts_notified": 6,
+            "alerts_transferred_to_ct_cte_or_eds": 5,
+            "alerts_validated": 5,
             "contacts_intercepted_today": 0,
-            "handwashed_percent": 93,
-            "results_within_24h_percent": 0,
-            "sensitized_percent": 98.2,
-            "travelers_passed": 90389,
-            "travelers_screened_percent": 93.9
+            "handwashed_percent": 93.0,
+            "results_within_24h_percent": null,
+            "sensitized_percent": 98.3,
+            "travelers_passed": 94294,
+            "travelers_screened_percent": 94.0
           },
           "priorities": [
             {
@@ -25815,65 +25813,77 @@
         },
         "patients_en_isolement_hospitalisation": 753,
         "preserved_conflicts": [
-          "SitRep59 national headline is DRC-only (1963 confirmed / 718 confirmed deaths across five provinces); the country-scope snapshot adds the Uganda component (20/2/11) separately -> 1983 confirmed / 720 deaths / 344 recovered.",
-          "Confirmed-death total conflict: the SR59 cover KPI card displays 719 deaths, but the CFR footnote computes 718/1963 = 36.6%, the page-1 narrative states 718, and the Table-1 province total is 718. The internally consistent 718 is promoted and the 719 cover KPI is flagged inconsistent.",
-          "Tshopo deaths conflict: SR59 Table-1 prints Tshopo 4/3 (and the cover KPI totals 719), while the page-1 narrative states Tshopo 4 cases / 2 deaths and the CFR footnote uses 718/1963. The named Tshopo health-zone rows (Makiso-Kisangani 2 + Mangobo 0 + Lubunga 0) sum to 2 deaths; promoting Tshopo = 2 keeps the national total internally consistent at 718.",
-          "Per-zone distribution lag: SR59 Table 2 carries Ituri's per-health-zone cumulative at the last consolidated distribution (10 July), while the Ituri province total (1772/608) is the 12 July cumulative. The named Ituri zone rows sum to 1689 confirmed / 578 deaths, so beyond the 17 explicitly unventilated cases a 66-confirmed / 30-death accumulated-since-distribution + DHIS2 reclassification residual is carried as unallocated (not smeared across zones per the source-load policy). Nord-Kivu shows a smaller 4-case lag (province 177 vs named 173). Several zone markers (Bunia 507->503, Nizi 121->110) legitimately decrease vs SR58 as the source reverted to the 10 July consolidated distribution.",
-          "Recovered instability: the SR59 cover cumulative is 333 (= 318 + 15 recoveries: Ituri 13, Nord-Kivu 2), while the provincial-summed recovered is Ituri 317 + Nord-Kivu 27 = 344, with national consolidation in progress. The cover cumulative 333 (DRC) / 344 (country-scope, +11 Uganda) is promoted; the provincial 344 is preserved as the unstable alternative.",
-          "Contact follow-up conflict: the SR59 cover shows 81.5% aggregate while Tableau 4 totals 82.1% (10156/12370; Ituri 79.4%, Nord-Kivu 90.5%). The internally consistent Tableau-4 total 82.1% is promoted.",
-          "Sud-Kivu has passed 47 consecutive days with no new confirmed case (last case 2026-05-26), in the residual-surveillance phase toward a provincial end-of-outbreak declaration."
+          "SitRep60 national headline is DRC-only (2011 confirmed / 754 confirmed deaths across five provinces); the country-scope snapshot adds the Uganda component (20/2/11) separately -> 2031 confirmed / 756 deaths / 377 recovered.",
+          "Affected-zone count conflict: the SR60 cover header still labels 'Zones de Sante touchees (42)', while Table 1, the epidemiological-highlights note, and the province rows all support 45/140 (Ituri 26, Nord-Kivu 11, Tshopo 3, Haut-Uele 4, Sud-Kivu 1 residual). The internally consistent 45 is promoted.",
+          "Sud-Kivu Table-2 day-column artifact: Table 2 prints 47 new cases / 22 deaths on the Sud-Kivu summary row, but Table 1, the province total, and the narrative all state Sud-Kivu 0 new (48 days without a new confirmed case) with the cumulative holding at 3/1. The 47/22 is a mis-aligned day-total artifact (it matches the national 24h new-case counts), not Sud-Kivu activity; Sud-Kivu is promoted at 3/1 with 0 new.",
+          "Haut-Uele reconciliation: the province rises to 14 confirmed / 13 deaths across four zones (Wamba 8/8, Pawa 3/3, Boma Mangbetu 2/1, Isiro 1/1). The 7 first cases (including the province index) were reclassified as importations from Nia-Nia (Ituri), and 7 new cases were registered on 13 July; correspondingly Nia-Nia confirmed deaths fall 13 -> 7. The three newly-listed zones (Pawa, Isiro, Boma Mangbetu) are geolocated to their distinct GRID3 v8.0 health-zone polygons and mapped as separate display zones (not collapsed).",
+          "Nord-Kivu laboratory positivity: INSP prints 6.5% while the reported counts (5 positives over 99 analyzed) compute to 5.1%. The arithmetic 5.1% is used for internal consistency; the INSP-stated 6.5% is preserved.",
+          "Recovered instability: the SR60 cover cumulative is 366 (Ituri 328 + Nord-Kivu 38), advanced +11 (Ituri). The country-scope figure adds the 11 Uganda recoveries -> 377.",
+          "Secondary sources still carry SR59-era figures (WHO Weekly External SitRep 09 and IFRC Operation Update #2 both reflect ~719 deaths / data as of 12 July); SR60 promotes the INSP-current 754 deaths / 2011 confirmed and these supporting receipts are not allowed to override it.",
+          "Sud-Kivu has passed 48 consecutive days with no new confirmed case (last case 2026-05-26), in the residual-surveillance phase toward a provincial end-of-outbreak declaration."
         ],
         "province_operational": {
           "byProvince": {
             "Ituri": {
               "admissions24h": 85,
-              "bedOccupancyPct": 82.1,
+              "bedOccupancyPct": 82.7,
               "confirmedInIsolation": 229,
-              "contactsSeen": 7830,
-              "contactsUnderFollowUp": 9866,
+              "contactsSeen": 6206,
+              "contactsUnderFollowUp": 10011,
               "escapes24h": 9,
-              "followUpCoveragePct": 79.4,
-              "patientsInIsolation": 549,
-              "suspectsInIsolation": 320
+              "followUpCoveragePct": 62.0,
+              "patientsInIsolation": 553,
+              "suspectsInIsolation": 324
             },
             "Nord-Kivu": {
               "admissions24h": 12,
-              "bedOccupancyPct": 117.2,
+              "bedOccupancyPct": 120.6,
               "confirmedInIsolation": 17,
-              "contactsSeen": 2152,
-              "contactsUnderFollowUp": 2377,
+              "contactsSeen": 2108,
+              "contactsUnderFollowUp": 2279,
               "escapes24h": 0,
-              "followUpCoveragePct": 90.5,
+              "followUpCoveragePct": 92.0,
               "patientsInIsolation": 170,
               "suspectsInIsolation": 153
             },
             "Sud-Kivu": {
-              "admissions24h": 24,
-              "bedOccupancyPct": null,
+              "admissions24h": 4,
+              "bedOccupancyPct": 60.0,
               "confirmedInIsolation": 0,
               "contactsSeen": 0,
               "contactsUnderFollowUp": 0,
               "escapes24h": 0,
-              "followUpCoveragePct": 0,
-              "patientsInIsolation": 17,
-              "suspectsInIsolation": 17
+              "followUpCoveragePct": 0.0,
+              "patientsInIsolation": 27,
+              "suspectsInIsolation": 27
+            },
+            "Haut-Uele": {
+              "admissions24h": 2,
+              "bedOccupancyPct": 100.0,
+              "confirmedInIsolation": 0,
+              "contactsSeen": 68,
+              "contactsUnderFollowUp": 140,
+              "escapes24h": 0,
+              "followUpCoveragePct": 55.5,
+              "patientsInIsolation": 3,
+              "suspectsInIsolation": 3
             }
           },
           "national": {
-            "admissions24h": 121,
+            "admissions24h": 103,
             "confirmedInIsolation": 246,
-            "contactsSeen": 10156,
-            "contactsUnderFollowUp": 12370,
+            "contactsSeen": 8382,
+            "contactsUnderFollowUp": 12430,
             "escapes24h": 9,
-            "followUpCoveragePct": 82.1,
-            "patientsInIsolation": 736,
-            "suspectsInIsolation": 490
+            "followUpCoveragePct": 67.4,
+            "patientsInIsolation": 753,
+            "suspectsInIsolation": 507
           }
         },
         "publication_date": "2026-07-13",
         "sitrep_number": 59,
         "source_ids": [
-          "inrb-sitrep-059-2026-07-12",
+          "inrb-sitrep-060-2026-07-13",
           "uganda-moh-ebola-update-2026-06-21"
         ],
         "suspected_cases_day": 268,
@@ -64212,8 +64222,8 @@
               "Haut-Uele",
               "Bas-Uele"
             ],
-            "screening_rate_pct": 97.8,
-            "travelers_passed": 252527
+            "screening_rate_pct": 98.1,
+            "travelers_passed": 255169
           },
           "priorities": [
             "Recover Sud-Kivu alert reporting and the 84.4% verification rate; the alert series remains uninterpretable across cuts until INSP answers SR109's completeness and time-window question.",
@@ -65132,8 +65142,8 @@
               "Haut-Uele",
               "Bas-Uele"
             ],
-            "screening_rate_pct": 97.8,
-            "travelers_passed": 252527
+            "screening_rate_pct": 98.1,
+            "travelers_passed": 267016
           },
           "priorities": [
             "Answer the completeness and time-window question on the alert series: five cuts of large unexplained swings now stand uncorrected.",
