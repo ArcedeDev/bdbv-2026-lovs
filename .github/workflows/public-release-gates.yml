@@ -1,10 +1,9 @@
 name: Public release gates
 
+# main accepts only a pull request that is up to date with it and passed this job, for admins too, so
+# the tree on main is a tree that has already passed. It is not run a second time there.
 on:
   pull_request:
-  push:
-    branches:
-      - main
 
 permissions:
   contents: read
@@ -12,7 +11,7 @@ permissions:
 jobs:
   public-release-gates:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
 
     steps:
       - name: Check out repository
@@ -41,8 +40,6 @@ jobs:
       - name: Rebuild public-health dataset from committed inputs
         run: python3 export_public_health_dataset.py --check
 
+      # The runner has four cores. Every test file, the consistency tests included, runs in its own process.
       - name: Run public tests
-        run: python3 -m unittest discover -s tests
-
-      - name: Run consistency tests
-        run: python3 -m pytest -q tests/test_consistency_*.py
+        run: python3 tools/run_tests.py --jobs 4

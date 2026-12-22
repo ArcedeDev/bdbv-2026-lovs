@@ -1926,6 +1926,7 @@ def pull_insp_wordpress_source(
     # two pulls, and the loss is silent: the next capture looks perfectly healthy.
     floor = _reviewed_sitrep_floor()
     wanted = [row for row in editions if row[0] > floor] if floor is not None else editions[-1:]
+    notices = _reviewed_edition_notices(editions, _reviewed_sitreps())
     # Each PDF is requested once: an edition already staged in the dropbox (same
     # media id, sidecar present) is waiting for review, not for another download,
     # and nothing at or below the reviewed floor is requested at all. That keeps
@@ -2023,6 +2024,8 @@ def pull_insp_wordpress_source(
         print(f"  already staged, not requested again: {', '.join(already_staged)}")
     if not wanted and not already_staged:
         print("  nothing above the reviewed floor; no PDF requested")
+    for line in notices:
+        print(f"  CHECK {line}")
     print(f"  posts status={posts_status} media status={media_status} bytes={len(posts_raw) + len(media_raw)}")
     for line in staged:
         print(f"  staged {line}")
@@ -2043,15 +2046,45 @@ def _insp_pdf_path(number: int, post: dict, item: dict, as_of: str) -> pathlib.P
     return DROPBOX / f"insp-wordpress-sitrep-n{number:03d}-pdf-media{item.get('id')}-{post_day}.pdf"
 
 
+def _reviewed_edition_notices(editions: list[tuple[int, dict, dict]], reviewed: dict[int, dict]) -> list[str]:
+    """What the feed now says about editions at or below the reviewed floor, where it differs from our review.
+
+    The pull skips those numbers, so without this a corrected file, or a numbering that starts again at
+    N001, would pass unseen. It reads the feed already in hand and requests nothing.
+    """
+    if not reviewed:
+        return []
+    floor = max(reviewed)
+    floor_day = str(reviewed[floor].get("data_as_of") or "")
+    notices = []
+    for number, post, item in editions:
+        if number > floor:
+            continue
+        receipt = (reviewed.get(number) or {}).get("source_receipt") or {}
+        if receipt.get("post_id") is None:
+            # No post to compare with. An old number on a new post is still a different report.
+            if (_day(str(post.get("date") or "")) or "") > floor_day:
+                notices.append(f"N{number:03d} was posted after the newest reviewed edition, N{floor:03d}. Has the numbering restarted?")
+            continue
+        # INSP also reposts the same file under a new address (N131, N146, N188). The size tells them apart.
+        size = (item.get("media_details") or {}).get("filesize")
+        if size != receipt.get("byte_length"):
+            notices.append(f"N{number:03d} has a file of {size} bytes; the edition we reviewed had {receipt.get('byte_length')}")
+    return notices
+
+
 def _reviewed_sitrep_floor() -> int | None:
     """Highest SitRep number already carried as a reviewed promotion."""
+    return max(_reviewed_sitreps(), default=None)
+
+
+def _reviewed_sitreps() -> dict[int, dict]:
     try:
         from lovs.sitrep_promotions import reviewed_promotions_by_number
 
-        numbers = list(reviewed_promotions_by_number())
+        return reviewed_promotions_by_number()
     except Exception:
-        return None
-    return max(numbers) if numbers else None
+        return {}
 
 
 def _write_dropbox_file(path: pathlib.Path, raw: bytes) -> None:
