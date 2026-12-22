@@ -19,7 +19,7 @@ Pipeline stages (in order)
   1. refresh_pipeline.py             -> data/live-bdbv-2026-output.json
   2. make_brief.py --require-pdf     -> brief/brief.html, brief/visuals/*, deliverables/brief.pdf
   3. export_public_health_dataset.py -> deliverables/public-health-dataset/*
-  4. python -m unittest discover -s tests
+  4. tools/run_tests.py (every test file, several at a time)
 
 Brief PDF gate: straight after the stages, before the test suite, the PDF's own page 1
 must print this snapshot's date and headline (lovs/brief_pdf.py), so a stale or missing
@@ -458,9 +458,10 @@ def summarize_unittest_failures(output: str) -> dict:
     for kind, qualified, subtest, unparsed in _UNITTEST_RESULT_HEADER.findall(output):
         found[kind].append(f"{qualified}{subtest}" if qualified else unparsed)
     reported = {"failures": 0, "errors": 0}
-    summary_lines = [line for line in output.splitlines() if line.startswith("FAILED (")]
-    if summary_lines:
-        reported.update({key: int(value) for key, value in _UNITTEST_FAILED_COUNT.findall(summary_lines[-1])})
+    for line in output.splitlines():  # one summary for each test file that failed
+        if line.startswith("FAILED ("):
+            for key, value in _UNITTEST_FAILED_COUNT.findall(line):
+                reported[key] += int(value)
     return {
         "failures": found["FAIL"],
         "errors": found["ERROR"],
@@ -487,9 +488,10 @@ def failing_test_report(output: str) -> list[str]:
 def run_tests() -> bool:
     print("  - tests ...", flush=True)
     result = subprocess.run(
-        [PY, "-m", "unittest", "discover", "-s", "tests"], cwd=REPO_ROOT, text=True, capture_output=True
+        [PY, "tools/run_tests.py"], cwd=REPO_ROOT, text=True, capture_output=True
     )
     if result.returncode == 0:
+        print(f"    {result.stdout.strip().splitlines()[-1]}", flush=True)
         return True
     output = (result.stdout or "") + (result.stderr or "")
     sys.stderr.write(f"\n[FAIL] tests (exit {result.returncode})\n")

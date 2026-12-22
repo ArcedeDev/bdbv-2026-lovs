@@ -721,6 +721,20 @@ class TestLiveSourceCheck(unittest.TestCase):
                 source_ingest._reviewed_sitrep_floor = original_floor
         return code, [u for u in requested if u.endswith(".pdf")], out.getvalue()
 
+    def test_a_reviewed_edition_that_changes_or_returns_is_named(self):
+        receipt = {"post_id": 10, "byte_length": 5}
+        reviewed = {18: {"data_as_of": "2026-06-01"}, 219: {"data_as_of": "2026-12-19", "source_receipt": receipt}}
+        post, item = {"id": 10, "date": "2026-12-21T13:14:10"}, {"id": 11, "source_url": "https://insp.cd/a.pdf", "media_details": {"filesize": 5}}
+        notices = lambda *edition: source_ingest._reviewed_edition_notices([edition], reviewed)
+        self.assertEqual([], notices(219, post, item))
+        self.assertEqual([], notices(220, {**post, "id": 12}, item))
+        self.assertEqual([], notices(18, {"id": 1, "date": "2026-06-02T08:00:00"}, item))
+        self.assertEqual([], notices(219, {**post, "id": 99}, {**item, "id": 98}))  # the same file, reposted
+        self.assertIn("6 bytes; the edition we reviewed had 5", notices(219, post, {**item, "media_details": {"filesize": 6}})[0])
+        restarted = {"id": 99, "date": "2027-01-02T08:00:00"}
+        self.assertIn("numbering restarted", notices(18, restarted, item)[0])
+        self.assertIn("numbering restarted", notices(1, restarted, item)[0])
+
     def test_insp_wordpress_pull_requests_no_pdf_when_nothing_is_above_the_floor(self):
         code, pdfs, out = self._pdf_requests(18)
         self.assertEqual(0, code)
