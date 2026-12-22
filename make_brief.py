@@ -438,6 +438,8 @@ def render_per_zone_snapshot_svg(insp_per_zone_block: dict[str, Any] | None) -> 
             svg_text(20, 40, "No INSP per-zone block in this snapshot; rendering skipped.",
                      size=10, color=COLOR_GRAY)
         ) + svg_footer()
+    from lovs import unassigned_deaths
+
     by_zone = insp_per_zone_block.get("by_lovs_zone", {}) or {}
     width = 720
     row_h = 22
@@ -504,8 +506,8 @@ def render_per_zone_snapshot_svg(insp_per_zone_block: dict[str, Any] | None) -> 
 
     parts.append(svg_text(
         20, height - 8,
-        "Sibling-HZ clusters: spec section 6.9 doctrine. Confirmed deaths trail "
-        "by 1-3 weeks per INRB clinical review queue (spec section 2.3).",
+        "Sibling-HZ clusters: spec section 6.9 doctrine. " + unassigned_deaths.count_sentence(
+            int((insp_per_zone_block.get("unallocated_residual") or {}).get("confirmed_deaths") or 0)),
         size=8, color=COLOR_GRAY,
     ))
     parts.append(svg_footer())
@@ -962,6 +964,17 @@ def render_html(pipeline: dict[str, Any], mode_a_v1: ModeAResult, mode_a_v2: Mod
         if confirmed_uganda
         else ""
     )
+    from lovs import unassigned_deaths
+
+    zone_block = pipeline.get("insp_per_zone_block") or {}
+    unassigned_state = unassigned_deaths.load(str(zone_block.get("as_of_data_date") or "")[:10])
+    unassigned_deaths_text = html.escape(
+        unassigned_deaths.statement(unassigned_state)
+        if unassigned_state is not None
+        else unassigned_deaths.count_sentence(
+            int((zone_block.get("unallocated_residual") or {}).get("confirmed_deaths") or 0)),
+        quote=False,
+    )
     source_zone_count = len(zone_attributed_counts) or len(pipeline.get("affected_zones", []))
     zone_vector_date = (
         (pipeline.get("insp_per_zone_block") or {}).get("as_of_data_date")
@@ -1368,7 +1381,7 @@ The brief does not issue a current reporting-completeness percentage or an infer
 <div class="panel">
 <h2><span class="ord">3.</span> Corridor watch list (descriptive, not a ranking, not a forecast)</h2>
 <p>
-The current {corridor_count}-corridor watchlist spans {corridor_lower_min:.1f}-{corridor_lower_max:.1f}% lower bounds and {corridor_upper_min:.1f}-{corridor_upper_max:.1f}% upper bounds at a 30-day horizon. {corridor_lag_sentence} The DRC national count is {confirmed_drc} confirmed cases, and the DRC + Uganda count is {confirmed_primary} confirmed cases; the watchlist keeps both apart from the official per-health-zone source-load vector. Corridor risk now uses {zone_attributed_confirmed} confirmed cases that are officially zone-attributed across {source_zone_count} {source_zone_label}, rather than applying a national or combined count to every source zone. {corridor_residual_sentence} {uganda_scope_sentence} Historical method documentation describes a 1-3 week confirmed-deaths attribution lag; this snapshot does not measure that delay. Per-zone deaths retain their published attribution scope, and unallocated deaths are not assigned to named zones. The remaining clustering is still a limitation signal: no single corridor stands clearly above the others; on historical data the method does not out-rank a simple proximity or caseload baseline (see calibration section).
+The current {corridor_count}-corridor watchlist spans {corridor_lower_min:.1f}-{corridor_lower_max:.1f}% lower bounds and {corridor_upper_min:.1f}-{corridor_upper_max:.1f}% upper bounds at a 30-day horizon. {corridor_lag_sentence} The DRC national count is {confirmed_drc} confirmed cases, and the DRC + Uganda count is {confirmed_primary} confirmed cases; the watchlist keeps both apart from the official per-health-zone source-load vector. Corridor risk now uses {zone_attributed_confirmed} confirmed cases that are officially zone-attributed across {source_zone_count} {source_zone_label}, rather than applying a national or combined count to every source zone. {corridor_residual_sentence} {uganda_scope_sentence} {unassigned_deaths_text} Per-zone deaths retain their published attribution scope. The remaining clustering is still a limitation signal: no single corridor stands clearly above the others; on historical data the method does not out-rank a simple proximity or caseload baseline (see calibration section).
 </p>
 <p style="font-size: 8pt; color: {COLOR_GRAY}; margin-top: 3pt;">
 <strong>Methodology caveat (load-bearing).</strong> The snapshot carries two different count concepts. The DRC national count is {confirmed_drc} confirmed cases as of {snapshot_date} ({confirmed_source_label}); with {confirmed_uganda} confirmed cases in Uganda, the DRC + Uganda count is {confirmed_primary} confirmed cases. The corridor source-load vector is spatially attributed: {source_vector_sentence} The corridor model uses that per-zone vector because it is the newest officially zone-attributed table available in the archive. It does not scale the vector up to the {confirmed_primary} DRC + Uganda count: that count includes Uganda's {confirmed_uganda} country-scoped confirmed cases, which belong to no DRC zone, and the DRC residual against the {confirmed_drc} DRC national count is {unallocated_confirmed} confirmed cases. Separately, the corridor model's gravity parameters (the population, road, healthcare-distance, and conflict exponents and the clamp) are transparent engineering heuristics, not fitted to a mobility dataset: Backer &amp; Wallinga 2016 is the West Africa 2014 validation substrate and supports the broad gravity-type model family, but it does not source-fit the current LOVS constants; the public audit trail records that limitation without exposing internal evidence-chain identifiers.

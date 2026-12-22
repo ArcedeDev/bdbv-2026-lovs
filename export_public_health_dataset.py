@@ -30,6 +30,7 @@ from lovs import public_promotion_overlay
 from lovs import sitrep_corrections
 from lovs import sitrep_promotions
 from lovs import source_dates
+from lovs import unassigned_deaths
 from lovs.snapshot_contract import (
     CASE_FIELD_RE,
     PACKAGE_INPUT_ALIASES,
@@ -444,7 +445,7 @@ DATA_DICTIONARY: dict[str, dict[str, str]] = {
         "as_of_data_date": "Data date the disclosure describes.",
         "timeliness": "Spec section 2.3 attribution-lag hierarchy: timely, near_timely, or trailing.",
         "share_attributed_to_zones": "Proportion of national rollup that is zone-attributed; complementary to unallocated_residual / national.",
-        "narrative": "Cross-metric narrative; required to mention the 1-3 week INRB clinical review queue lag for confirmed_deaths.",
+        "narrative": "Cross-metric narrative. States how many confirmed deaths have no health zone and since when the number is unchanged; snapshots up to 2026-12-19 kept an earlier wording that explained them as a review delay.",
         "source_id": "INRB-UMIE consortium release source_id.",
     },
     "SitRep Narrative": {
@@ -2408,9 +2409,11 @@ def build_reconciliation_residuals_rows(snapshot: dict[str, Any]) -> list[dict[s
         res = int(residual.get(metric, 0))
         note = ""
         if metric == "confirmed_deaths":
+            state = unassigned_deaths.load(str(block.get("as_of_data_date", ""))[:10])
             note = (
-                "Confirmed deaths trail the national rollup by 1-3 weeks while "
-                "the INRB clinical review queue catches up; spec section 2.3."
+                unassigned_deaths.statement(state)
+                if state is not None and state.count == res
+                else unassigned_deaths.count_sentence(res)
             )
         rows.append(
             {

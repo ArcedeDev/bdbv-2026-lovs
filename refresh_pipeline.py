@@ -58,6 +58,7 @@ from lovs import lovs_convergence
 from lovs import lovs_count_reconciliation
 from lovs import sitrep_overlays
 from lovs import sitrep_promotions
+from lovs import unassigned_deaths
 from lovs import lovs_detection_depth_cdc
 from lovs import lovs_transmission
 from lovs import lovs_visibility
@@ -3013,6 +3014,17 @@ def _rebase_zone_counts_to_insp(insp_block: dict) -> dict[str, dict]:
     return {zone_id: rebased[zone_id] for zone_id in sorted(rebased)}
 
 
+def _unassigned_deaths_statement(data_as_of: str, residual: int) -> str:
+    """The reviewed editions' account of the deaths no zone row carries."""
+    state = unassigned_deaths.load(data_as_of)
+    if state is None or state.count != residual:
+        raise RuntimeError(
+            f"the zone table of {data_as_of} leaves {residual} confirmed deaths without a zone, but the "
+            f"reviewed editions give {None if state is None else state.count}"
+        )
+    return unassigned_deaths.statement(state)
+
+
 def _reviewed_sitrep_source_load_artifacts(snapshot: lovs_reconciler.OutbreakSnapshot) -> dict[str, Any] | None:
     """Build source-load surfaces from the latest reviewed INSP health-zone table.
 
@@ -3223,11 +3235,10 @@ def _reviewed_sitrep_source_load_artifacts(snapshot: lovs_reconciler.OutbreakSna
             _attribution_share("confirmed_deaths", named_deaths, national_deaths),
         ],
         "narrative": (
-            "Confirmed deaths can trail the national rollup by 1-3 weeks while "
-            "the INRB clinical review queue catches up; for the current cycle, "
-            "confirmed-case and confirmed-death zone attribution comes from the "
-            "reviewed INSP SitRep health-zone table. The unallocated residual is "
-            "disclosed and not allocated to named health zones."
+            f"{_unassigned_deaths_statement(data_as_of, residual['confirmed_deaths'])} "
+            "Confirmed-case and confirmed-death zone attribution comes from the "
+            "reviewed INSP SitRep health-zone table. Deaths without a zone are "
+            "never allocated to a named one."
         ),
     }
 

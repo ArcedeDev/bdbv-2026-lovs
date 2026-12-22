@@ -447,8 +447,8 @@ class TestSnapshotContract(unittest.TestCase):
             ("reported_counts.csv", "source:who-don603-2026-05-21-live:deaths",
              "metric", "deaths"),
             # Two values for one source in one 24-hour series.
-            ("reported_counts.csv", "source:inrb-sitrep-106-2026-08-28:total_confirmed_deaths_24h",
-             "value", "39"),
+            ("reported_counts.csv", "source:inrb-sitrep-106-2026-08-28:community_deaths_24h",
+             "metric", "new_confirmed_deaths_24h"),
         ])
 
     def test_dataset_gate_holds_reviewed_labels_and_two_country_metrics(self):

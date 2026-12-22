@@ -2059,6 +2059,14 @@ CHANGELOG_MD = """# Changelog
   at detection. The section now gives the estimate made from the 10 cases confirmed at
   detection (median 5 generations, 50% interval 3 to 7, 95% interval 2 to 24 or more), and the
   chart `detection_depth` is removed. The brief for SitRep 219 is not reissued.
+- **Deaths without a health zone are no longer explained as a review delay.** The snapshot,
+  the brief and the dataset said that zone deaths trail the national total by 1 to 3 weeks
+  while a review queue clears. INSP has printed the same 493 unassigned deaths in Ituri
+  since 19 September, apart from one edition. The text now gives the count, its share of the
+  province's deaths and the date since which it is unchanged, all computed from the reviewed
+  editions, and says that death ratios for Ituri zones taken together are too low. The
+  release check requires these facts and refuses the old explanation for any data date after
+  19 December. The SitRep 219 snapshot and brief keep the text they were published with.
 - **`data/public_reported_counts.csv` is labelled as May 2026 only.** It holds sources
   published from 15 to 28 May 2026. For counts to date, use `timeline.csv` or
   `reported_counts.csv` in `deliverables/public-health-dataset/`.

@@ -3,9 +3,9 @@
 
 This gate refuses any snapshot whose `insp_per_zone_block` carries non-zero
 per-zone `confirmed_deaths` without an accompanying `attribution_lag_disclosure`
-declaring the confirmed-deaths trailing status. The 1-3 week INRB clinical
-review queue lag is the load-bearing surface that prevents a reader from
-mistaking the lower-bound per-zone confirmed_deaths for the true total.
+covering confirmed deaths. The number of deaths without a health zone is the
+load-bearing surface that prevents a reader from mistaking the lower-bound
+per-zone confirmed_deaths for the true total.
 
 Cross-binding with `snapshot_contract.validate_contract`: snapshot_contract
 checks the disclosure's shape and narrative; this gate checks the cross-field
