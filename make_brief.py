@@ -10,7 +10,6 @@ Inputs:
 Outputs:
  - ``brief/brief.html``: single-page WHO-readable brief (A4, print-clean).
  - ``brief/visuals/visibility_gap.svg``: under-ascertainment posterior bar.
- - ``brief/visuals/detection_depth.svg``: generations-before-detection.
  - ``brief/visuals/corridor_risk.svg``: top corridor watch list.
  - ``brief/visuals/pre_registration_timeline.svg``: declaration to resolution.
  - ``deliverables/brief.pdf``: print rendering with headless Chrome. Any earlier PDF is
@@ -326,62 +325,37 @@ def render_visibility_gap_svg(visibility: dict[str, Any]) -> str:
     return "".join(parts)
 
 
-# ----- Visual 2: detection depth (generations before detection) -----
+# ----- Section 2: detection depth (generations before detection) -----
 
 
-def render_detection_depth_svg(transmission: dict[str, Any]) -> str:
-    width, height = 600, 150
-    margin_left, margin_right = 60, 40
-    base_y = 118
-    chart_width = width - margin_left - margin_right
-    chart_height = 80
+def detection_depth_sentence(transmission: dict[str, Any]) -> str:
+    """The estimate of transmission generations before detection, in words.
 
-    gens = transmission["generations"]
-    def prob_at_least(threshold: int) -> float:
-        return sum(p for k, p in gens.items() if int(k) >= threshold)
+    It reads `silent_generations`, which is anchored on the confirmed count when
+    the outbreak was detected. `generations` is anchored on the current count: it
+    measures the depth reached since spillover and grows with every edition, so
+    it says nothing about the time before detection. Only quantiles are exported
+    for the pre-detection estimate, so no probability is stated.
+    """
+    silent = transmission["silent_generations"]
 
-    # categories: cumulative probabilities, consistent with the chart title.
-    categories = [
-        ("1+ generation", prob_at_least(1)),
-        ("2+ generations", prob_at_least(2)),
-        ("3+ generations", prob_at_least(3)),
-    ]
-    n = len(categories)
-    bar_w = chart_width / (n * 2)
-    gap = bar_w
+    def bound(value: float) -> str:
+        censored = (
+            transmission["generations_max_bin_is_censored"]
+            and value >= int(transmission["generations_max_bin_key"])
+        )
+        return f"{value:g} or more" if censored else f"{value:g}"
 
-    parts = [svg_header(width, height, "Detection generation depth posterior")]
-    parts.append(svg_text(margin_left, 18,
-                          "P(at least N transmission generations occurred before detection)",
-                          size=10, color=COLOR_INK))
+    def interval(key: str) -> str:
+        low, high = silent[key]
+        return f"{low:g} to {bound(high)}"
 
-    # y-axis
-    parts.append(svg_line(margin_left, base_y - chart_height, margin_left, base_y, COLOR_GRAY, 1))
-    parts.append(svg_line(margin_left, base_y, margin_left + chart_width, base_y, COLOR_GRAY, 1))
-    # y-axis ticks at 0, 25, 50, 75, 100
-    for pct in (0, 25, 50, 75, 100):
-        ty = base_y - (pct / 100.0) * chart_height
-        parts.append(svg_line(margin_left - 4, ty, margin_left, ty, COLOR_GRAY, 1))
-        parts.append(svg_text(margin_left - 8, ty + 3, f"{pct}%",
-                              size=9, color=COLOR_GRAY, anchor="end"))
-
-    # bars
-    for i, (label, p) in enumerate(categories):
-        bx = margin_left + gap / 2 + i * (bar_w + gap)
-        bh = p * chart_height
-        # highlight the 3+ generations bar
-        bar_color = COLOR_ACCENT if i == 2 else COLOR_PRIMARY
-        parts.append(svg_rect(bx, base_y - bh, bar_w, bh, bar_color))
-        # value label
-        parts.append(svg_text(bx + bar_w / 2, base_y - bh - 6,
-                              f"{p*100:.1f}%",
-                              size=11, color=bar_color, weight="bold", anchor="middle"))
-        # category label
-        parts.append(svg_text(bx + bar_w / 2, base_y + 18, label,
-                              size=10, color=COLOR_INK, anchor="middle"))
-
-    parts.append(svg_footer())
-    return "".join(parts)
+    return (
+        f"The outbreak was detected at {silent['anchor_confirmed']} laboratory-confirmed cases. From that count, "
+        "the branching-process model puts the number of transmission generations (person-to-person rounds of "
+        f"spread) that had already occurred at a median of {bound(silent['median'])} (50% interval "
+        f"{interval('ci_50')}, 95% interval {interval('ci_95')})."
+    )
 
 
 # ----- Visual 3: corridor watch list -----
@@ -834,13 +808,6 @@ def render_html(pipeline: dict[str, Any], mode_a_v1: ModeAResult, mode_a_v2: Mod
     )
 
     visibility_caveat = html.escape(visibility["method_caveat"])
-    gen3_p = max(
-        0.0,
-        min(
-            100.0,
-            sum(p for k, p in transmission["generations"].items() if int(k) >= 3) * 100,
-        ),
-    )
     # Display figures are derived from reported_counts so the brief body tracks
     # the data layer and cannot silently go stale on the next dated snapshot.
     # Every current-state figure (the confirmed-deaths band, the primary
@@ -1394,9 +1361,8 @@ The brief does not issue a current reporting-completeness percentage or an infer
 <div class="panel">
 <h2><span class="ord">2.</span> Detection occurred after multiple silent transmission rounds</h2>
 <p>
-Posterior probability that at least three transmission generations (person-to-person rounds of spread) had already occurred before the outbreak became visible: <strong>{gen3_p:.1f}%</strong>. With {confirmed_primary} laboratory-confirmed cases in the DRC and Uganda, the branching-process inversion places near-unity mass on three or more silent generations preceding public detection under the current R and under-ascertainment priors. Wamala 2010 and MacNeil 2010 anchor the Bundibugyo-species incubation and interval context, but the numeric bins in this chart are driven by confirmed cases, the interim R prior, and the under-ascertainment prior. The R prior remains an explicitly labeled modeling assumption because a direct Bundibugyo-virus R0 estimate has not been located.
+{detection_depth_sentence(transmission)} It describes the time before detection only; it does not grow as cases accumulate. Wamala 2010 and MacNeil 2010 anchor the Bundibugyo-species incubation and interval context, but the estimate is driven by the confirmed count at detection, the interim R prior, and the under-ascertainment prior. The R prior remains an explicitly labeled modeling assumption because a direct Bundibugyo-virus R0 estimate has not been located.
 </p>
-<div class="visual">{svgs['detection_depth']}</div>
 </div>
 
 <div class="panel">
@@ -1704,7 +1670,6 @@ def main(argv: list[str] | None = None) -> int:
     print("Generating SVG visuals...", flush=True)
     svgs = {
         "visibility_gap": render_visibility_gap_svg(pipeline["visibility"]),
-        "detection_depth": render_detection_depth_svg(pipeline["transmission"]),
         "corridor_risk": render_corridor_risk_svg(pipeline["corridors"]),
         "pre_registration_timeline": render_timeline_svg(pipeline),
         "per_zone_snapshot": render_per_zone_snapshot_svg(

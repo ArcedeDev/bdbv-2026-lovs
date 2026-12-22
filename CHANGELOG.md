@@ -36,6 +36,12 @@
   - Notes now travel with the values: SitRep 86's 172 cases and 95 deaths cover two days, the
     investigation rate from SitRep 84 is a share of validated suspects and not of all alerts,
     and alert totals from SitRep 207 include alerts carried over from the day before.
+- **PDF brief, from the next edition: the estimate of silent transmission before detection.**
+  Section 2 gave a 100.0% probability of three or more generations before detection. That
+  figure used the current case count, so it measured the depth reached since, not the depth
+  at detection. The section now gives the estimate made from the 10 cases confirmed at
+  detection (median 5 generations, 50% interval 3 to 7, 95% interval 2 to 24 or more), and the
+  chart `detection_depth` is removed. The brief for SitRep 219 is not reissued.
 - **`data/public_reported_counts.csv` is labelled as May 2026 only.** It holds sources
   published from 15 to 28 May 2026. For counts to date, use `timeline.csv` or
   `reported_counts.csv` in `deliverables/public-health-dataset/`.

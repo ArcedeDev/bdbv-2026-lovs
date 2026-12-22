@@ -449,5 +449,50 @@ class ReleaseCheckPlacementTest(unittest.TestCase):
         self.assertNotIn("brief PDF gate", err)
 
 
+class TestDetectionDepthText(unittest.TestCase):
+    """Section 2 states the depth before detection, never the depth reached since."""
+
+    TRANSMISSION = {
+        # Anchored on the current count: near certainty of 3 or more, whatever happened before detection.
+        "generations": {"15": 0.4, "24": 0.6},
+        "generations_max_bin_is_censored": True,
+        "generations_max_bin_key": "24",
+        "silent_generations": {
+            "median": 5.0, "ci_50": [3, 7], "ci_95": [2, 24], "anchor_confirmed": 10},
+        "elapsed_generations": {
+            "median": 15.0, "ci_50": [11, 24], "ci_95": [7, 24], "anchor_confirmed": 13657},
+    }
+
+    def test_the_text_gives_the_estimate_anchored_at_detection(self) -> None:
+        text = make_brief.detection_depth_sentence(self.TRANSMISSION)
+        self.assertIn("detected at 10 laboratory-confirmed cases", text)
+        self.assertIn("median of 5 (50% interval 3 to 7, 95% interval 2 to 24 or more)", text)
+        self.assertNotIn("13657", text)
+        self.assertNotIn("100", text)
+
+    def test_the_current_depth_does_not_move_the_text(self) -> None:
+        later = {**self.TRANSMISSION, "generations": {"24": 1.0},
+                 "elapsed_generations": {"median": 24.0, "ci_50": [20, 24], "ci_95": [15, 24]}}
+        self.assertEqual(make_brief.detection_depth_sentence(self.TRANSMISSION),
+                         make_brief.detection_depth_sentence(later))
+
+    def test_an_uncensored_bound_is_not_open_ended(self) -> None:
+        exact = {**self.TRANSMISSION, "generations_max_bin_is_censored": False}
+        self.assertIn("95% interval 2 to 24).", make_brief.detection_depth_sentence(exact))
+
+    def test_a_snapshot_without_the_estimate_stops_the_brief(self) -> None:
+        with self.assertRaises(KeyError):
+            make_brief.detection_depth_sentence({"generations": {"24": 1.0}})
+
+    def test_the_brief_never_reads_the_distribution_anchored_on_the_current_count(self) -> None:
+        source = pathlib.Path(make_brief.__file__).read_text(encoding="utf-8")
+        for name in ("generations", "elapsed_generations"):
+            self.assertNotIn(f'transmission["{name}"]', source)
+
+    def test_the_committed_snapshot_carries_the_estimate(self) -> None:
+        text = make_brief.detection_depth_sentence(make_brief.load_pipeline_output()["transmission"])
+        self.assertRegex(text, r"median of \d+ .*50% interval \d+ to \d+, 95% interval \d+ to \d+")
+
+
 if __name__ == "__main__":
     unittest.main()
