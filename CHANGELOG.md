@@ -1,5 +1,18 @@
 # Changelog
 
+## 2026-12-22
+
+- **Corrections file for reviewed SitRep figures.** `data/sitrep_promotion_corrections.json`
+  lists figures in the reviewed editions that a check against the published reports found
+  wrong, or that repeat an earlier edition. Each entry gives the stored value, the corrected
+  value (or none, when the figure is withheld), the page and the reason. The promotions
+  themselves keep their bytes, because frozen forecast rounds bind them. The main entries are
+  SitRep 60 contacts and Ituri control points (copied from SitRep 59 by mistake), SitReps 112
+  and 113 travellers (copied from SitRep 111), SitRep 117 Tshopo new cases (2, not 0), the
+  Ituri contact rows of SitReps 171, 175, 181 and 199 (repeats of earlier editions), and the
+  control-point tables of SitReps 176 and 177 (repeats of SitRep 175). No national case or
+  death total, forecast or dated snapshot changes.
+
 ## 2026-12-21
 
 - **SitRep 219 scope clarification (data 19 December).** The six current care counts add to

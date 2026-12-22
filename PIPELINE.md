@@ -211,6 +211,14 @@ to a printed province subtotal, and a figures row with no name unless the lines
 around it spell a zone name the layout is known to wrap. Use it only beside a visual
 review of the primary pages; the source text stays in the private store.
 
+**Corrections.** A frozen tournament round binds the promotions it read by
+SHA-256, so a promotion it names is never edited. When a figure in one is found
+wrong, or found to repeat an earlier edition, add an entry to
+`data/sitrep_promotion_corrections.json`; the fields and rules are in
+`lovs/sitrep_corrections.py`. Code that reads figures for a new publication reads
+them through `sitrep_corrections.corrected_promotions()`. A promotion no round
+names yet can be corrected directly.
+
 **Movement detail.** Published narrative text states that an event was reported
 and withholds the route, the named places and the dates of the movement of one
 identified person or one single body. The manual review is the authority for
