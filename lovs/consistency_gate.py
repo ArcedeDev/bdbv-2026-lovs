@@ -14,7 +14,10 @@ Report mode prints every policy breach as a warning and fails only when the
 check cannot run: zero editions scanned, or a key message present in the text
 but unparseable. Block mode also fails on an undisclosed mismatch in an
 edition at or after BLOCK_FROM_EDITION; earlier editions stay in the residue
-ledger. Key messages are read from the private PDF layer
+ledger. Both modes fail when a province row of the newest edition repeats an
+earlier edition's counts and the row's note does not name that edition: the row
+would be served as a new day's count. Older repeats are listed by
+`python -m lovs.consistency.check`. Key messages are read from the private PDF layer
 (data/bundibugyo-2026/private/raw/<sha256>) when it and pdftotext exist, and
 are NOT_EVALUABLE otherwise (as in CI).
 """
@@ -29,7 +32,7 @@ import subprocess
 import sys
 from typing import Any, Mapping
 
-from lovs import sitrep_promotions
+from lovs import sitrep_corrections, sitrep_promotions
 from lovs.consistency import bdbv
 from lovs.consistency.core import MISMATCH, Finding, find_note, tuple_matches
 
@@ -114,7 +117,8 @@ def evaluate(
         if mode not in MODES:
             raise ConsistencyGateError(f"{ENV}={mode!r}; expected one of {', '.join(MODES)}")
     if mode == "off":
-        return {"mode": mode, "ok": True, "editions": 0, "relations": 0, "warnings": [], "blocking": []}
+        return {"mode": mode, "ok": True, "editions": 0, "relations": 0, "warnings": [], "blocking": [],
+                "repeated_rows": []}
     promotions = sitrep_promotions.load_reviewed_promotions(promotions_dir)
     findings: list[Finding] = []
     evaluable = private_raw.is_dir() and shutil.which("pdftotext") is not None
@@ -139,14 +143,18 @@ def evaluate(
     # Once the private layer is present, a recent edition it cannot read is a
     # check that did not run, never a clean one.
     blocking += [f"SR{n}: private PDF not readable; key message not checked" for n in unread if n >= BLOCK_FROM_EDITION]
+    newest = max(int(payload["sitrep_number"]) for payload in promotions)
+    repeats = bdbv.repeated_row_findings(promotions, sitrep_corrections.load_corrections())
+    repeated_rows = [bdbv.repeat_message(f) for f in bdbv.unanswered_repeats(repeats, newest)]
     return {
         "mode": mode,
-        "ok": not (mode == "block" and blocking),
+        "ok": not repeated_rows and not (mode == "block" and blocking),
         "editions": len(editions),
         "relations": len(findings),
         "key_messages": f"{read} read, {len(unread)} not read" if evaluable else "not evaluable",
         "warnings": warnings,
         "blocking": blocking,
+        "repeated_rows": repeated_rows,
     }
 
 
@@ -163,11 +171,14 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     try:
         result = evaluate(args.promotions_dir, mode=args.mode, private_raw=args.private_raw)
-    except (ConsistencyGateError, sitrep_promotions.SitRepPromotionError) as exc:
+    except (ConsistencyGateError, sitrep_promotions.SitRepPromotionError,
+            sitrep_corrections.SitRepCorrectionError) as exc:
         print(f"[FAIL] consistency gate: {exc}", file=sys.stderr)
         return 1
     for line in result["warnings"]:
         print(f"  [warn] {line}")
+    for line in result["repeated_rows"]:
+        print(f"[FAIL] {line}", file=sys.stderr)
     print(f"consistency gate {result['mode']}: {result['editions']} editions, {result['relations']} relations, "
           f"{len(result['warnings'])} undisclosed, key messages {result.get('key_messages')}")
     return 0 if result["ok"] else 1

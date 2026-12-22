@@ -128,13 +128,42 @@ def test_block_mode_passes_when_mismatch_is_disclosed(promotions, no_private):
     assert result["ok"] is True and result["warnings"] == []
 
 
+def _with_contacts(number: int, under: int, seen: int, note: str | None = None) -> dict:
+    out = payload(number)
+    row = {"province": "Ituri", "contacts_under_follow_up": under, "contacts_seen_24h": seen}
+    if note:
+        row["scope_note"] = note
+    out["figures"]["operational_tables"]["contacts_by_province"] = [row]
+    return out
+
+
+def test_a_repeated_row_fails_the_newest_edition_in_every_mode(promotions, no_private):
+    old, new = _with_contacts(BLOCK, 16447, 13738), _with_contacts(BLOCK + 20, 16447, 13738)
+    promotions["rows"] = [old, new]
+    for mode in ("report", "block"):
+        result = consistency_gate.evaluate(pathlib.Path("unused"), mode=mode, private_raw=no_private)
+        assert result["ok"] is False
+        assert result["repeated_rows"][0].startswith(f"SR{BLOCK + 20} Ituri contacts row repeats edition {BLOCK}")
+
+
+def test_an_answered_or_older_repeat_does_not_fail_the_release(promotions, no_private):
+    answered = _with_contacts(BLOCK + 20, 16447, 13738, f"The same cells SR{BLOCK} printed.")
+    later = _with_contacts(BLOCK + 21, 17001, 14002)
+    for rows in ([_with_contacts(BLOCK, 16447, 13738), answered],
+                 [_with_contacts(BLOCK, 16447, 13738), _with_contacts(BLOCK + 20, 16447, 13738), later]):
+        promotions["rows"] = rows
+        result = consistency_gate.evaluate(pathlib.Path("unused"), mode="report", private_raw=no_private)
+        assert result["ok"] is True and result["repeated_rows"] == []
+
+
 def test_off_mode_does_not_scan(monkeypatch):
     def boom(*args, **kwargs):
         raise AssertionError("off mode must not load promotions")
 
     monkeypatch.setattr(consistency_gate.sitrep_promotions, "load_reviewed_promotions", boom)
     result = consistency_gate.evaluate(pathlib.Path("unused"), mode="off")
-    assert result == {"mode": "off", "ok": True, "editions": 0, "relations": 0, "warnings": [], "blocking": []}
+    assert result == {"mode": "off", "ok": True, "editions": 0, "relations": 0, "warnings": [], "blocking": [],
+                      "repeated_rows": []}
 
 
 def test_off_mode_from_env(monkeypatch):
@@ -330,18 +359,23 @@ def test_release_gate_false_on_promotion_error(monkeypatch):
 def test_release_gate_true_in_off_mode(monkeypatch, capsys):
     monkeypatch.setattr(release_snapshot.consistency_gate, "evaluate",
                         lambda *a, **k: {"mode": "off", "ok": True, "editions": 0, "relations": 0,
-                                         "warnings": [], "blocking": []})
+                                         "warnings": [], "blocking": [], "repeated_rows": []})
     assert release_snapshot._run_consistency_gate() is True
     assert "consistency gate off" in capsys.readouterr().out
 
 
 def test_release_gate_report_and_block_results(monkeypatch, capsys):
     report = {"mode": "report", "ok": True, "editions": 2, "relations": 5, "key_messages": "not evaluable",
-              "warnings": ["SR1 national x: printed 1, expected 2; add a preserved_conflicts line"], "blocking": []}
+              "warnings": ["SR1 national x: printed 1, expected 2; add a preserved_conflicts line"], "blocking": [],
+              "repeated_rows": []}
     monkeypatch.setattr(release_snapshot.consistency_gate, "evaluate", lambda *a, **k: report)
     assert release_snapshot._run_consistency_gate() is True
     out = capsys.readouterr().out
     assert "[warn] SR1 national x" in out and "consistency gate report OK" in out
+    repeated = dict(report, ok=False, repeated_rows=["SR999 Ituri contacts row repeats edition 990"])
+    monkeypatch.setattr(release_snapshot.consistency_gate, "evaluate", lambda *a, **k: repeated)
+    assert release_snapshot._run_consistency_gate() is False
+    assert "repeats edition 990" in capsys.readouterr().err
     blocked = dict(report, mode="block", ok=False, blocking=["SR999 national x"])
     monkeypatch.setattr(release_snapshot.consistency_gate, "evaluate", lambda *a, **k: blocked)
     assert release_snapshot._run_consistency_gate() is False

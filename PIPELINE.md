@@ -219,6 +219,13 @@ wrong, or found to repeat an earlier edition, add an entry to
 them through `sitrep_corrections.corrected_promotions()`. A promotion no round
 names yet can be corrected directly.
 
+**Repeated rows.** The consistency gate compares every province row of the newest
+edition (alerts, contacts, care census, patient movement and control points) with
+every earlier edition. When the counts match one, the release stops until the row
+is withheld or its note names the edition it repeats. `python3 -m
+lovs.consistency.check --ledger <file>` also lists unanswered repeats in older
+editions; those never stop a release.
+
 **Movement detail.** Published narrative text states that an event was reported
 and withholds the route, the named places and the dates of the movement of one
 identified person or one single body. The manual review is the authority for
