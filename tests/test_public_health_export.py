@@ -17,6 +17,8 @@ import zlib
 from unittest import mock
 
 import export_public_health_dataset
+from lovs import public_promotion_overlay
+from lovs import sitrep_promotions
 from lovs import snapshot_contract
 
 
@@ -1463,6 +1465,102 @@ class TestPublicHealthDatasetExport(unittest.TestCase):
             self.assertTrue(values, label)
             conflicts = {key: sorted(v) for key, v in values.items() if len(v) > 1}
             self.assertEqual({}, conflicts, label)
+
+    def _exported_sitrep_values(self):
+        """{(SitRep source, field): timeline rows} from a fresh build."""
+        sheets = export_public_health_dataset.build_sheets()
+        rows = collections.defaultdict(list)
+        for row in sheets["Timeline"]:
+            parts = row["row_id"].split(":", 2)
+            if parts[0] == "timeline" and len(parts) == 3:
+                rows[(parts[1], parts[2])].append(row)
+        return sheets, rows
+
+    def test_daily_series_reach_every_reviewed_sitrep(self):
+        sheets, _ = self._exported_sitrep_values()
+        by_day = collections.defaultdict(list)
+        for row in sheets["Timeline"]:
+            by_day[(row["source_id"], row["metric"])].append(row["value"])
+        checked = 0
+        for promotion in sitrep_promotions.load_reviewed_promotions():
+            for field, metric in (("new_confirmed_24h", "new_confirmed_cases_24h"),
+                                  ("new_confirmed_deaths_24h", "new_confirmed_deaths_24h")):
+                value = promotion.get(field)
+                if value is None:
+                    value = promotion["figures"].get(field)
+                if value is None:
+                    continue
+                with self.subTest(sitrep=promotion["sitrep_number"], field=field):
+                    self.assertEqual([value], by_day[(promotion["source_id"], metric)])
+                checked += 1
+        self.assertGreater(checked, 370)
+
+    def test_sitrep_figures_are_the_corrected_ones(self):
+        _, rows = self._exported_sitrep_values()
+
+        def value(source, field):
+            [row] = rows[(source, field)]
+            return row["value"]
+
+        contacts = "operational_tables.contacts_total."
+        for source, field, expected in (
+            ("inrb-sitrep-051-2026-07-04", "new_confirmed_deaths_24h", 14),
+            ("inrb-sitrep-052-2026-07-05", "new_confirmed_deaths_24h", 15),
+            ("inrb-sitrep-060-2026-07-13", contacts + "contacts_seen_24h", 8382),
+            ("inrb-sitrep-060-2026-07-13", contacts + "contacts_under_follow_up", 12430),
+            ("inrb-sitrep-060-2026-07-13", contacts + "followup_rate_pct", 67.4),
+            ("inrb-sitrep-060-2026-07-13", "operational_tables.poe_poc_ituri.travelers_passed", 94294),
+            ("inrb-sitrep-064-2026-07-17", "province_operational.national.suspectsInIsolation", 460),
+            ("inrb-sitrep-089-2026-08-11", "lab_indicators_24h.samples_positive", 118),
+            ("inrb-sitrep-112-2026-09-03", "operational_tables.poe_poc_national.travelers_passed", 255169),
+            # The promotions of SitReps 84 and 85 carry SitRep 83's zone table (4,053).
+            ("inrb-sitrep-084-2026-08-06", "cumul_cas_confirmes_drc", 4120),
+            ("inrb-sitrep-085-2026-08-07", "cumul_cas_confirmes_drc", 4209),
+        ):
+            with self.subTest(source=source, field=field):
+                self.assertEqual(expected, value(source, field))
+        for source, field in (
+            # Withheld as a repeat of an earlier edition's row.
+            ("inrb-sitrep-199-2026-11-29", "province_operational.byProvince.Ituri.contactsSeen"),
+            # Withheld in review because the printed figures conflict.
+            ("inrb-sitrep-208-2026-12-08", "operational_tables.alerts_total.validated_as_suspect"),
+            ("inrb-sitrep-186-2026-11-16", "lab_indicators_24h.printed_samples_analyzed"),
+        ):
+            with self.subTest(source=source, field=field):
+                self.assertNotIn((source, field), rows)
+        self.assertFalse([field for _, field in rows if field.endswith("_printed")])
+        [row] = rows[("insp-linkedin-sitrep-086-2026-08-09", "new_confirmed_24h")]
+        self.assertIn("two days", row["note"])
+        [row] = rows[("inrb-sitrep-219-2026-12-19", "operational_tables.alerts_total.investigation_rate_pct")]
+        self.assertIn("not of all alerts", row["note"])
+
+    def test_overlay_drops_withheld_values_and_keeps_what_the_promotion_lacks(self):
+        promotion = {"sitrep_number": 2, "new_confirmed_24h": 7, "figures": {
+            "new_confirmed_deaths_24h": 3,
+            "lab_indicators_24h": {"samples_analyzed": 40, "positivity_percent": None, "printed_samples_analyzed": 41},
+            "operational_tables": {"contacts_total": {"contacts_seen": 90}},
+            "health_zone_table": {"national_confirmed_total": 1},
+        }}
+        corrections = [{"sitrep": 2, "path": "poe.travelers_passed", "stored": 5, "corrected": 6,
+                        "page": 1, "reason": "The page prints 6.", "kind": "transcription"}]
+        rows = public_promotion_overlay.overlay([
+            ("total_confirmed_deaths_24h", 2),
+            ("lab_indicators_24h.positivity_percent", 18.6),
+            ("operational_tables.contacts_total.contacts_seen", 88),
+            ("health_zone_table.national_confirmed_total", 4120),
+            ("operational_tables.contacts_total.followup_rate_pct", 91.0),
+            ("poe.travelers_passed", 5),
+        ], promotion, corrections)
+        self.assertEqual({
+            "new_confirmed_deaths_24h": 3,
+            "operational_tables.contacts_total.contacts_seen_24h": 90,
+            "health_zone_table.national_confirmed_total": 4120,
+            "operational_tables.contacts_total.followup_rate_pct": 91.0,
+            "poe.travelers_passed": 6,
+            "new_confirmed_24h": 7,
+            "lab_indicators_24h.samples_analyzed": 40,
+        }, {path: value for path, value, _ in rows})
+        self.assertIn(("poe.travelers_passed", 6, "The page prints 6."), rows)
 
     def test_workbook_is_byte_deterministic(self):
         """Two exports of the same snapshot must produce identical workbook bytes."""

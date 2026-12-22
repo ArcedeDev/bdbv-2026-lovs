@@ -15,6 +15,28 @@
 - **SitRep 219 alerts for Sud-Ubangi withheld.** The row repeats the one SitRep 210 printed
   for 10 December, and SitRep 219 says that the Sud-Ubangi tables were not updated to the
   day. The national alert total stays as printed.
+- **Daily and operational series in the public dataset run to the current edition.** In
+  `timeline.csv` and `reported_counts.csv`, daily cases and deaths, contacts, alerts,
+  laboratory and province operational figures stopped at SitRep 117 (8 September). For every
+  reviewed SitRep they now come from the reviewed edition with its corrections applied; other
+  figures still come from the source manifest. `timeline.csv` goes from 8,817 to 14,135 rows,
+  and 41 values change:
+  - SitReps 51 and 52: new confirmed deaths are 14 and 15, not 6 and 8.
+  - SitRep 60: laboratory, alert, contact, isolation and control-point figures are that
+    edition's own, not SitRep 59's (for example, 8,382 of 12,430 contacts seen, 67.4%).
+  - SitRep 89: 118 positive samples, not 139. SitReps 112 and 113: travellers 255,169 and
+    267,016, not 252,527.
+  - Contacts seen is one series, `operational_tables_contacts_total_contacts_seen_24h`. It was
+    split over two names from SitRep 72. New confirmed deaths is one row per edition; SitReps
+    106 to 117 gave it twice.
+  - SitRep 84's positivity rate is removed because the report prints none. In SitReps 84 and
+    85, suspects are no longer filed under the alert field names.
+  - Notes now travel with the values: SitRep 86's 172 cases and 95 deaths cover two days, the
+    investigation rate from SitRep 84 is a share of validated suspects and not of all alerts,
+    and alert totals from SitRep 207 include alerts carried over from the day before.
+- **`data/public_reported_counts.csv` is labelled as May 2026 only.** It holds sources
+  published from 15 to 28 May 2026. For counts to date, use `timeline.csv` or
+  `reported_counts.csv` in `deliverables/public-health-dataset/`.
 
 ## 2026-12-21
 
