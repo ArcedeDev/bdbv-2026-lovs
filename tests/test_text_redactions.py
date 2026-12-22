@@ -15,6 +15,11 @@ REPO_ROOT = pathlib.Path(__file__).resolve().parent.parent
 ROUNDS_DIR = REPO_ROOT / "data" / "model-tournament" / "rounds"
 # One person's age or pregnancy. Age bands ("under 5 years old") and counts of people do not match.
 ONE_PERSON = re.compile(r"\b(?:an? |the )?(?:confirmed |suspected )?\d{1,2}[- ](?:year|month|week|day)s?[- ]old\b|\bpregnant (?:woman|patient)\b(?! and)", re.I)
+# How staff, sites and payments are guarded, or where they are not. A published attack or a closed post is not matched.
+SITE_SECURITY = re.compile(
+    r"\bguard (?:post|shelter|ration|condition)s?\b|\b(?:rations|shelter) for guards\b|\bpermanent guards\b|\bpolice (?:escort|assigned)"
+    r"|\bescort(?:s|ed|ing)? (?:at|of|the) |\bsecuring of the payroll\b|\bfield staff payment\b|\bsecurity (?:cover for|arrangements for|support to|support at)\b"
+    r"|\bescortées? pour\b|\blacks? security support\b", re.I)
 TEXT_SUFFIXES = {".json", ".md", ".csv", ".txt"}
 # Index patients of earlier importations, as WHO and journals published them (the import forecasts are built on it),
 # and ministry announcements of imported cases that registered Block 11 binds by hash.
@@ -59,7 +64,7 @@ class TextRedactions(unittest.TestCase):
         with self.assertRaises(R.RedactionError):
             R.text_at({"cases": 5}, "/cases")
 
-    def test_no_public_file_gives_one_persons_age_or_pregnancy(self):
+    def _hits(self, pattern: re.Pattern[str]) -> list[str]:
         listed = subprocess.run(["git", "ls-files", "-z"], cwd=REPO_ROOT, capture_output=True, text=True, check=True).stdout.split("\0")
         hits = []
         for rel in filter(None, listed):
@@ -67,8 +72,14 @@ class TextRedactions(unittest.TestCase):
             if rel in PUBLISHED_CASE_REPORTS or path.suffix not in TEXT_SUFFIXES or not path.is_file():
                 continue
             text = path.read_text(encoding="utf-8", errors="replace")
-            hits += [f"{rel}: {text[max(0, m.start() - 40):m.end() + 40]!r}" for m in ONE_PERSON.finditer(text)]
-        self.assertEqual([], hits)
+            hits += [f"{rel}: {text[max(0, m.start() - 40):m.end() + 40]!r}" for m in pattern.finditer(text)]
+        return hits
+
+    def test_no_public_file_gives_one_persons_age_or_pregnancy(self):
+        self.assertEqual([], self._hits(ONE_PERSON))
+
+    def test_no_public_file_says_how_staff_or_sites_are_guarded(self):
+        self.assertEqual([], self._hits(SITE_SECURITY))
 
 
 if __name__ == "__main__":

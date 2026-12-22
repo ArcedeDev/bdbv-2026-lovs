@@ -2034,6 +2034,12 @@ CHANGELOG_MD = """# Changelog
   or status changes. `data/public_text_redactions.json` records each change to a file that a
   frozen forecast round binds, with a hash showing that everything else in the file is the
   same; the resolver accepts only those changes. A test refuses such details from now on.
+- **How response staff and sites are protected is no longer described.** Lines on guards,
+  escorts, security cover and the protection of staff payments are removed from 27 reviewed
+  editions (SitReps 90 to 217) and their copies in the source manifest and evidence chains.
+  SitRep 115 also loses one family's private details. Published attacks, closures and threats
+  stay, because they explain gaps in the response. No figure, date or status changes; files
+  bound by a forecast round are recorded as above, and a test refuses such lines from now on.
 - **SitRep 219 alerts for Sud-Ubangi withheld.** The row repeats the one SitRep 210 printed
   for 10 December, and SitRep 219 says that the Sud-Ubangi tables were not updated to the
   day. The national alert total stays as printed.

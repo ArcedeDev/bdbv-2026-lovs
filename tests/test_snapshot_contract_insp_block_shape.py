@@ -122,6 +122,8 @@ class TestDataScaleUsedEnum(unittest.TestCase):
                 test_contract["data_scale_used"] = scale
                 if scale in snapshot_contract.SCALES_REQUIRING_PER_ZONE_BLOCK:
                     test_contract["insp_per_zone_block"] = _good_insp_block()
+                    # The lag sentence describes the block, so the two are replaced together.
+                    test_contract["attribution_lag_disclosure"] = _good_attribution_lag()
                 snapshot_contract.validate_contract(test_contract)
 
     def test_illegal_scale_value_is_rejected(self):
