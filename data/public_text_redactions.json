@@ -1,7 +1,34 @@
 {
  "schema_version": "public-text-redactions/v1",
- "about": "Personal details removed from published records after publication. Frozen forecast rounds bind the promotions by hash; each entry gives the hash before and after, the new wording of each sentence changed, and one hash of everything else in the file, which is the same before and after. The rules are in lovs/text_redactions.py.",
+ "about": "Personal details, and details of how staff and sites are protected, removed from published records after publication. Frozen forecast rounds bind the promotions by hash; each entry gives the hash before and after, the new wording of each sentence changed, and one hash of everything else in the file, which is the same before and after. The rules are in lovs/text_redactions.py.",
  "redactions": [
+  {
+   "path": "data/calibration-resolution-evidence.json",
+   "date": "2026-12-22",
+   "reason": "Details that could identify one person are removed. No figure, date, place of record or status changes.",
+   "texts": [
+    {
+     "pointer": "/evidence/9/note",
+     "text_sha256_before": "db04d70d80ee2d453b6af046c624be3474e46bc398116274faf45f6b3f5a7d7c",
+     "text": "No laboratory-confirmed BDBV case was attributed to a Kisangani health zone between 2026-06-04 and 2026-07-04. INSP SitRep 47 (data 2026-06-30, published 2026-07-02) reports a sample that tested positive in Kisangani, taken from the body of a person who died at PK 51, the Nia-Nia epicentre, and counts that case in Nia-Nia health zone, Ituri. SitRep 54 (2026-07-07) excludes two Kisangani positives on the RADIONE platform from the totals pending RT-PCR validation, one of them linked to Nia-Nia. SitRep 57 (2026-07-10) lists the Kisangani rows (Makiso-Kisangani, Mangobo, Lubunga) as not counted because they are already included in Nia-Nia. SitRep 58 (2026-07-11) is the first to count the Kisangani health zones, after the window closed; it folds the Kisangani rows into the national total, so later tables place in Kisangani zones detections that earlier tables counted in Nia-Nia, possibly including the 29-30 June sample. This entry reads the first SitRep that counts a case in the zone, as the doctrine states. The public calibration record already dates Kisangani's first confirmation 2026-07-11 (bdbv-2026-cal-019). The superseded entry's 2026-06-30 date came from a secondary source, and its place of death (Bunia) is not supported by INSP."
+    }
+   ]
+  },
+  {
+   "path": "data/sitrep_promotions/sitrep-033-2026-06-16.json",
+   "date": "2026-12-22",
+   "reason": "Details that could identify one person are removed. No figure, date, place of record or status changes.",
+   "sha256_before": "ebd7fe11d2a9ea4f3704dab8aaef09cf8b70c84909553b673557918846ec4d79",
+   "sha256_after": "8c0acf5bc0cab3b06034f3d21c96ab33a051613a1d6ba0ec51feb65031d14bef",
+   "rest_sha256": "7da0c382a81599116c704dde2cd93464356469dd9432fae355145a2a5e08a879",
+   "texts": [
+    {
+     "pointer": "/figures/narrative/care_continuity/1",
+     "text_sha256_before": "9dd8ed7a3ce4c89ce2d09114a31fb8f52d01e3176fca60a39eccdc289422399d",
+     "text": "18 new recovered patients included a young child; three recovered patients were people deprived of liberty."
+    }
+   ]
+  },
   {
    "path": "data/sitrep_promotions/sitrep-047-2026-06-30.json",
    "date": "2026-12-22",
@@ -24,6 +51,61 @@
      "pointer": "/review/review_notes/5",
      "text_sha256_before": "6f57014a5a2177340f1dedcda45fc627d084f87731bf9a82acc2eec23a506f63",
      "text": "Imported Tshopo and Haut-Uele cases are counted within Nia-Nia (Ituri): two Wamba/Haut-Uele cases (one death, one living case that fled from Nia-Nia) and one Tshopo case (a person who died at PK 51, sample positive in Kisangani), all attached to the Abanagomu health area of Nia-Nia. The affected-province count stays at 3 and there is no separate Haut-Uele or Tshopo denominator."
+    }
+   ]
+  },
+  {
+   "path": "data/sitrep_promotions/sitrep-090-2026-08-12.json",
+   "date": "2026-12-22",
+   "reason": "Details of how response staff and sites are protected are removed. No figure, date, place of record or status changes.",
+   "sha256_before": "5ceff6f165c0a1a9e45959157e84fd849f1dddc3caf39c1428f9c225b2ea2352",
+   "sha256_after": "d4583c618db420863eb02a883125f02961fac9f2d7d6b7cd9e95a0c0e76c3f61",
+   "rest_sha256": "4a4e6b1d95b970978a1ad02104f70185326ba206f1bd40d2b44d59de26ea4120",
+   "texts": [
+    {
+     "pointer": "/figures/operational_tables/challenges/7",
+     "text_sha256_before": "ff090477da4851a87b836d5617d8614133cb1433a1ed5f41cc2d8ca5e4eee794",
+     "text": "Insecurity around safe and dignified burials, including assaults on teams in Nord-Kivu burial areas."
+    }
+   ]
+  },
+  {
+   "path": "data/sitrep_promotions/sitrep-115-2026-09-06.json",
+   "date": "2026-12-22",
+   "reason": "Details that could identify one person are removed. No figure, date, place of record or status changes.",
+   "sha256_before": "18993955749342db101b38a0ccc1f31478cfb9e6490d754b95aa84e3705584a3",
+   "sha256_after": "f8e96a5ebe494549755cb2d04d3ecc09b7a68a669f987192661f48cc0c237bca",
+   "rest_sha256": "c8edd89d7a9e1ec765bbef585fbf2eaa2c0838593bb98dd0327d24e37228488e",
+   "texts": [
+    {
+     "pointer": "/figures/narrative/challenges/6",
+     "text_sha256_before": "d525fc266684a201c4c6b6d679304fa8bddbe3b1be24c978d158ce2e42e2bd67",
+     "text": "Community resistance persists: in Haut-Uele a confirmed patient who had left care refused to return to the CTE, with 22 contacts listed; in Tshopo there is resistance to investigation, sampling, isolation and transfer, with 10 contacts refusing follow-up at Matete (Mangobo); in Bas-Uele impassable roads and absent mobile coverage in several villages."
+    },
+    {
+     "pointer": "/figures/operational_tables/challenges/6",
+     "text_sha256_before": "d525fc266684a201c4c6b6d679304fa8bddbe3b1be24c978d158ce2e42e2bd67",
+     "text": "Community resistance persists: in Haut-Uele a confirmed patient who had left care refused to return to the CTE, with 22 contacts listed; in Tshopo there is resistance to investigation, sampling, isolation and transfer, with 10 contacts refusing follow-up at Matete (Mangobo); in Bas-Uele impassable roads and absent mobile coverage in several villages."
+    }
+   ]
+  },
+  {
+   "path": "data/sitrep_promotions/sitrep-128-2026-09-19.json",
+   "date": "2026-12-22",
+   "reason": "Details of how response staff and sites are protected are removed. No figure, date, place of record or status changes.",
+   "sha256_before": "1b2ac4362f1b3c7e1101decb32bc65b5d221c559d422d4ceba5a565576e8cb56",
+   "sha256_after": "440737c072d63d2bffb21e3328a57ad9cf2d6e3005f4d233603ea7a2061aa33a",
+   "rest_sha256": "6e61bc8dc341dddc300d1dd664c0ed97ecf36ceae50331b9333bee36f404999b",
+   "texts": [
+    {
+     "pointer": "/figures/operational_tables/challenges/3",
+     "text_sha256_before": "6cef2f05885caeb0f59c721ab260a4f67d1f90d834b8e1e177572d905b9f17c2",
+     "text": "PoE/PoC completeness is 101/105 (96.2%) across four provinces; Sud-Kivu no longer appears in Table 4. Alert encoding in DHIS2 Tracker and team mobility are weak in Rwampara and Bunia, and insecurity is delaying the Avakubi PoC in Ituri."
+    },
+    {
+     "pointer": "/figures/narrative/challenges/3",
+     "text_sha256_before": "6cef2f05885caeb0f59c721ab260a4f67d1f90d834b8e1e177572d905b9f17c2",
+     "text": "PoE/PoC completeness is 101/105 (96.2%) across four provinces; Sud-Kivu no longer appears in Table 4. Alert encoding in DHIS2 Tracker and team mobility are weak in Rwampara and Bunia, and insecurity is delaying the Avakubi PoC in Ituri."
     }
    ]
   },
@@ -63,29 +145,427 @@
    ]
   },
   {
-   "path": "data/sitrep_promotions/sitrep-033-2026-06-16.json",
+   "path": "data/sitrep_promotions/sitrep-163-2026-10-24.json",
    "date": "2026-12-22",
-   "reason": "Details that could identify one person are removed. No figure, date, place of record or status changes.",
-   "sha256_before": "ebd7fe11d2a9ea4f3704dab8aaef09cf8b70c84909553b673557918846ec4d79",
-   "sha256_after": "8c0acf5bc0cab3b06034f3d21c96ab33a051613a1d6ba0ec51feb65031d14bef",
-   "rest_sha256": "7da0c382a81599116c704dde2cd93464356469dd9432fae355145a2a5e08a879",
+   "reason": "Details of how response staff and sites are protected are removed. No figure, date, place of record or status changes.",
+   "sha256_before": "8309c24ae25056821d19af5cadf9de3131bacc6119ccf4217ba67fc2f8996481",
+   "sha256_after": "619f553b78322ccda3d4336d125d5234a43d25bb0c2716fa420cd74a832d26e7",
+   "rest_sha256": "9cbc098865be3cdfc48655624d31bc293983ba68cbd9f401d16af8d50d93d68f",
    "texts": [
     {
-     "pointer": "/figures/narrative/care_continuity/1",
-     "text_sha256_before": "9dd8ed7a3ce4c89ce2d09114a31fb8f52d01e3176fca60a39eccdc289422399d",
-     "text": "18 new recovered patients included a young child; three recovered patients were people deprived of liberty."
+     "pointer": "/figures/operational_tables/challenges/8/finding",
+     "text_sha256_before": "f522733b68d6c00abda0e90069645326cc2842534250af0d738746de13e8428f",
+     "text": "Logistics and security: delivery of care and PCI inputs continued; Starlink renewal was being pursued for 11 North Ubangi zones. Butuhe and Avakubi remained closed due to insecurity."
+    },
+    {
+     "pointer": "/figures/narrative/challenges/8",
+     "text_sha256_before": "f522733b68d6c00abda0e90069645326cc2842534250af0d738746de13e8428f",
+     "text": "Logistics and security: delivery of care and PCI inputs continued; Starlink renewal was being pursued for 11 North Ubangi zones. Butuhe and Avakubi remained closed due to insecurity."
     }
    ]
   },
   {
-   "path": "data/calibration-resolution-evidence.json",
+   "path": "data/sitrep_promotions/sitrep-165-2026-10-26.json",
    "date": "2026-12-22",
-   "reason": "Details that could identify one person are removed. No figure, date, place of record or status changes.",
+   "reason": "Details of how response staff and sites are protected are removed. No figure, date, place of record or status changes.",
+   "sha256_before": "77713c4ae48fc6db8943a6518bf9bbadc43531e47f2eda5c20707a4f12050fda",
+   "sha256_after": "60a26d0ad6b1580d75b809d7fb248fe75174403a0dca15b0546b836ed61173ae",
+   "rest_sha256": "9084479a7ace6abe8f7f7111f1250aec70e02e82a8fcd98f3101b05a026ce7a8",
    "texts": [
     {
-     "pointer": "/evidence/9/note",
-     "text_sha256_before": "db04d70d80ee2d453b6af046c624be3474e46bc398116274faf45f6b3f5a7d7c",
-     "text": "No laboratory-confirmed BDBV case was attributed to a Kisangani health zone between 2026-06-04 and 2026-07-04. INSP SitRep 47 (data 2026-06-30, published 2026-07-02) reports a sample that tested positive in Kisangani, taken from the body of a person who died at PK 51, the Nia-Nia epicentre, and counts that case in Nia-Nia health zone, Ituri. SitRep 54 (2026-07-07) excludes two Kisangani positives on the RADIONE platform from the totals pending RT-PCR validation, one of them linked to Nia-Nia. SitRep 57 (2026-07-10) lists the Kisangani rows (Makiso-Kisangani, Mangobo, Lubunga) as not counted because they are already included in Nia-Nia. SitRep 58 (2026-07-11) is the first to count the Kisangani health zones, after the window closed; it folds the Kisangani rows into the national total, so later tables place in Kisangani zones detections that earlier tables counted in Nia-Nia, possibly including the 29-30 June sample. This entry reads the first SitRep that counts a case in the zone, as the doctrine states. The public calibration record already dates Kisangani's first confirmation 2026-07-11 (bdbv-2026-cal-019). The superseded entry's 2026-06-30 date came from a secondary source, and its place of death (Bunia) is not supported by INSP."
+     "pointer": "/figures/operational_tables/operational_notes/3/observation",
+     "text_sha256_before": "c4bbce70b31e4eae870bacf51c701b38e9980c251c3ecec43112ba756719b369",
+     "text": "2.8.2. Défis - En Ituri, seules 15 ZS affectées sur 28 (53,6 %) sont couvertes, seuls 11 nouveaux cas confirmés sur 32 (34,4 %) ont été pris en charge et la couverture reste incomplète autour des derniers cas de Bunia (5/8) et de Lita (2/3). À la Tshopo, les APS de la ZS de Wanie-Rukula ne sont pas formés et le pilier manque d’unités de communication et de moyens de déplacement. 2.9. Logistique 2.9.1. Principales actions - Au Nord-Kivu, des médicaments et intrants de prise en charge (Humanitarian Action for Africa et Africa CDC), des fournitures de bureau (FHI 360) ainsi que des lits, matelas et tentes (OMS) ont été réceptionnés, et des intrants livrés aux ZS de Beni, Mutwanga, Oicha et Walikale ; une ambulance dédiée aux PoE/PoC a été réceptionnée. Au Bas-Uélé, la construction du CTE de l’HGR Buta et la réhabilitation des bureaux de la DPS se poursuivent, mais 140 litres de gasoil, des ordinateurs, des imprimantes et des scanners font défaut. 2.10. Sécurité 2.10.1. Principales actions - À la Tshopo, les agressions contre les équipes empêchent le suivi de 502 contacts. 2.11. PSEA (Prévention de l'Exploitation et Abus Sexuels) 2.11.1. Principales actions Au Haut-Uélé, 6 agents de distribution des MILDA du BCZS d’Isiro et 12 prestataires du PoC CECCA 16 à Wamba (7 hommes et 5 femmes) ont été sensibilisés sur la PSEA, les mécanismes de référencement et le circuit de signalement. Au niveau national, 2 381 personnes ont été sensibilisées et 59 prestataires briefés au cours de la journée, portant le cumul à 74 091 personnes sensibilisées et à 6 549 staffs et prestataires ayant signé le code de bonne conduite. 2.11.2. Défis - La couverture des zones touchées reste faible : en Ituri, seules 15 ZS sur 36 (41,7 %) connaissent le mécanisme de signalement et seuls 2 partenaires (OMS et IMC) rapportent leurs activités PSEA ; au Nord-Kivu, seules 3 ZS sur 34 (8,8 %) connaissent le mécanisme de signalement ; seules 2 DPS sur 8 (25,0 %) ont rapporté leurs activités PSEA au cours des dernières 24 heures. MESSAGES CLES CHRONOLOGIE DES FAITS CLÉS Au cours des dernières 24 heures, 81 nouveaux cas confirmés ont été notifiés dans les quartes provinces, dont 36 en Ituri, 36 au Nord-Kivu, 6 au Haut-Uélé et 3 à la Tshopo. La transmission reste particulièrement Du 24 avril au 15 mai 2026, l'épidémie est passée de la détection des premiers cas suspects à la confirmation marquée dans les ZS de Beni (22 cas), Mandima (13 cas) et Bunia (9 cas). biologique du virus Ebola Bundibugyo, conduisant à la Parmi les 41 décès confirmés rapportés, 28 sont des décès déclaration officielle de la 17ᵉ épidémie de Maladie à Virus Ebola en République Démocratique du Congo. communautaires (14 en Ituri, 12 au Nord-Kivu et 2 au Haut-Uélé). Le taux de suivi des contacts s’établit à 84,5 % (29 528/34 935), inférieur au seuil Entre le 17 et le 18 mai 2026, les autorités nationales, avec l'appui des partenaires, ont renforcé la riposte par de 95 %, avec les taux les plus faibles à la Tshopo (55,2 %) et au Haut- la déclaration de l'urgence de santé publique de portée Uélé (81,3 %). La situation souligne la nécessité de renforcer la détection nationale puis continentale, accompagnée de la mobilisation des fonds. précoce, le suivi des contacts (notamment à la Tshopo), les enterrements dignes et sécurisés et le transfert des suspects, en particulier aux PoC de Mandima. 8"
+    }
+   ]
+  },
+  {
+   "path": "data/sitrep_promotions/sitrep-169-2026-10-30.json",
+   "date": "2026-12-22",
+   "reason": "Details of how response staff and sites are protected are removed. No figure, date, place of record or status changes.",
+   "sha256_before": "c5d678177e4ad7452a72c04d4d32b4d9136a4a3e68139ea8a3f06c914d470c47",
+   "sha256_after": "91cea2c3fc286e8d8e1c1674a3f0ec167dd8c224c54cdccb3444368e35396b54",
+   "rest_sha256": "049ca302c4ff9aa3bf5a13ad31d218f924c214c7c52eb461bf9323ecbbf80b54",
+   "texts": [
+    {
+     "pointer": "/figures/operational_tables/challenges/6/finding",
+     "text_sha256_before": "a3798a5922b8b3bc2f9b390da32a35c66bc642a1bc66b05157ea90214b1e9f78",
+     "text": "Haut-Uele: 3/5 vehicles received and 460 L fuel. Bas-Uele: five WHO motorcycles received, Buta CTE construction 50%, diesel/computers/printers lacking. Bafwasende CTE building and Maboya PoC cabin burned; threats against Beach Bolebole staff reported."
+    },
+    {
+     "pointer": "/figures/narrative/challenges/6",
+     "text_sha256_before": "a3798a5922b8b3bc2f9b390da32a35c66bc642a1bc66b05157ea90214b1e9f78",
+     "text": "Haut-Uele: 3/5 vehicles received and 460 L fuel. Bas-Uele: five WHO motorcycles received, Buta CTE construction 50%, diesel/computers/printers lacking. Bafwasende CTE building and Maboya PoC cabin burned; threats against Beach Bolebole staff reported."
+    }
+   ]
+  },
+  {
+   "path": "data/sitrep_promotions/sitrep-170-2026-10-31.json",
+   "date": "2026-12-22",
+   "reason": "Details of how response staff and sites are protected are removed. No figure, date, place of record or status changes.",
+   "sha256_before": "0f66abda6ffd665b1af50a50d555712e1e45318d060dfe09fb89bf96f6b4e3ae",
+   "sha256_after": "9ec3c6fdc2bcb7ee6c3bb6bd088bf1c672b9fd341a5f52134cafacf2c1c7a5dc",
+   "rest_sha256": "dfca398b81e67c478265547b583ebf95439ad4d464159411ea9383433a9d38ba",
+   "texts": [
+    {
+     "pointer": "/figures/operational_tables/challenges/7/finding",
+     "text_sha256_before": "4ea1a602880f1b8145d495b11dbff84cc2adcdc18f9fb2dcf3949c9cadea54db",
+     "text": "Nord-Kivu Beni laboratory requests extraction/PCR kits,printer cartridges and sample racks;four ESS kitted and ultra-cold chain activated. Tshopo laboratory near stockout of MVE buffer,two Radione modules broken,solar regulator failing evenings;59/107 ESS kitted. Haut-Uele three Wamba ESS kitted and stock sheets recommended;nutrition inputs lacking. Bas-Uele20 priority ESS lack mattresses and17/20 lack water cisterns. Source attributes Bafwasende CTE fire to pressure-group youth;no independent attribution inferred. Buta airport PoC visited and a community-death alert relayed. Haut-Uele security data untransmitted."
+    },
+    {
+     "pointer": "/figures/narrative/challenges/7",
+     "text_sha256_before": "8efe7b4f8a9a0b19c79bf8e67feb80b922bd41a4e6eee97de621c2e99d35b663",
+     "text": "Nord-Kivu Beni laboratory requests extraction/PCR kits,printer cartridges and sample racks;four ESS kitted and ultra-cold chain activated. Tshopo laboratory near stockout of MVE buffer,two Radione modules broken,solar regulator failing evenings;59/107 ESS kitted. Haut-Uele three Wamba ESS kitted and stock sheets recommended;nutrition inputs lacking. Bas-Uele 20 priority ESS lack mattresses and 17/20 lack water cisterns. Source attributes Bafwasende CTE fire to pressure-group youth;no independent attribution inferred. Buta airport PoC visited and a community-death alert relayed. Haut-Uele security data untransmitted."
+    }
+   ]
+  },
+  {
+   "path": "data/sitrep_promotions/sitrep-180-2026-11-10.json",
+   "date": "2026-12-22",
+   "reason": "Details of how response staff and sites are protected are removed. No figure, date, place of record or status changes.",
+   "sha256_before": "ad5d3fd5860e4624e1999cfcc57729c60aa816bb729529858640fc59e2d91352",
+   "sha256_after": "ec7167e61d122bd08c1c85267e71dd7a369f07db875952dca96c91e4de01436a",
+   "rest_sha256": "73e195cceee90d499d07200db6975046ccb6edf43303a797c60236831ede2c34",
+   "texts": [
+    {
+     "pointer": "/figures/operational_tables/challenges/0/finding",
+     "text_sha256_before": "122548cce21353d9a95a5b40f7d1ee1655365127a2c0ed523b469892104781ed",
+     "text": "Publisher reports insecurity and persistent threats against response teams in Tshopo (Bafwasende, Kabondo and Mangobo); the Butuhe PoC (Nord-Kivu) still closed since a September security incident; some PoC transfers of febrile travellers in Ituri delayed for lack of ambulances; 4 bodies intercepted at Tshopo PoCs, 3 of them carried by motorcycle without control measures on the Banalia axis; one body conveyed into the DRC from a neighbouring country, with route and dates withheld here and no test result or case status stated; community resistance overcome around a suspect case in Haut-Uele; and in Bas-Uele too little transport and no diesel in stock. The Butuhe closure (SR178, SR179) and the Tshopo threats at Bafwasende, Kabondo and Mangobo (SR173) were printed before. No intervention effect is established."
+    },
+    {
+     "pointer": "/figures/narrative/challenges/0",
+     "text_sha256_before": "122548cce21353d9a95a5b40f7d1ee1655365127a2c0ed523b469892104781ed",
+     "text": "Publisher reports insecurity and persistent threats against response teams in Tshopo (Bafwasende, Kabondo and Mangobo); the Butuhe PoC (Nord-Kivu) still closed since a September security incident; some PoC transfers of febrile travellers in Ituri delayed for lack of ambulances; 4 bodies intercepted at Tshopo PoCs, 3 of them carried by motorcycle without control measures on the Banalia axis; one body conveyed into the DRC from a neighbouring country, with route and dates withheld here and no test result or case status stated; community resistance overcome around a suspect case in Haut-Uele; and in Bas-Uele too little transport and no diesel in stock. The Butuhe closure (SR178, SR179) and the Tshopo threats at Bafwasende, Kabondo and Mangobo (SR173) were printed before. No intervention effect is established."
+    }
+   ]
+  },
+  {
+   "path": "data/sitrep_promotions/sitrep-181-2026-11-11.json",
+   "date": "2026-12-22",
+   "reason": "Details of how response staff and sites are protected are removed. No figure, date, place of record or status changes.",
+   "sha256_before": "a25e1ffdd994fe4816b0eb0a918adb82533b1b4fbf060e293648886c5adfd639",
+   "sha256_after": "2ce2af78e956246edf660b954bbf5a15ad05297aff9ffe7277db480639516575",
+   "rest_sha256": "f646c843e90098e0e6c7d48e9ea5dca5f3fff2d4de2f94b633cb71b913e1903b",
+   "texts": [
+    {
+     "pointer": "/figures/operational_tables/challenges/0/finding",
+     "text_sha256_before": "5d47c8f054a0fe034b4d2a4a5adc7f3df19d235f082c27fd3f46399b7811606c",
+     "text": "Publisher reports insecurity and persistent threats against response teams in Tshopo (Bafwasende, Kabondo and Mangobo); threats from some local groups against response infrastructure at Mangote in the Beni health zone (Nord-Kivu); PoE/PoC out of service because of insecurity (Avakubi and Butuhe are named), strikes or late payment, and too few isolation facilities at ports and barriers, notably in Sud-Kivu; a strike by providers at the CTE in Kasenyi over unpaid wages and 14 patients not fed in the Mandima health zone (Ituri); a strike at Tchomia and input shortages at Mandima and Mambasa for decontamination; in Tshopo, 7 burial alerts with no safe burial carried out; a laboratory reagent stock-out (MVE buffer) with diesel running low for the incinerator and generator; and in Bas-Uele too little transport and no diesel in stock; and the vaccination section reports 195 vaccine doses at risk of expiry or loss. The Tshopo threats (SR173, SR180), the Avakubi closure (SR173 to SR177, SR179), the Butuhe closure (SR171, SR178 to SR180), the Kasenyi strike (SR171, SR173 to SR175, SR178, SR179), the Tchomia strike (SR179, SR180) and the Bas-Uele security and fuel lines (SR180) were printed before. No intervention effect is established."
+    },
+    {
+     "pointer": "/figures/narrative/challenges/0",
+     "text_sha256_before": "5d47c8f054a0fe034b4d2a4a5adc7f3df19d235f082c27fd3f46399b7811606c",
+     "text": "Publisher reports insecurity and persistent threats against response teams in Tshopo (Bafwasende, Kabondo and Mangobo); threats from some local groups against response infrastructure at Mangote in the Beni health zone (Nord-Kivu); PoE/PoC out of service because of insecurity (Avakubi and Butuhe are named), strikes or late payment, and too few isolation facilities at ports and barriers, notably in Sud-Kivu; a strike by providers at the CTE in Kasenyi over unpaid wages and 14 patients not fed in the Mandima health zone (Ituri); a strike at Tchomia and input shortages at Mandima and Mambasa for decontamination; in Tshopo, 7 burial alerts with no safe burial carried out; a laboratory reagent stock-out (MVE buffer) with diesel running low for the incinerator and generator; and in Bas-Uele too little transport and no diesel in stock; and the vaccination section reports 195 vaccine doses at risk of expiry or loss. The Tshopo threats (SR173, SR180), the Avakubi closure (SR173 to SR177, SR179), the Butuhe closure (SR171, SR178 to SR180), the Kasenyi strike (SR171, SR173 to SR175, SR178, SR179), the Tchomia strike (SR179, SR180) and the Bas-Uele security and fuel lines (SR180) were printed before. No intervention effect is established."
+    }
+   ]
+  },
+  {
+   "path": "data/sitrep_promotions/sitrep-184-2026-11-14.json",
+   "date": "2026-12-22",
+   "reason": "Details of how response staff and sites are protected are removed. No figure, date, place of record or status changes.",
+   "sha256_before": "053561120d6eb7800833235ed5e6fff5c443eb6cb6ce33a0a1be298249008f4a",
+   "sha256_after": "90a12a20c76160ddd4e1fc749a937ed8b0fbf5b892a6c1ecc5be5c46464b9f19",
+   "rest_sha256": "996e6592bf27a797b0442803184c95feee3a47a818ae3aaeffb0c553103c890b",
+   "texts": [
+    {
+     "pointer": "/figures/operational_tables/challenges/0/finding",
+     "text_sha256_before": "8a98d86969c3264ee818b1ba9a1a50b56f280152b5887b2397091606b8b0b177",
+     "text": "Publisher reports no safe burial by the dedicated teams in Bas-Uele, with 4 community deaths reported but not handled that day, and no nutritional support for suspects in isolation there; 1 safe burial not carried out in Haut-Uele because of community resistance; 5 bodies not swabbed in Tshopo because of resistance or difficulties; a failed safe-burial attempt in Sud-Ubangi, where most health facilities lack waste sorting, water supply and adequate sanitation; in Nord-Ubangi a non-operational laboratory with 51 samples awaiting analysis, poor communication networks, too little communication credit for contact tracing and active case search, and shortages of basic goods; and in Nord-Kivu a shortage of UHT milk for infants aged 6 to 23 months and 247 vaccine doses left of 3 600 received. No intervention effect is established."
+    },
+    {
+     "pointer": "/figures/narrative/challenges/0",
+     "text_sha256_before": "8a98d86969c3264ee818b1ba9a1a50b56f280152b5887b2397091606b8b0b177",
+     "text": "Publisher reports no safe burial by the dedicated teams in Bas-Uele, with 4 community deaths reported but not handled that day, and no nutritional support for suspects in isolation there; 1 safe burial not carried out in Haut-Uele because of community resistance; 5 bodies not swabbed in Tshopo because of resistance or difficulties; a failed safe-burial attempt in Sud-Ubangi, where most health facilities lack waste sorting, water supply and adequate sanitation; in Nord-Ubangi a non-operational laboratory with 51 samples awaiting analysis, poor communication networks, too little communication credit for contact tracing and active case search, and shortages of basic goods; and in Nord-Kivu a shortage of UHT milk for infants aged 6 to 23 months and 247 vaccine doses left of 3 600 received. No intervention effect is established."
+    }
+   ]
+  },
+  {
+   "path": "data/sitrep_promotions/sitrep-190-2026-11-20.json",
+   "date": "2026-12-22",
+   "reason": "Details of how response staff and sites are protected are removed. No figure, date, place of record or status changes.",
+   "sha256_before": "8d29f6d3e02fe6b60f19d9e26c352a92885e167d4c99a39bc0f6eec2b4012a8d",
+   "sha256_after": "6ad4f16284ea9d234c2cef1b203ea65f196adf1751698b7543756bc6d9259337",
+   "rest_sha256": "d361ac1af1b225208569c41fe5e72ba0ead793cf62637c75781be9a899a3699f",
+   "texts": [
+    {
+     "pointer": "/figures/operational_tables/challenges/0/finding",
+     "text_sha256_before": "3fec663f8eaee8081b8de355f738fd93c54aa14003efeb08ee3d3b0cadbab2ac",
+     "text": "Publisher reports insufficient IPC teams and supplies in five Ituri zones and a strike in Tchomia; low reception capacity at some Ituri CTE/CT and 14 patients without food in Mandima; in Nord-Ubangi a mobility problem, no water point at the referral hospital, shortages of protective and IPC materials and no triage or dedicated latrines and showers in Wapinda, and in Yakoma untrained staff, no triage or isolation, an unfenced waste area, too few handwashing stations, mattresses and covers, no SOPs or protective equipment, too few hygienists and supervisors and no computer; in Sud-Ubangi one health centre without trained IPC staff, a waste area, triage, water and sanitation infrastructure or IPC kits; in Bas-Uele a need for IT equipment and fuel (none in stock); in Haut-Uele a need for nutrients for specific diets; and in Nord-Kivu one control point closed after a security incident. Ituri reports 25 of 46 rings opened, 81 of 86 households and 9 of 12 health facilities decontaminated, and CREC reports from 10 of 28 zones (36%). No intervention effect is established."
+    },
+    {
+     "pointer": "/figures/narrative/challenges/0",
+     "text_sha256_before": "3fec663f8eaee8081b8de355f738fd93c54aa14003efeb08ee3d3b0cadbab2ac",
+     "text": "Publisher reports insufficient IPC teams and supplies in five Ituri zones and a strike in Tchomia; low reception capacity at some Ituri CTE/CT and 14 patients without food in Mandima; in Nord-Ubangi a mobility problem, no water point at the referral hospital, shortages of protective and IPC materials and no triage or dedicated latrines and showers in Wapinda, and in Yakoma untrained staff, no triage or isolation, an unfenced waste area, too few handwashing stations, mattresses and covers, no SOPs or protective equipment, too few hygienists and supervisors and no computer; in Sud-Ubangi one health centre without trained IPC staff, a waste area, triage, water and sanitation infrastructure or IPC kits; in Bas-Uele a need for IT equipment and fuel (none in stock); in Haut-Uele a need for nutrients for specific diets; and in Nord-Kivu one control point closed after a security incident. Ituri reports 25 of 46 rings opened, 81 of 86 households and 9 of 12 health facilities decontaminated, and CREC reports from 10 of 28 zones (36%). No intervention effect is established."
+    }
+   ]
+  },
+  {
+   "path": "data/sitrep_promotions/sitrep-191-2026-11-21.json",
+   "date": "2026-12-22",
+   "reason": "Details of how response staff and sites are protected are removed. No figure, date, place of record or status changes.",
+   "sha256_before": "8473d736eeca40f3f9f325733fae10928904aa8b2b3a75818805eb1626049da9",
+   "sha256_after": "dbd0cb20ba4177ecdc8d47c655fa01a8322510c75d5b4508ad5bdc8a1bf2e052",
+   "rest_sha256": "6e8bda0b108f33f9d5ac9a02a2631ce7c0f1f447f3bfa6afd10f6a93d9f60a95",
+   "texts": [
+    {
+     "pointer": "/figures/preserved_conflicts/20",
+     "text_sha256_before": "41c9cca9bc61e8263330000c83451fee02e8b327c8a73af9fd3d4450708605fb",
+     "text": "Repeats not promoted as new SR191 events: the Bas-Uele logistics line (15 solar kits and works at 80% and 60%) and security line restate SR190; the Tshopo logistics line (start of construction of an isolation centre and the need for motorcycles) restates SR189; the Nord-Kivu security line restates SR190; the PoE/PoC narrative events restate SR190 (see above)."
+    },
+    {
+     "pointer": "/figures/operational_tables/operational_notes/20",
+     "text_sha256_before": "41c9cca9bc61e8263330000c83451fee02e8b327c8a73af9fd3d4450708605fb",
+     "text": "Repeats not promoted as new SR191 events: the Bas-Uele logistics line (15 solar kits and works at 80% and 60%) and security line restate SR190; the Tshopo logistics line (start of construction of an isolation centre and the need for motorcycles) restates SR189; the Nord-Kivu security line restates SR190; the PoE/PoC narrative events restate SR190 (see above)."
+    }
+   ]
+  },
+  {
+   "path": "data/sitrep_promotions/sitrep-192-2026-11-22.json",
+   "date": "2026-12-22",
+   "reason": "Details of how response staff and sites are protected are removed. No figure, date, place of record or status changes.",
+   "sha256_before": "e2229e0a41a94e8130c92a556859151eac9ba78d6eebba1a4479237560f6efbe",
+   "sha256_after": "30cafd33f5e1c7b4935791065d45b8ed3365b0569d6aa7d4c617337fe98e2ae4",
+   "rest_sha256": "875e7bbeef7a3027e418451b3befacf6d93917d3682622313894cba06a04350a",
+   "texts": [
+    {
+     "pointer": "/figures/preserved_conflicts/19",
+     "text_sha256_before": "a1beea4f613143bdb4c09d14a81f045472b9a0623581e647debae6107284fd82",
+     "text": "Verbatim or near-verbatim repeats of SR191, not promoted as new SR192 events: the Tshopo and Bas-Uele continuity-of-care lines, the Nord-Kivu CREC line, the Tshopo security line (temporary suspension of response activities in one zone), the Bas-Uele security and logistics content, the Haut-Uele CREC counts (119, 412, 160, 169 and 5, printed in a different order) with its 9 community alerts and the refusal of 2 suspects, the Tshopo CREC totals (241 activities, 1 636 people; the sex split 555 and 1 081 is new), and the Haut-Uele care census and meal line."
+    },
+    {
+     "pointer": "/figures/operational_tables/operational_notes/19",
+     "text_sha256_before": "a1beea4f613143bdb4c09d14a81f045472b9a0623581e647debae6107284fd82",
+     "text": "Verbatim or near-verbatim repeats of SR191, not promoted as new SR192 events: the Tshopo and Bas-Uele continuity-of-care lines, the Nord-Kivu CREC line, the Tshopo security line (temporary suspension of response activities in one zone), the Bas-Uele security and logistics content, the Haut-Uele CREC counts (119, 412, 160, 169 and 5, printed in a different order) with its 9 community alerts and the refusal of 2 suspects, the Tshopo CREC totals (241 activities, 1 636 people; the sex split 555 and 1 081 is new), and the Haut-Uele care census and meal line."
+    }
+   ]
+  },
+  {
+   "path": "data/sitrep_promotions/sitrep-197-2026-11-27.json",
+   "date": "2026-12-22",
+   "reason": "Details of how response staff and sites are protected are removed. No figure, date, place of record or status changes.",
+   "sha256_before": "3a1fb09d76015552ebf72ad5115376944434bc29d91b56c47e1001eb3fa94fd7",
+   "sha256_after": "7df87f4ceace5ad1ed48cdd3ade9dce5a9e17da39fc84c265aadd15c153abcbb",
+   "rest_sha256": "ea74fd64965715c18079fa91ef01f9f64063208ce7dd394deaa71d54a580e353",
+   "texts": [
+    {
+     "pointer": "/figures/operational_tables/challenges/0/finding",
+     "text_sha256_before": "e5a31619aacf3763463e4b6f3296979a83d96083a5e7ce9ca5d50b290b3f0a96",
+     "text": "Publisher reports two Ituri control points temporarily stopped because of insecurity, and screening refusals and rumours there (a perception that staff seek money, claims that the water carries the virus, and fear of stigma after recovery); one Nord-Kivu control point still non-functional after an earlier security incident; 3 Haut-Uele control points not transmitting data because of network problems; community resistance and refusal of body bags behind 3 failed burials in Nord-Kivu; low reporting of community deaths and low community engagement in Bas-Uele, with 0 burials and 3 swabs; low staff vaccination in assessed Tshopo facilities (57.1% and 16.7%) with no effective triage; and a cumulative of 53 front-line workers infected in Haut-Uele since the start (in an IPC line that repeats SR196 verbatim). IPC counts: Nord-Kivu 28 of 54 rings opened (51.9%), 22 of 33 health facilities (66.7%) and 12 of 48 households (25%) decontaminated, with a mean IPC score of 47.3% in 11 assessed facilities; Ituri 22 of 29 rings (75.9%), 39 of 52 households (75.0%) and 8 of 9 facilities (88.9%); Tshopo a cumulative 109 of 109 facilities and 64 of 67 households (95.5%) decontaminated; Sud-Ubangi 3 of 6 rings (50%), 4 of 4 households and 2 of 2 facilities; Nord-Ubangi 2 of 2 facilities. Burials: Nord-Kivu 89 for 122 death alerts to handle (94 new, the same count as SR196, and 28 carried over), 79 bodies swabbed and 3 failures; Ituri 59 of 81, 5 bodies swabbed, 18 failures (22%) and 14 postponed; Haut-Uele 58 of 71 alerts, 7 in progress, 14 postponed and 7 swabs; Tshopo 11 burials for 11 alerts (4 postponed) and 4 swabs. No intervention effect is established."
+    },
+    {
+     "pointer": "/figures/narrative/challenges/0",
+     "text_sha256_before": "e5a31619aacf3763463e4b6f3296979a83d96083a5e7ce9ca5d50b290b3f0a96",
+     "text": "Publisher reports two Ituri control points temporarily stopped because of insecurity, and screening refusals and rumours there (a perception that staff seek money, claims that the water carries the virus, and fear of stigma after recovery); one Nord-Kivu control point still non-functional after an earlier security incident; 3 Haut-Uele control points not transmitting data because of network problems; community resistance and refusal of body bags behind 3 failed burials in Nord-Kivu; low reporting of community deaths and low community engagement in Bas-Uele, with 0 burials and 3 swabs; low staff vaccination in assessed Tshopo facilities (57.1% and 16.7%) with no effective triage; and a cumulative of 53 front-line workers infected in Haut-Uele since the start (in an IPC line that repeats SR196 verbatim). IPC counts: Nord-Kivu 28 of 54 rings opened (51.9%), 22 of 33 health facilities (66.7%) and 12 of 48 households (25%) decontaminated, with a mean IPC score of 47.3% in 11 assessed facilities; Ituri 22 of 29 rings (75.9%), 39 of 52 households (75.0%) and 8 of 9 facilities (88.9%); Tshopo a cumulative 109 of 109 facilities and 64 of 67 households (95.5%) decontaminated; Sud-Ubangi 3 of 6 rings (50%), 4 of 4 households and 2 of 2 facilities; Nord-Ubangi 2 of 2 facilities. Burials: Nord-Kivu 89 for 122 death alerts to handle (94 new, the same count as SR196, and 28 carried over), 79 bodies swabbed and 3 failures; Ituri 59 of 81, 5 bodies swabbed, 18 failures (22%) and 14 postponed; Haut-Uele 58 of 71 alerts, 7 in progress, 14 postponed and 7 swabs; Tshopo 11 burials for 11 alerts (4 postponed) and 4 swabs. No intervention effect is established."
+    }
+   ]
+  },
+  {
+   "path": "data/sitrep_promotions/sitrep-201-2026-12-01.json",
+   "date": "2026-12-22",
+   "reason": "Details of how response staff and sites are protected are removed. No figure, date, place of record or status changes.",
+   "sha256_before": "fa2b017716abb577fae82458d14e0abac4f5bcb38f6db21687b5759d9768766e",
+   "sha256_after": "51e33ceecaa4b45e42daf8248603064ae2c6b6190e46f35b459d7d8a00b10fe0",
+   "rest_sha256": "bc81f3e39a9a728952e864a44bf1b7bfb366e906493c6465ab81331104bcc4f3",
+   "texts": [
+    {
+     "pointer": "/figures/operational_tables/challenges/0/finding",
+     "text_sha256_before": "20df81b853e97bb39e54c585e57bf3966c3d7955e1df7f2796e28b48ac0cc2cb",
+     "text": "In Nord-Kivu, an attempted sabotage of a health centre by armed individuals was contained, and community resistance prevented the swabbing and securing of one body. In Haut-Uele, residents of two health areas in one zone fled after an armed incursion, and the publisher reports a search for the community health workers and contacts concerned. Burial counts: Nord-Kivu 66 burials for 68 death alerts with 58 bodies swabbed; Ituri 43 burials for 60 alerts (72%) with 14 bodies secured and swabbed. IPC counts: Nord-Kivu 14 of 25 rings opened (56%), 22 of 25 health facilities decontaminated (88%) and 9 households decontaminated; Ituri 5 of 5 rings and 12 of 12 households or facilities. No intervention effect is established."
+    },
+    {
+     "pointer": "/figures/narrative/challenges/0",
+     "text_sha256_before": "20df81b853e97bb39e54c585e57bf3966c3d7955e1df7f2796e28b48ac0cc2cb",
+     "text": "In Nord-Kivu, an attempted sabotage of a health centre by armed individuals was contained, and community resistance prevented the swabbing and securing of one body. In Haut-Uele, residents of two health areas in one zone fled after an armed incursion, and the publisher reports a search for the community health workers and contacts concerned. Burial counts: Nord-Kivu 66 burials for 68 death alerts with 58 bodies swabbed; Ituri 43 burials for 60 alerts (72%) with 14 bodies secured and swabbed. IPC counts: Nord-Kivu 14 of 25 rings opened (56%), 22 of 25 health facilities decontaminated (88%) and 9 households decontaminated; Ituri 5 of 5 rings and 12 of 12 households or facilities. No intervention effect is established."
+    }
+   ]
+  },
+  {
+   "path": "data/sitrep_promotions/sitrep-202-2026-12-02.json",
+   "date": "2026-12-22",
+   "reason": "Details of how response staff and sites are protected are removed. No figure, date, place of record or status changes.",
+   "sha256_before": "fa36e15ee6bf1d5af50349829045723b6216963b0c97de72fa87fcce1a785078",
+   "sha256_after": "7dfbed554f5da4940840ea5d360caa1cb3946133d8d50bc2d418f12be72df252",
+   "rest_sha256": "81f3c85df618d91fbf13da3822c4ded2fe37cd1677241920707a6761fdd87a9e",
+   "texts": [
+    {
+     "pointer": "/figures/preserved_conflicts/17",
+     "text_sha256_before": "8e9425269a9fc3a950d384353f0ff6e21b6f7ea8365c36c53ef8613eac9c69fd",
+     "text": "Repeats: the Nord-Kivu counts of children under 5 (62), critical patients (26), separated children in a nursery (172) and unstable confirmed patients (12), the Haut-Uele meal counts for contacts (70) and companions (51), restate SR201, and the Bas-Uele security line largely restates SR201. None is promoted as a new SR202 event. The continuity of care and PSEA sections report Ituri workshops and training sessions only."
+    },
+    {
+     "pointer": "/figures/operational_tables/operational_notes/17",
+     "text_sha256_before": "8e9425269a9fc3a950d384353f0ff6e21b6f7ea8365c36c53ef8613eac9c69fd",
+     "text": "Repeats: the Nord-Kivu counts of children under 5 (62), critical patients (26), separated children in a nursery (172) and unstable confirmed patients (12), the Haut-Uele meal counts for contacts (70) and companions (51), restate SR201, and the Bas-Uele security line largely restates SR201. None is promoted as a new SR202 event. The continuity of care and PSEA sections report Ituri workshops and training sessions only."
+    },
+    {
+     "pointer": "/figures/operational_tables/challenges/0/finding",
+     "text_sha256_before": "991e553b590663607a5372bd9edfb709706fb5aa24f7cdddd7ce38755452248f",
+     "text": "Publisher reports 2 Tshopo suspects validated at control points but not referred to a treatment centre because of a delay of the investigation team; community feedback and rumours about fees paid at a Tshopo treatment centre; delivery of 100 motorbikes and 5 ambulances to Nord-Kivu zones. IPC counts: Nord-Kivu 15 of 23 rings opened (65.2%), 13 of 19 health facilities (68.4%) and 6 of 26 households (23.1%) decontaminated, with 78 of 80 community deaths given a safe burial; Ituri 23 of 30 rings opened, 62 households and 11 facilities decontaminated. Burials: Nord-Kivu 78 for 80 alerts with 75 bodies swabbed; Ituri 74 for 92 alerts (80%) with 71 of 77 bodies swabbed; Haut-Uele 2 burials with 1 body swabbed; Bas-Uele 2 body swabs. No intervention effect is established."
+    },
+    {
+     "pointer": "/figures/narrative/challenges/0",
+     "text_sha256_before": "991e553b590663607a5372bd9edfb709706fb5aa24f7cdddd7ce38755452248f",
+     "text": "Publisher reports 2 Tshopo suspects validated at control points but not referred to a treatment centre because of a delay of the investigation team; community feedback and rumours about fees paid at a Tshopo treatment centre; delivery of 100 motorbikes and 5 ambulances to Nord-Kivu zones. IPC counts: Nord-Kivu 15 of 23 rings opened (65.2%), 13 of 19 health facilities (68.4%) and 6 of 26 households (23.1%) decontaminated, with 78 of 80 community deaths given a safe burial; Ituri 23 of 30 rings opened, 62 households and 11 facilities decontaminated. Burials: Nord-Kivu 78 for 80 alerts with 75 bodies swabbed; Ituri 74 for 92 alerts (80%) with 71 of 77 bodies swabbed; Haut-Uele 2 burials with 1 body swabbed; Bas-Uele 2 body swabs. No intervention effect is established."
+    }
+   ]
+  },
+  {
+   "path": "data/sitrep_promotions/sitrep-203-2026-12-03.json",
+   "date": "2026-12-22",
+   "reason": "Details of how response staff and sites are protected are removed. No figure, date, place of record or status changes.",
+   "sha256_before": "7fd8797e0586d3df1da68a3f6247b6ae07e13507ac3105f8946503bbea150e77",
+   "sha256_after": "814ae41ddb1b02634e4defbe5fa4654e1dbccb3a940c934d24954a1332432dee",
+   "rest_sha256": "4d443d6329411c1909bdc6beaddedb1f0ce7875d8dc28fb078d2e0bbb2ef3722",
+   "texts": [
+    {
+     "pointer": "/figures/preserved_conflicts/20",
+     "text_sha256_before": "3235a94f4563bd550bdc98d3ae4e31c5039a78d9d14f8ea1fe11006ea4b528b6",
+     "text": "Repeats: the Haut-Uele vaccination values repeat SR202 (see above). The Bas-Uele security line partly restates SR202 and adds an armed incursion reported without looting, kidnapping or loss of life. The Ituri mental-health line repeats SR202's count of zones covered; no other counted line repeats SR202, and none is promoted. The continuity of care section reports nothing."
+    },
+    {
+     "pointer": "/figures/operational_tables/operational_notes/20",
+     "text_sha256_before": "3235a94f4563bd550bdc98d3ae4e31c5039a78d9d14f8ea1fe11006ea4b528b6",
+     "text": "Repeats: the Haut-Uele vaccination values repeat SR202 (see above). The Bas-Uele security line partly restates SR202 and adds an armed incursion reported without looting, kidnapping or loss of life. The Ituri mental-health line repeats SR202's count of zones covered; no other counted line repeats SR202, and none is promoted. The continuity of care section reports nothing."
+    },
+    {
+     "pointer": "/figures/operational_tables/challenges/0/finding",
+     "text_sha256_before": "09c08da3da021e37e42803abcec49dfd26f86f914d4c57a025c0105e947f241d",
+     "text": "Publisher reports major security and operational incidents in Tshopo, including community resistance and threats or aggression against responders; an armed incursion in one Bas-Uele zone without looting, kidnapping or loss of life; bodies intercepted by Ituri control points, some in contexts of insecurity, moved without an immediate swab amid community reticence (rumours and fear of stigma); a Tshopo suspect validated at a control point and not yet referred to a treatment centre because of a delay of the investigation team; and 4 vaccine doses left in stock in Nord-Kivu. IPC counts: Nord-Kivu 44 of 54 rings opened (81.5%), 21 of 26 health facilities (80.8%) and 38 of 52 households decontaminated; Ituri 10 of 16 rings opened and 22 households decontaminated; Haut-Uele 8 of 13 rings opened. Burials: Nord-Kivu 74 for 80 community death alerts (92.5%); Ituri 47 of 76 eligible (82 alerts processed) with 11 bodies swabbed; Haut-Uele 5 with 5 bodies swabbed; Tshopo 2; Bas-Uele 2 post-mortem swabs. No intervention effect is established."
+    },
+    {
+     "pointer": "/figures/narrative/challenges/0",
+     "text_sha256_before": "09c08da3da021e37e42803abcec49dfd26f86f914d4c57a025c0105e947f241d",
+     "text": "Publisher reports major security and operational incidents in Tshopo, including community resistance and threats or aggression against responders; an armed incursion in one Bas-Uele zone without looting, kidnapping or loss of life; bodies intercepted by Ituri control points, some in contexts of insecurity, moved without an immediate swab amid community reticence (rumours and fear of stigma); a Tshopo suspect validated at a control point and not yet referred to a treatment centre because of a delay of the investigation team; and 4 vaccine doses left in stock in Nord-Kivu. IPC counts: Nord-Kivu 44 of 54 rings opened (81.5%), 21 of 26 health facilities (80.8%) and 38 of 52 households decontaminated; Ituri 10 of 16 rings opened and 22 households decontaminated; Haut-Uele 8 of 13 rings opened. Burials: Nord-Kivu 74 for 80 community death alerts (92.5%); Ituri 47 of 76 eligible (82 alerts processed) with 11 bodies swabbed; Haut-Uele 5 with 5 bodies swabbed; Tshopo 2; Bas-Uele 2 post-mortem swabs. No intervention effect is established."
+    }
+   ]
+  },
+  {
+   "path": "data/sitrep_promotions/sitrep-204-2026-12-04.json",
+   "date": "2026-12-22",
+   "reason": "Details of how response staff and sites are protected are removed. No figure, date, place of record or status changes.",
+   "sha256_before": "84d043d362425286656149a7c45aa64553f13ec9b617fdcf895a8e024cde8cb7",
+   "sha256_after": "ccfe65a56eb63e45a3530fe24e489ae0f070a206840edcbc36aaf6ef0da6c7ac",
+   "rest_sha256": "975358b9a746b552060620b7bafdc46b28375ff99eaf1aceaa3dc5b505220ba0",
+   "texts": [
+    {
+     "pointer": "/figures/operational_tables/challenges/0/finding",
+     "text_sha256_before": "b2be557539b59c07177f441c84a9f4762d34baf8e9dcdcfdf37238eb1e2c89f1",
+     "text": "Publisher reports recurrent delays in paying responders' bonuses (September and October depending on the province) with a risk of demotivation; a shortage of transport (motorcycles and fuel), absent or slow ambulances for transferring alerts, and a lack of standard shelters and temporary isolation sites at several control points; persistent threats on some operational axes in Nord-Kivu; and in Tshopo, no burial or swab for any of 12 burial alerts, attributed to a shortage of trained morgue staff, the lack of incinerators and team motivation, with only 2 samples taken among 19 validated suspects and no swab for the death alerts. Burials: Nord-Kivu 67 for 88 death alerts, with 76 bodies swabbed, one sampling failure and 2 bodies neither secured nor swabbed; Ituri 54 of 63 alerts processed (86%) with 47 bodies swabbed; Haut-Uele 3 with 3 bodies swabbed; Bas-Uele 1 death alert with no burial or swab; Nord-Ubangi 1 alert and 1 burial. IPC counts: Nord-Kivu 30 of 38 rings opened (78.9%), 22 of 29 health facilities (printed 75.8%) and 21 of 43 households (48.8%) decontaminated; Ituri 26 of 35 rings opened, 40 of 51 households and 8 of 9 facilities decontaminated; Haut-Uele 1 of 1 ring opened, 4 of 8 households and 2 of 2 facilities decontaminated. No intervention effect is established."
+    },
+    {
+     "pointer": "/figures/narrative/challenges/0",
+     "text_sha256_before": "b2be557539b59c07177f441c84a9f4762d34baf8e9dcdcfdf37238eb1e2c89f1",
+     "text": "Publisher reports recurrent delays in paying responders' bonuses (September and October depending on the province) with a risk of demotivation; a shortage of transport (motorcycles and fuel), absent or slow ambulances for transferring alerts, and a lack of standard shelters and temporary isolation sites at several control points; persistent threats on some operational axes in Nord-Kivu; and in Tshopo, no burial or swab for any of 12 burial alerts, attributed to a shortage of trained morgue staff, the lack of incinerators and team motivation, with only 2 samples taken among 19 validated suspects and no swab for the death alerts. Burials: Nord-Kivu 67 for 88 death alerts, with 76 bodies swabbed, one sampling failure and 2 bodies neither secured nor swabbed; Ituri 54 of 63 alerts processed (86%) with 47 bodies swabbed; Haut-Uele 3 with 3 bodies swabbed; Bas-Uele 1 death alert with no burial or swab; Nord-Ubangi 1 alert and 1 burial. IPC counts: Nord-Kivu 30 of 38 rings opened (78.9%), 22 of 29 health facilities (printed 75.8%) and 21 of 43 households (48.8%) decontaminated; Ituri 26 of 35 rings opened, 40 of 51 households and 8 of 9 facilities decontaminated; Haut-Uele 1 of 1 ring opened, 4 of 8 households and 2 of 2 facilities decontaminated. No intervention effect is established."
+    }
+   ]
+  },
+  {
+   "path": "data/sitrep_promotions/sitrep-206-2026-12-06.json",
+   "date": "2026-12-22",
+   "reason": "Details of how response staff and sites are protected are removed. No figure, date, place of record or status changes.",
+   "sha256_before": "c7cf0bd91e00394a5f1c10a4b15cfe8da6c1f0ae56a4525e18af870a5e5ef13c",
+   "sha256_after": "7d1214a0685a4e1ee4419072f416d4c01f372c086716633f6211b921cdff8d8f",
+   "rest_sha256": "edc3e29b479852a302664395464df6574e46a76bae7fae345737e7bb0ad27ba9",
+   "texts": [
+    {
+     "pointer": "/figures/preserved_conflicts/12",
+     "text_sha256_before": "ccda0c54dd078f4eda922df1ca1874e10d977e5206f2fc22a75800f136a47cdb",
+     "text": "Repeats: the Nord-Kivu security line repeats SR205 word for word; it is not promoted as a new event. The Haut-Uele vaccination values, the Haut-Uele points of entry values, the Haut-Uele CREC counts and the Sud-Ubangi care values repeat SR205. No other counted line repeats SR205. No continuity of care section is printed."
+    },
+    {
+     "pointer": "/figures/operational_tables/operational_notes/12",
+     "text_sha256_before": "ccda0c54dd078f4eda922df1ca1874e10d977e5206f2fc22a75800f136a47cdb",
+     "text": "Repeats: the Nord-Kivu security line repeats SR205 word for word; it is not promoted as a new event. The Haut-Uele vaccination values, the Haut-Uele points of entry values, the Haut-Uele CREC counts and the Sud-Ubangi care values repeat SR205. No other counted line repeats SR205. No continuity of care section is printed."
+    }
+   ]
+  },
+  {
+   "path": "data/sitrep_promotions/sitrep-209-2026-12-09.json",
+   "date": "2026-12-22",
+   "reason": "Details of how response staff and sites are protected are removed. No figure, date, place of record or status changes.",
+   "sha256_before": "5fb955de1b036db9ac99b3cf013eafc08171c3a2bce7a065ef55225c32563272",
+   "sha256_after": "924e745ead14eed12baeb321b403e99295b16b2c8c19cf5f524ae85787586a43",
+   "rest_sha256": "12f5637ec34b1db76233b7671d6744009d4ef0b717756d781a9adc9521468304",
+   "texts": [
+    {
+     "pointer": "/figures/operational_tables/challenges/0/finding",
+     "text_sha256_before": "710b893ffb00d8ed597c95e48a733ddf72213d9fc9c370f6402e9f58b9b4820e",
+     "text": "Publisher reports uneven completeness and timeliness of reports across zones and control points (connectivity, mobility and missing detail by health area), a lack of operational data sharing between pillars, low motivation of providers linked to payments, and a need for integrated data harmonisation and resources to close infrastructure, supply and care gaps; incomplete activation of control points, low reporting completeness in some provinces and refused or incomplete transfers; family refusals of sampling and swabs and non-conforming or pending samples; missing water, storage, triage and vehicles, end-of-day carry-overs of burial alerts, swab failures and a lack of incinerators; provider motivation and specific supplies, with industrial action at one transit centre; community resistance, rumours and complaints; and insufficient psychosocial coverage. Burials: Nord-Kivu 72 carried over from the day before (SR208 printed 89 carried to the next day), 92 alerts received, 87 burials, 83 bodies swabbed with no failure and 76 carried to the next day (72 + 92 - 87 = 77, not 76); Ituri 108 alerts (13 carried over from the day before, where SR208 printed 13 at the end of the day and 14 carried to the next day), 62 burials (printed 57.4%; 62/108 = 57.4%), 79 of 91 bodies swabbed with 16 failures (printed 15%; 79 + 16 = 95, not 91) and 27 carried to the end of the day; Haut-Uele 7 alerts, 6 burials, 1 failure, 6 bodies swabbed and none carried over; Tshopo 1 burial and 1 swab on 8 community alerts. Infection prevention counts: Nord-Kivu 37 of 49 rings opened (75.5%), 21 of 29 health facilities decontaminated (72.4%), 24 of 49 households decontaminated (49.0%), 5 of 24 households supplied (20.8%), no infected health worker among 40 cases reported, 21 facility assessments with a mean score of 32.5% and 4 of 21 facilities with one-way triage; Ituri 19 of 23 rings opened, 55 of 59 households and 9 of 11 health facilities decontaminated, and 18 of 38 ambulances working; Haut-Uele a cumulative of 57 front-line workers infected (as in SR208) and ring and household ratios printed as 1/0; Bas-Uele 20 of 20 facilities followed (as in SR208), 96 of 96 providers and 19 of 19 hygienists briefed; Sud-Ubangi no ring opened on the day, with cumulative counts that agree with Table 1. No intervention effect is established."
+    },
+    {
+     "pointer": "/figures/narrative/challenges/0",
+     "text_sha256_before": "710b893ffb00d8ed597c95e48a733ddf72213d9fc9c370f6402e9f58b9b4820e",
+     "text": "Publisher reports uneven completeness and timeliness of reports across zones and control points (connectivity, mobility and missing detail by health area), a lack of operational data sharing between pillars, low motivation of providers linked to payments, and a need for integrated data harmonisation and resources to close infrastructure, supply and care gaps; incomplete activation of control points, low reporting completeness in some provinces and refused or incomplete transfers; family refusals of sampling and swabs and non-conforming or pending samples; missing water, storage, triage and vehicles, end-of-day carry-overs of burial alerts, swab failures and a lack of incinerators; provider motivation and specific supplies, with industrial action at one transit centre; community resistance, rumours and complaints; and insufficient psychosocial coverage. Burials: Nord-Kivu 72 carried over from the day before (SR208 printed 89 carried to the next day), 92 alerts received, 87 burials, 83 bodies swabbed with no failure and 76 carried to the next day (72 + 92 - 87 = 77, not 76); Ituri 108 alerts (13 carried over from the day before, where SR208 printed 13 at the end of the day and 14 carried to the next day), 62 burials (printed 57.4%; 62/108 = 57.4%), 79 of 91 bodies swabbed with 16 failures (printed 15%; 79 + 16 = 95, not 91) and 27 carried to the end of the day; Haut-Uele 7 alerts, 6 burials, 1 failure, 6 bodies swabbed and none carried over; Tshopo 1 burial and 1 swab on 8 community alerts. Infection prevention counts: Nord-Kivu 37 of 49 rings opened (75.5%), 21 of 29 health facilities decontaminated (72.4%), 24 of 49 households decontaminated (49.0%), 5 of 24 households supplied (20.8%), no infected health worker among 40 cases reported, 21 facility assessments with a mean score of 32.5% and 4 of 21 facilities with one-way triage; Ituri 19 of 23 rings opened, 55 of 59 households and 9 of 11 health facilities decontaminated, and 18 of 38 ambulances working; Haut-Uele a cumulative of 57 front-line workers infected (as in SR208) and ring and household ratios printed as 1/0; Bas-Uele 20 of 20 facilities followed (as in SR208), 96 of 96 providers and 19 of 19 hygienists briefed; Sud-Ubangi no ring opened on the day, with cumulative counts that agree with Table 1. No intervention effect is established."
+    }
+   ]
+  },
+  {
+   "path": "data/sitrep_promotions/sitrep-210-2026-12-10.json",
+   "date": "2026-12-22",
+   "reason": "Details of how response staff and sites are protected are removed. No figure, date, place of record or status changes.",
+   "sha256_before": "93620964ccf0f198f08f57d000661779a128384a1abff5be6e7b2ed0a7cb32dc",
+   "sha256_after": "104b65e2f6a032b2dfd84327af16e670345ec91a5bbaefbfcf6e27acfe1a65a4",
+   "rest_sha256": "89b6ad65c44809630263885e4e86fb79bd648b07aada97f0909b2c2265239556",
+   "texts": [
+    {
+     "pointer": "/figures/operational_tables/challenges/0/finding",
+     "text_sha256_before": "f0845b35b537ce3c5096dce450cbe255171e0aae2f2338436a4e50a783522017",
+     "text": "Publisher reports insecurity, community resistance, refusals of control, transfer, body handling or sampling, and social tension (industrial action by providers, claims for bonuses or payments, and hostility towards teams or facilities) disrupting contact follow-up, evacuations and access; broken-down or missing ambulances, gaps in equipment, water, triage and laboratory storage, missing childcare or reinsertion kits, weak completeness and timeliness of reports and occasional food shortages; population movement, lost-to-follow-up and partly covered areas, gaps between expected and notified alerts, refused transfers, suspects not brought in and patients admitted late or in critical condition; security incidents and refusals at control points; heat and lack of cold storage for samples and reagents, and non-conforming samples; delays in ring opening and decontamination and a lack of water and sanitation partners; limited ambulances, patients leaving care or refusing admission, and food and nutrition gaps for patients; rumours and unanswered complaints; unpaid bonuses for psychosocial staff; and weak knowledge of the sexual exploitation and abuse reporting mechanism (3 of 34 zones informed, printed 8.8%). Burials: Nord-Kivu 75 death alerts received plus 98 carried over (SR209 printed 76 carried to the next day), 62 burials (57 bodies swabbed + 5 swab failures = 62) and 89 carried to the next day (98 + 75 - 62 = 111, not 89); Tshopo 13 burial alerts (7 + 3 + 3) with no swab and no burial yet; Haut-Uele 3 alerts, 3 burials and 3 bodies swabbed, none carried over. No Ituri burial line is printed. Infection prevention counts: Nord-Kivu 31 of 43 rings opened (printed 72%), 31 of 32 health facilities decontaminated (96.9%), 24 of 44 households decontaminated (54.5%), 9 of 24 households supplied (37.5%), 2 infected health workers among 37 cases reported and 12 facility assessments with a mean score of 44.5%; Ituri 20 of 23 rings opened, 33 of 43 households and 16 of 19 health facilities decontaminated; Haut-Uele 1 of 1 ring opened and 1 of 1 household decontaminated, with a cumulative of 57 front-line workers infected (as in SR209); Bas-Uele 20 of 20 facilities followed (as in SR209), 80 of 80 providers and 27 of 27 hygienists briefed; Tshopo 32 facilities followed with 192 providers briefed and 13 front-line workers assessed (2 at high risk). No intervention effect is established."
+    },
+    {
+     "pointer": "/figures/narrative/challenges/0",
+     "text_sha256_before": "f0845b35b537ce3c5096dce450cbe255171e0aae2f2338436a4e50a783522017",
+     "text": "Publisher reports insecurity, community resistance, refusals of control, transfer, body handling or sampling, and social tension (industrial action by providers, claims for bonuses or payments, and hostility towards teams or facilities) disrupting contact follow-up, evacuations and access; broken-down or missing ambulances, gaps in equipment, water, triage and laboratory storage, missing childcare or reinsertion kits, weak completeness and timeliness of reports and occasional food shortages; population movement, lost-to-follow-up and partly covered areas, gaps between expected and notified alerts, refused transfers, suspects not brought in and patients admitted late or in critical condition; security incidents and refusals at control points; heat and lack of cold storage for samples and reagents, and non-conforming samples; delays in ring opening and decontamination and a lack of water and sanitation partners; limited ambulances, patients leaving care or refusing admission, and food and nutrition gaps for patients; rumours and unanswered complaints; unpaid bonuses for psychosocial staff; and weak knowledge of the sexual exploitation and abuse reporting mechanism (3 of 34 zones informed, printed 8.8%). Burials: Nord-Kivu 75 death alerts received plus 98 carried over (SR209 printed 76 carried to the next day), 62 burials (57 bodies swabbed + 5 swab failures = 62) and 89 carried to the next day (98 + 75 - 62 = 111, not 89); Tshopo 13 burial alerts (7 + 3 + 3) with no swab and no burial yet; Haut-Uele 3 alerts, 3 burials and 3 bodies swabbed, none carried over. No Ituri burial line is printed. Infection prevention counts: Nord-Kivu 31 of 43 rings opened (printed 72%), 31 of 32 health facilities decontaminated (96.9%), 24 of 44 households decontaminated (54.5%), 9 of 24 households supplied (37.5%), 2 infected health workers among 37 cases reported and 12 facility assessments with a mean score of 44.5%; Ituri 20 of 23 rings opened, 33 of 43 households and 16 of 19 health facilities decontaminated; Haut-Uele 1 of 1 ring opened and 1 of 1 household decontaminated, with a cumulative of 57 front-line workers infected (as in SR209); Bas-Uele 20 of 20 facilities followed (as in SR209), 80 of 80 providers and 27 of 27 hygienists briefed; Tshopo 32 facilities followed with 192 providers briefed and 13 front-line workers assessed (2 at high risk). No intervention effect is established."
+    }
+   ]
+  },
+  {
+   "path": "data/sitrep_promotions/sitrep-211-2026-12-11.json",
+   "date": "2026-12-22",
+   "reason": "Details of how response staff and sites are protected are removed. No figure, date, place of record or status changes.",
+   "sha256_before": "37bb598e57448298aaf9a4bab7d7fe05182e83f0750111465277bfcb08ea2c41",
+   "sha256_after": "76ed07f59a476514ed8c8fb635ad60df29fe439741569dfeccafadaf3d7303bd",
+   "rest_sha256": "5eeeff6f9cc555c8be338c630ad1f99482f85056fb18a099a6dedb81c5b5f3b8",
+   "texts": [
+    {
+     "pointer": "/figures/operational_tables/challenges/0/finding",
+     "text_sha256_before": "db90d62ecd55ed4aa2fbbcc9c833d202557e93bf74884f27650ddb506c625d03",
+     "text": "Publisher reports refusals of isolation and of sampling on deaths linked to community resistance and rumours, insecurity in some zones, industrial action by health staff, gaps in mobility, infrastructure and supplies, and weak governance and accountability (irregular attendance at coordination meetings, slow follow-up of recommendations, and tensions over the validation and payment of providers); refusals of isolation (8 cases reported in Tshopo) that prevent the transfer of every validated alert, resistance that slows the reporting of alerts and deaths, and a low rate of swabs on bodies because families refuse; non-functional border health services in Bas-Uele and a refusal of investigation and transfer at a control point; heat in laboratory rooms in Bas-Uele with no freezer or refrigerator; advanced degradation of water and sanitation infrastructure in priority facilities in Bas-Uele and water problems in most assessed facilities (109 of 124 in Tshopo); a looming shortage of protective equipment at a Tshopo treatment centre (need of 10 000 for a use of about 120 a day) and a lack of chairs at a treatment centre; assaults on response workers and late payment of community engagement staff in Tshopo; no childcare in the affected zones of Haut-Uele and suspects who resist and are hard to locate; 114 motorcycles missing in Tshopo, 200 thermometers needed for contact follow-up, and gaps in mobility and communication in Bas-Uele; a payment team held in Bas-Uele by people whose files had been invalidated, and duplicated names on Tshopo pay lists; and weak knowledge of the sexual exploitation and abuse reporting mechanism (3 of 34 zones informed, printed 8.8%, with 2 partners reporting in Nord-Kivu; as in SR209 and SR210). Burials: Nord-Kivu 57 burials of 80 death alerts received (printed 71.3%; 57/80 = 71.3%) with 68 bodies swabbed; Tshopo 17 burial alerts, all in the community (10 + 2 + 2 + 2 + 1 = 17), 1 swab and no complete burial reported; Haut-Uele 4 alerts, 3 burials (2 + 1) and 3 swabs, none carried over; Ituri 83 alerts (23 carried over), 67 of 80 burials (printed 83.8%; 67/80 = 83.8%), 61 of 79 bodies swabbed and 8 swab failures (61 + 8 = 69, not 79); Bas-Uele 8 alerts, 1 burial, 3 swabs and none carried over, with complete burials lacking in 6 zones. Infection prevention counts: Nord-Kivu 31 of 36 planned rings opened (printed 86%), 22 of 26 health facilities decontaminated (84.6%), 26 of 40 households decontaminated (65%) and 11 facility assessments with a mean score of 36.8%; Ituri 17 of 23 rings opened, 38 of 48 households and 8 of 9 health facilities decontaminated; Haut-Uele 3 of 3 rings opened and 1 of 1 household decontaminated on its summary table, while the same line prints the decontamination of 3 households and 1 facility, with a cumulative of 57 front-line workers infected (as in SR209 and SR210) and 2 of 2 new confirmed cases of the day covered; Bas-Uele 20 of 20 facilities followed (as in SR210), 53 of 53 providers and 16 of 16 hygienists briefed; Tshopo 23 facilities followed in 5 zones with 186 providers briefed, 45 front-line workers assessed (9 at high risk) and a cumulative of 115 of 115 facilities and 72 of 77 households with confirmed cases decontaminated; Nord-Ubangi two facility assessments (31% and 50%) and 8 front-line workers and 8 hygienists trained. No intervention effect is established."
+    },
+    {
+     "pointer": "/figures/narrative/challenges/0",
+     "text_sha256_before": "db90d62ecd55ed4aa2fbbcc9c833d202557e93bf74884f27650ddb506c625d03",
+     "text": "Publisher reports refusals of isolation and of sampling on deaths linked to community resistance and rumours, insecurity in some zones, industrial action by health staff, gaps in mobility, infrastructure and supplies, and weak governance and accountability (irregular attendance at coordination meetings, slow follow-up of recommendations, and tensions over the validation and payment of providers); refusals of isolation (8 cases reported in Tshopo) that prevent the transfer of every validated alert, resistance that slows the reporting of alerts and deaths, and a low rate of swabs on bodies because families refuse; non-functional border health services in Bas-Uele and a refusal of investigation and transfer at a control point; heat in laboratory rooms in Bas-Uele with no freezer or refrigerator; advanced degradation of water and sanitation infrastructure in priority facilities in Bas-Uele and water problems in most assessed facilities (109 of 124 in Tshopo); a looming shortage of protective equipment at a Tshopo treatment centre (need of 10 000 for a use of about 120 a day) and a lack of chairs at a treatment centre; assaults on response workers and late payment of community engagement staff in Tshopo; no childcare in the affected zones of Haut-Uele and suspects who resist and are hard to locate; 114 motorcycles missing in Tshopo, 200 thermometers needed for contact follow-up, and gaps in mobility and communication in Bas-Uele; a payment team held in Bas-Uele by people whose files had been invalidated, and duplicated names on Tshopo pay lists; and weak knowledge of the sexual exploitation and abuse reporting mechanism (3 of 34 zones informed, printed 8.8%, with 2 partners reporting in Nord-Kivu; as in SR209 and SR210). Burials: Nord-Kivu 57 burials of 80 death alerts received (printed 71.3%; 57/80 = 71.3%) with 68 bodies swabbed; Tshopo 17 burial alerts, all in the community (10 + 2 + 2 + 2 + 1 = 17), 1 swab and no complete burial reported; Haut-Uele 4 alerts, 3 burials (2 + 1) and 3 swabs, none carried over; Ituri 83 alerts (23 carried over), 67 of 80 burials (printed 83.8%; 67/80 = 83.8%), 61 of 79 bodies swabbed and 8 swab failures (61 + 8 = 69, not 79); Bas-Uele 8 alerts, 1 burial, 3 swabs and none carried over, with complete burials lacking in 6 zones. Infection prevention counts: Nord-Kivu 31 of 36 planned rings opened (printed 86%), 22 of 26 health facilities decontaminated (84.6%), 26 of 40 households decontaminated (65%) and 11 facility assessments with a mean score of 36.8%; Ituri 17 of 23 rings opened, 38 of 48 households and 8 of 9 health facilities decontaminated; Haut-Uele 3 of 3 rings opened and 1 of 1 household decontaminated on its summary table, while the same line prints the decontamination of 3 households and 1 facility, with a cumulative of 57 front-line workers infected (as in SR209 and SR210) and 2 of 2 new confirmed cases of the day covered; Bas-Uele 20 of 20 facilities followed (as in SR210), 53 of 53 providers and 16 of 16 hygienists briefed; Tshopo 23 facilities followed in 5 zones with 186 providers briefed, 45 front-line workers assessed (9 at high risk) and a cumulative of 115 of 115 facilities and 72 of 77 households with confirmed cases decontaminated; Nord-Ubangi two facility assessments (31% and 50%) and 8 front-line workers and 8 hygienists trained. No intervention effect is established."
+    }
+   ]
+  },
+  {
+   "path": "data/sitrep_promotions/sitrep-212-2026-12-12.json",
+   "date": "2026-12-22",
+   "reason": "Details of how response staff and sites are protected are removed. No figure, date, place of record or status changes.",
+   "sha256_before": "cc77a0e15fc1746b112110c46dca5b14d8636898a842e9d33e5e6eba6701b6ba",
+   "sha256_after": "1e616f75da2ddb7e8ce6da029b2ad3eae1f7ebad44e1d58cd535f7fd8f18967b",
+   "rest_sha256": "c31534944b9f24d67e82b5b08fb7601c27d946f753db61ec0b2431718dedde60",
+   "texts": [
+    {
+     "pointer": "/figures/preserved_conflicts/23",
+     "text_sha256_before": "4b0fde1dd0a8d98356284338687e5c3567b6e88efe116522720a32fcb934ac0e",
+     "text": "Repeats: the counted sentences repeating SR211 word for word are the zones-without-a-new-case sentence, the front-line worker breakdown and the vaccination challenge sentence on partial contact coverage in Tshopo (25% and 37.5% in two zones). The Figure 2 caption also repeats. Two challenge sentences repeat SR211's word for word: the security challenge (a pay team held by people whose files had been invalidated, duplicate names on pay lists) and the laboratory heat challenge. Values repeated in reworded lines: every cell of the Sud-Ubangi Table 3 row (SR210's 10 December row, not promoted); the Sud-Ubangi PoE/PoC line (SR210's values, not promoted); the whole Haut-Uele infection prevention line (2 of 2 confirmed cases of the day, 3 of 3 rings opened, 1 of 1 household decontaminated, no facility, and 3 households and 1 facility decontaminated in one health area, as SR211); the Haut-Uele community engagement counts (6 community alerts with 2 death alerts, 210 home visits reaching 2 101 people, 5 educational talks reaching 181 and 5 school sessions reaching 2 019, as SR211); the challenge values of 114 motorcycles, 200 thermometers and 109 of 124 facilities with water problems (as SR211); the Haut-Uele care census and occupancy rates (as SR211, closing with 4 admissions and 4 exits); and the two deceased-alert cells of the Ituri Table 3 row. None is promoted as a new event; the Haut-Uele care census and occupancy and the two Ituri deceased-alert cells are kept as printed as the day's values, because they close or are dated to the day."
+    },
+    {
+     "pointer": "/figures/operational_tables/operational_notes/23",
+     "text_sha256_before": "4b0fde1dd0a8d98356284338687e5c3567b6e88efe116522720a32fcb934ac0e",
+     "text": "Repeats: the counted sentences repeating SR211 word for word are the zones-without-a-new-case sentence, the front-line worker breakdown and the vaccination challenge sentence on partial contact coverage in Tshopo (25% and 37.5% in two zones). The Figure 2 caption also repeats. Two challenge sentences repeat SR211's word for word: the security challenge (a pay team held by people whose files had been invalidated, duplicate names on pay lists) and the laboratory heat challenge. Values repeated in reworded lines: every cell of the Sud-Ubangi Table 3 row (SR210's 10 December row, not promoted); the Sud-Ubangi PoE/PoC line (SR210's values, not promoted); the whole Haut-Uele infection prevention line (2 of 2 confirmed cases of the day, 3 of 3 rings opened, 1 of 1 household decontaminated, no facility, and 3 households and 1 facility decontaminated in one health area, as SR211); the Haut-Uele community engagement counts (6 community alerts with 2 death alerts, 210 home visits reaching 2 101 people, 5 educational talks reaching 181 and 5 school sessions reaching 2 019, as SR211); the challenge values of 114 motorcycles, 200 thermometers and 109 of 124 facilities with water problems (as SR211); the Haut-Uele care census and occupancy rates (as SR211, closing with 4 admissions and 4 exits); and the two deceased-alert cells of the Ituri Table 3 row. None is promoted as a new event; the Haut-Uele care census and occupancy and the two Ituri deceased-alert cells are kept as printed as the day's values, because they close or are dated to the day."
+    },
+    {
+     "pointer": "/figures/operational_tables/challenges/0/finding",
+     "text_sha256_before": "0038aef4e3f6e9856714edb35b8715743860317ca986ec6d0695aaeb6f4160ea",
+     "text": "Publisher reports tension and delays around payments to response members and providers, including a pay team held by people whose files had been invalidated, and industrial action by health workers affecting health areas and facilities; refusals of isolation and transfer (18 suspects not isolated after refusal in Tshopo), community resistance and weak reporting of alerts, including community deaths, and a low share of bodies swabbed; a lack of shelters at control points, refusals by some transporters to cooperate and rumours and distrust among travellers; heat in laboratory rooms with no freezer or refrigerator (as in SR211); weak community infection prevention, a lack of partners and of supplies (in Tshopo 79 of 124 facilities supplied, 807 of 1 400 providers trained and water problems in 109 of 124 facilities, as in SR211) and triage that does not always work; delays in building or rehabilitating treatment centres and a lack of equipment and chairs; partial vaccination coverage of listed contacts in Tshopo (25% and 37.5% in two zones, as in SR211); hostility towards teams, weak community feedback and late payment of community engagement members; a need to train psychosocial workers and to supply communication units and motorcycles; a mobility gap (114 motorcycles needed by the Tshopo estimate, as in SR211) and 200 thermometers needed for contact tracing teams (as in SR211); duplicate names on pay lists (as in SR211); and weak knowledge of the sexual exploitation and abuse reporting mechanism (4 of 34 zones informed, printed 11.8%, with one partner reporting). Burials: Nord-Kivu 72 death alerts received plus 76 carried over, 59 burials, 58 bodies swabbed with 4 swab failures (58 + 4 = 62, not 59), 78 carried to the next day (76 + 72 - 59 = 89, not 78) and 3 bodies not secured after families refused the body bag; Haut-Uele 5 alerts, 5 burials and 5 bodies swabbed, none carried over; Tshopo 12 community burial alerts with 3 swabs and no burial completed; Ituri, in its infection prevention line, 67 burial alerts (8 carried over), 50 burials (printed 74.6%), 52 of 58 bodies swabbed and 8 carried at the end of the day (67 - 50 = 17, not 8). Infection prevention counts: Nord-Kivu 30 of 52 rings opened (57.7%), 19 of 32 health facilities decontaminated (59.4%), 5 of 31 households decontaminated (16.1%), 8 facility assessments with a mean score of 38.6% and 1 infected front-line worker; Ituri 15 of 18 rings opened, 32 of 42 households, 8 of 9 health facilities and 1 of 1 school decontaminated; Haut-Uele 3 of 3 rings opened and 1 of 1 household decontaminated (as in SR211, whose values the whole Haut-Uele line repeats); Bas-Uele 15 of 15 facilities followed, 56 of 56 providers and 15 of 15 hygienists briefed; Tshopo training of 15 supervisors closed and 20 front-line workers assessed (6 at high risk); Sud-Ubangi 15 front-line providers briefed. No intervention effect is established."
+    },
+    {
+     "pointer": "/figures/narrative/challenges/0",
+     "text_sha256_before": "0038aef4e3f6e9856714edb35b8715743860317ca986ec6d0695aaeb6f4160ea",
+     "text": "Publisher reports tension and delays around payments to response members and providers, including a pay team held by people whose files had been invalidated, and industrial action by health workers affecting health areas and facilities; refusals of isolation and transfer (18 suspects not isolated after refusal in Tshopo), community resistance and weak reporting of alerts, including community deaths, and a low share of bodies swabbed; a lack of shelters at control points, refusals by some transporters to cooperate and rumours and distrust among travellers; heat in laboratory rooms with no freezer or refrigerator (as in SR211); weak community infection prevention, a lack of partners and of supplies (in Tshopo 79 of 124 facilities supplied, 807 of 1 400 providers trained and water problems in 109 of 124 facilities, as in SR211) and triage that does not always work; delays in building or rehabilitating treatment centres and a lack of equipment and chairs; partial vaccination coverage of listed contacts in Tshopo (25% and 37.5% in two zones, as in SR211); hostility towards teams, weak community feedback and late payment of community engagement members; a need to train psychosocial workers and to supply communication units and motorcycles; a mobility gap (114 motorcycles needed by the Tshopo estimate, as in SR211) and 200 thermometers needed for contact tracing teams (as in SR211); duplicate names on pay lists (as in SR211); and weak knowledge of the sexual exploitation and abuse reporting mechanism (4 of 34 zones informed, printed 11.8%, with one partner reporting). Burials: Nord-Kivu 72 death alerts received plus 76 carried over, 59 burials, 58 bodies swabbed with 4 swab failures (58 + 4 = 62, not 59), 78 carried to the next day (76 + 72 - 59 = 89, not 78) and 3 bodies not secured after families refused the body bag; Haut-Uele 5 alerts, 5 burials and 5 bodies swabbed, none carried over; Tshopo 12 community burial alerts with 3 swabs and no burial completed; Ituri, in its infection prevention line, 67 burial alerts (8 carried over), 50 burials (printed 74.6%), 52 of 58 bodies swabbed and 8 carried at the end of the day (67 - 50 = 17, not 8). Infection prevention counts: Nord-Kivu 30 of 52 rings opened (57.7%), 19 of 32 health facilities decontaminated (59.4%), 5 of 31 households decontaminated (16.1%), 8 facility assessments with a mean score of 38.6% and 1 infected front-line worker; Ituri 15 of 18 rings opened, 32 of 42 households, 8 of 9 health facilities and 1 of 1 school decontaminated; Haut-Uele 3 of 3 rings opened and 1 of 1 household decontaminated (as in SR211, whose values the whole Haut-Uele line repeats); Bas-Uele 15 of 15 facilities followed, 56 of 56 providers and 15 of 15 hygienists briefed; Tshopo training of 15 supervisors closed and 20 front-line workers assessed (6 at high risk); Sud-Ubangi 15 front-line providers briefed. No intervention effect is established."
     }
    ]
   }

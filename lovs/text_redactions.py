@@ -1,6 +1,6 @@
-"""Personal details removed from published records after publication.
+"""Personal and protection details removed from published records after publication.
 
-A few reviewed SitRep promotions described one identifiable person. Frozen forecast rounds bind those files by
+A few reviewed SitRep promotions described one identifiable person, or how response staff and sites are protected. Frozen forecast rounds bind those files by
 SHA-256, and the resolution evidence feed refuses a rewritten note, so a silent edit would break both. Each
 removal is therefore recorded in ``data/public_text_redactions.json``: the file's hash before and after, the
 place of every sentence changed with its new wording, and one hash of everything else in the file. That last
