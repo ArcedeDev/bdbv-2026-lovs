@@ -12,6 +12,11 @@
   Ituri contact rows of SitReps 171, 175, 181 and 199 (repeats of earlier editions), and the
   control-point tables of SitReps 176 and 177 (repeats of SitRep 175). No national case or
   death total, forecast or dated snapshot changes.
+- **Details of individual people removed.** Four reviewed editions (SitReps 33, 47, 144 and
+  150), the source manifest and one resolution note described one identifiable person each. Those sentences now give only what the record needs. No figure, date, outcome
+  or status changes. `data/public_text_redactions.json` records each change to a file that a
+  frozen forecast round binds, with a hash showing that everything else in the file is the
+  same; the resolver accepts only those changes. A test refuses such details from now on.
 - **SitRep 219 alerts for Sud-Ubangi withheld.** The row repeats the one SitRep 210 printed
   for 10 December, and SitRep 219 says that the Sud-Ubangi tables were not updated to the
   day. The national alert total stays as printed.

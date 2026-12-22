@@ -10,13 +10,13 @@ promotions still carry the bytes their rounds recorded.
 from __future__ import annotations
 
 import copy
-import hashlib
 import json
 import pathlib
 import unittest
 
 from lovs import sitrep_corrections as C
 from lovs import sitrep_promotions
+from lovs import text_redactions
 
 REPO_ROOT = pathlib.Path(__file__).resolve().parent.parent
 ROUNDS_DIR = REPO_ROOT / "data" / "model-tournament" / "rounds"
@@ -121,8 +121,8 @@ class TestReviewedCorrections(unittest.TestCase):
                 if not row["path"].startswith("data/sitrep_promotions/"):
                     continue
                 with self.subTest(round=path.name, promotion=row["path"]):
-                    actual = hashlib.sha256((REPO_ROOT / row["path"]).read_bytes()).hexdigest()
-                    self.assertEqual(row["sha256"], actual)
+                    data = (REPO_ROOT / row["path"]).read_bytes()
+                    self.assertTrue(text_redactions.accepts(row["path"], row["sha256"], data), "changed outside a recorded redaction")
                 bound += 1
         self.assertGreater(bound, 0)
 

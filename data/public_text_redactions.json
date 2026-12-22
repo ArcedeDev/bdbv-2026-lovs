@@ -1,0 +1,93 @@
+{
+ "schema_version": "public-text-redactions/v1",
+ "about": "Personal details removed from published records after publication. Frozen forecast rounds bind the promotions by hash; each entry gives the hash before and after, the new wording of each sentence changed, and one hash of everything else in the file, which is the same before and after. The rules are in lovs/text_redactions.py.",
+ "redactions": [
+  {
+   "path": "data/sitrep_promotions/sitrep-047-2026-06-30.json",
+   "date": "2026-12-22",
+   "reason": "Details that could identify one person are removed. No figure, date, place of record or status changes.",
+   "sha256_before": "8363b312dbc307319bb12a8bdaddbe9add0f74719d1750d599b8189b99134d7e",
+   "sha256_after": "aa42368df9923264449a2249c9eddbe0c982c4f0c8f9cec3816a5ffd465ce354",
+   "rest_sha256": "500c2f5008d235cb072a524e8195ae4eb6e9fe091920c2b949bd98e8366e5224",
+   "texts": [
+    {
+     "pointer": "/figures/narrative/highlights/3",
+     "text_sha256_before": "bbbb630f83bcb273b54c489852e019c6f9f49194a389b09d8a982dcff2751b99",
+     "text": "Investigations of 29 June events notified two confirmed cases in Wamba ZS (Haut-Uele province; one death and one living case that fled from Nia-Nia) and one confirmed case in Tshopo province (a person who died at PK 51, the Nia-Nia epicenter, and whose sample tested positive in Kisangani). All were attached to and counted within the Nia-Nia health zone (Abanagomu health area), Ituri."
+    },
+    {
+     "pointer": "/figures/preserved_conflicts/4",
+     "text_sha256_before": "e1bf39f889fa3ac7d70ae4cd4a5a43443063b17f3877350e03413760ac75b89e",
+     "text": "Imported cases in Tshopo and Haut-Uele provinces are administratively counted within the Nia-Nia health zone (Ituri): two Wamba ZS (Haut-Uele) cases (one death, one living case that fled from Nia-Nia) and one Tshopo case (a person who died at PK 51, the Nia-Nia epicenter, and whose sample tested positive in Kisangani), all attached to the Abanagomu health area of Nia-Nia. The affected-province count remains 3; there is no separate Haut-Uele or Tshopo denominator."
+    },
+    {
+     "pointer": "/review/review_notes/5",
+     "text_sha256_before": "6f57014a5a2177340f1dedcda45fc627d084f87731bf9a82acc2eec23a506f63",
+     "text": "Imported Tshopo and Haut-Uele cases are counted within Nia-Nia (Ituri): two Wamba/Haut-Uele cases (one death, one living case that fled from Nia-Nia) and one Tshopo case (a person who died at PK 51, sample positive in Kisangani), all attached to the Abanagomu health area of Nia-Nia. The affected-province count stays at 3 and there is no separate Haut-Uele or Tshopo denominator."
+    }
+   ]
+  },
+  {
+   "path": "data/sitrep_promotions/sitrep-144-2026-10-05.json",
+   "date": "2026-12-22",
+   "reason": "Details that could identify one person are removed. No figure, date, place of record or status changes.",
+   "sha256_before": "7b5293b05719e0cb0fc2f49aeaba79307e53d53eb544175402c3dc36165a9d45",
+   "sha256_after": "ccacff2d511959940718aa80d1bc02f9ee9f9cbb4d6f070aa486696e5041ed71",
+   "rest_sha256": "30e7897ae462789c55cfe9ac981dd9ea5459b9f60f401cec6b35bac98d76a8f0",
+   "texts": [
+    {
+     "pointer": "/figures/operational_tables/challenges/3",
+     "text_sha256_before": "be53ecf0634f5be54ea9b10d2bf8f2205d5104559514468712dbd3d01ef3e120",
+     "text": "PoE/PoC Table 4 reports two alerts. In Ituri one body was swabbed, result pending. In Nord-Kivu one validated suspect was not evacuated for lack of an ambulance (0/1 transferred). Tshopo reporting completeness fell to 8/18 (44.4%) because ten private ports in Makiso-Kisangani do not operate on Sundays."
+    },
+    {
+     "pointer": "/figures/narrative/challenges/3",
+     "text_sha256_before": "be53ecf0634f5be54ea9b10d2bf8f2205d5104559514468712dbd3d01ef3e120",
+     "text": "PoE/PoC Table 4 reports two alerts. In Ituri one body was swabbed, result pending. In Nord-Kivu one validated suspect was not evacuated for lack of an ambulance (0/1 transferred). Tshopo reporting completeness fell to 8/18 (44.4%) because ten private ports in Makiso-Kisangani do not operate on Sundays."
+    }
+   ]
+  },
+  {
+   "path": "data/sitrep_promotions/sitrep-150-2026-10-11.json",
+   "date": "2026-12-22",
+   "reason": "Details that could identify one person are removed. No figure, date, place of record or status changes.",
+   "sha256_before": "00f07578d84ba0d845633d5ab99051c51e0941ceb32d5321bbca87b14988d2cf",
+   "sha256_after": "77713e76a9bc569b5e360a0d0290749a3c8425bc2199dc5c5c316c112a6f3fa8",
+   "rest_sha256": "b9342dce522f13e3db6811363cbc1fe687ab308830b1315c7baed342a6f3bbc5",
+   "texts": [
+    {
+     "pointer": "/figures/narrative/care_continuity/5",
+     "text_sha256_before": "cbdde5b8d89059319d4390510c4c51a0ae27832ab4b30a772d075dc0520de209",
+     "text": "Bas-Uele: 12 suspected cases admitted to transit centres; post-exposure follow-up continues at Limba and one confirmed patient remains followed."
+    }
+   ]
+  },
+  {
+   "path": "data/sitrep_promotions/sitrep-033-2026-06-16.json",
+   "date": "2026-12-22",
+   "reason": "Details that could identify one person are removed. No figure, date, place of record or status changes.",
+   "sha256_before": "ebd7fe11d2a9ea4f3704dab8aaef09cf8b70c84909553b673557918846ec4d79",
+   "sha256_after": "8c0acf5bc0cab3b06034f3d21c96ab33a051613a1d6ba0ec51feb65031d14bef",
+   "rest_sha256": "7da0c382a81599116c704dde2cd93464356469dd9432fae355145a2a5e08a879",
+   "texts": [
+    {
+     "pointer": "/figures/narrative/care_continuity/1",
+     "text_sha256_before": "9dd8ed7a3ce4c89ce2d09114a31fb8f52d01e3176fca60a39eccdc289422399d",
+     "text": "18 new recovered patients included a young child; three recovered patients were people deprived of liberty."
+    }
+   ]
+  },
+  {
+   "path": "data/calibration-resolution-evidence.json",
+   "date": "2026-12-22",
+   "reason": "Details that could identify one person are removed. No figure, date, place of record or status changes.",
+   "texts": [
+    {
+     "pointer": "/evidence/9/note",
+     "text_sha256_before": "db04d70d80ee2d453b6af046c624be3474e46bc398116274faf45f6b3f5a7d7c",
+     "text": "No laboratory-confirmed BDBV case was attributed to a Kisangani health zone between 2026-06-04 and 2026-07-04. INSP SitRep 47 (data 2026-06-30, published 2026-07-02) reports a sample that tested positive in Kisangani, taken from the body of a person who died at PK 51, the Nia-Nia epicentre, and counts that case in Nia-Nia health zone, Ituri. SitRep 54 (2026-07-07) excludes two Kisangani positives on the RADIONE platform from the totals pending RT-PCR validation, one of them linked to Nia-Nia. SitRep 57 (2026-07-10) lists the Kisangani rows (Makiso-Kisangani, Mangobo, Lubunga) as not counted because they are already included in Nia-Nia. SitRep 58 (2026-07-11) is the first to count the Kisangani health zones, after the window closed; it folds the Kisangani rows into the national total, so later tables place in Kisangani zones detections that earlier tables counted in Nia-Nia, possibly including the 29-30 June sample. This entry reads the first SitRep that counts a case in the zone, as the doctrine states. The public calibration record already dates Kisangani's first confirmation 2026-07-11 (bdbv-2026-cal-019). The superseded entry's 2026-06-30 date came from a secondary source, and its place of death (Bunia) is not supported by INSP."
+    }
+   ]
+  }
+ ]
+}
