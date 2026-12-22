@@ -111,7 +111,7 @@ class TestPublicHealthDatasetExport(unittest.TestCase):
         self.assertFalse(any("Carried from" in row["public_note"] for row in carried))
         text = "\n".join(row["text"] for row in rows)
         self.assertIn(
-            "The printed national care census (909) is withheld because the six current provincial figures include a contradictory Bas-Uele movement report and Sud-Ubangi covers 8 to 10 December",
+            "The printed national care census (890) is withheld because the five printed provincial censuses make 886",
             text,
         )
         self.assertIn(
@@ -125,7 +125,7 @@ class TestPublicHealthDatasetExport(unittest.TestCase):
             text,
         )
         self.assertIn("SR221 alone reports 50 new confirmed cases, 38 confirmed deaths", text)
-        self.assertIn("20494/25986 (78.9%)", text)
+        self.assertIn("24137/30712 (78.6%)", text)
         # The cycle's lead epidemiological signals must survive onto the public
         # narrative surface under current sections rather than via the old
         # compact-layout carry-forward path.
