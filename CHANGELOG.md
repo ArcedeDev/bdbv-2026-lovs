@@ -12,6 +12,9 @@
   Ituri contact rows of SitReps 171, 175, 181 and 199 (repeats of earlier editions), and the
   control-point tables of SitReps 176 and 177 (repeats of SitRep 175). No national case or
   death total, forecast or dated snapshot changes.
+- **SitRep 219 alerts for Sud-Ubangi withheld.** The row repeats the one SitRep 210 printed
+  for 10 December, and SitRep 219 says that the Sud-Ubangi tables were not updated to the
+  day. The national alert total stays as printed.
 
 ## 2026-12-21
 
