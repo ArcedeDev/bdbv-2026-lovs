@@ -74,6 +74,44 @@ SECONDARY_ATTACK_RATE = (0.03, 0.037, 0.09)  # low, spine (Mulongo 2025 BMC 3.7%
 # SDB-anchored 0.667 (U=1.5). IFR and death-ascertainment are the two cited ground roots.
 TRUE_IFR_BAND = (0.13, 0.15, 0.16)  # low, central, high; anti-correlated with death undercount
 
+# PEOPLE-ILL MODEL (people-ill/v1), for snapshots dated after PEOPLE_ILL_AFTER.
+#
+# TRUE_IFR_BAND above has no cited evidence. It was set on 2026-06-21, when 25% of confirmed
+# patients had died, and stayed fixed while that share doubled, so every rise in deaths per
+# confirmed case was read as more hidden infections (2.5 to 5.2 per confirmed case). The care scenario's 0.20 was that same value raised to a fixed cap.
+#
+# The replacement estimates the people the evidence can speak about, those who fell ill:
+#   people ill = confirmed deaths / (share of deaths recorded x share of ill people who die)
+# FATALITY_IF_ILL (low, central, high): 0.40 is the share of laboratory-confirmed patients who died
+# in the 2007 Bundibugyo outbreak (56 cases, MacNeil 2010). The band runs from below the pooled
+# record of past outbreaks (33%, 55 of 169, US CDC; 34% with probable cases, Wamala 2010) to above
+# this outbreak's confirmed patients (50%), which is probably too high: about one in three new
+# confirmed cases is reported as a community death, and people who were ill, survived and were never
+# found are not in it. The published range is the middle 90% when both shares vary over their bands
+# (triangular, independent). It is a sensitivity range, not a statistical interval.
+#
+# Infections with no or mild symptoms are not in any report and no blood survey has measured them
+# in this outbreak. They are shown as two worked examples: a quarter (a review of past Ebola
+# studies, mostly other Ebola viruses, estimated 27%, 95% interval 14.5% to 39.6%, Dean 2016) and
+# a half.
+PEOPLE_ILL_AFTER = "2026-12-21"
+FATALITY_IF_ILL = (0.25, 0.40, 0.55)  # low, central, high
+WITHOUT_SYMPTOMS_EXAMPLES = (0.25, 0.50)
+PEOPLE_ILL_METHOD = (
+    "people ill = confirmed deaths so far / (share of deaths recorded x share of ill people who "
+    "die); range is the middle 90% when the two shares vary over their bands; a sensitivity "
+    "range, not a statistical interval"
+)
+INFECTION_EXAMPLES_METHOD = (
+    "people ill / (1 - share of infections with no or mild symptoms), worked at a quarter and at "
+    "a half; no blood survey has measured that share in this outbreak"
+)
+PEOPLE_ILL_SOURCES = [
+    "Past Bundibugyo outbreaks: about 40% of 56 laboratory-confirmed patients died in Uganda in 2007 (MacNeil 2010, Emerging Infectious Diseases); 33% pooled with probable cases, 55 of 169 (US CDC)",
+    "This outbreak: half of confirmed patients had died by 21 December 2026, probably too high for all who fell ill, because about a third of new cases are reported as community deaths and people who recovered unseen are not counted",
+    "Infections without symptoms: 27.1%, 95% interval 14.5% to 39.6%, in past studies, mostly of other Ebola viruses (Dean 2016, Clinical Infectious Diseases); mild illness would add to that",
+]
+
 CARE_SENSITIVITY_METHOD = (
     "scenario downside: if above-historical lethality (delay-adjusted cCFR over the "
     "historical BDBV CFR 95% high) is care-driven, effective IFR rises and hidden "
@@ -109,6 +147,72 @@ def clock_version_for(as_of: str) -> str:
     return "v2" if as_of[:10] > CLOCK_V2_AFTER else "v1"
 
 
+def people_ill_applies(as_of: str) -> bool:
+    """Whether a snapshot dated ``as_of`` uses the people-ill model. Released ones never do."""
+    return as_of[:10] > PEOPLE_ILL_AFTER
+
+
+def _triangular_quantile(p: float, band: tuple[float, float, float]) -> float:
+    low, mode, high = band
+    if p < (mode - low) / (high - low):
+        return low + math.sqrt(p * (high - low) * (mode - low))
+    return high - math.sqrt((1.0 - p) * (high - low) * (high - mode))
+
+
+def people_ill_band(confirmed_deaths: int) -> tuple[int, int, int]:
+    """People who fell ill (low, central, high) behind ``confirmed_deaths``. No random draws."""
+    steps = [(i + 0.5) / 200 for i in range(200)]
+    fatality = [_triangular_quantile(p, FATALITY_IF_ILL) for p in steps]
+    recorded = [_triangular_quantile(p, DEATH_ASCERTAINMENT_BAND) for p in steps]
+    per_death = sorted(1.0 / (f * r) for f in fatality for r in recorded)
+    low, high = (per_death[int(q * len(per_death))] for q in (0.05, 0.95))
+    central = 1.0 / (FATALITY_IF_ILL[1] * DEATH_ASCERTAINMENT_BAND[1])
+    return tuple(_round(confirmed_deaths * v) for v in (low, central, high))  # type: ignore[return-value]
+
+
+def _people_ill_registry(
+    *, confirmed: int, true_burden_nowcast: dict[str, Any]
+) -> list[dict[str, Any]]:
+    ill = true_burden_nowcast["estimated_total_cases"]
+    examples = [row["central"] for row in true_burden_nowcast["infection_examples"]]
+
+    def entry(value: int, **rest: Any) -> dict[str, Any]:
+        return {
+            "central": value,
+            "confirmed_floor": confirmed,
+            "estimated_unreported": max(0, value - confirmed),
+            "case_ascertainment": round(confirmed / value, 4),
+            "multiplier": round(value / confirmed, 2),
+            "uncertainty_type": "sensitivity_scenario",
+            "provenance": "lovs",
+            "is_observed": False,
+            **rest,
+        }
+
+    return [
+        entry(
+            ill["central"],
+            estimate_id="people-ill/v1",
+            display_role="primary_sensitivity",
+            label="People who may have fallen ill",
+            scenario_range=[ill["low"], ill["high"]],
+            validation_status="evidence_range_not_independently_calibrated",
+            method=PEOPLE_ILL_METHOD,
+            supersedes="care-vs-ascertainment-sensitivity/v1",
+        ),
+        entry(
+            examples[0],
+            estimate_id="infections-with-few-symptoms/v1",
+            display_role="stress_sensitivity",
+            label="Infections if a quarter to a half have no or mild symptoms",
+            scenario_range=[examples[0], examples[-1]],
+            validation_status="illustration_not_measured",
+            method=INFECTION_EXAMPLES_METHOD,
+            supersedes="death-anchored-sensitivity/v2",
+        ),
+    ]
+
+
 def build_estimate_registry(
     *, confirmed: int, true_burden_nowcast: dict[str, Any], clock_version: str = "v2"
 ) -> list[dict[str, Any]]:
@@ -120,7 +224,12 @@ def build_estimate_registry(
     if not all(isinstance(value, (int, float)) for value in (central, low, high)):
         raise ValueError("estimated_total_cases must carry numeric low/central/high")
     care_adjusted = true_burden_nowcast.get("care_adjusted")
-    registry: list[dict[str, Any]] = []
+    people_ill = estimated.get("population") == "people_ill"
+    registry: list[dict[str, Any]] = (
+        _people_ill_registry(confirmed=confirmed, true_burden_nowcast=true_burden_nowcast)
+        if people_ill
+        else []
+    )
     if isinstance(care_adjusted, dict) and isinstance(
         care_adjusted.get("central"), (int, float)
     ):
@@ -149,27 +258,28 @@ def build_estimate_registry(
     # a consumer pinned to v1 would otherwise see the number move under a stable identifier.
     # Published snapshots dated before the changeover keep their v1 figures; see CHANGELOG.
     v2 = clock_version == "v2"
-    registry.append({
-        "estimate_id": f"death-anchored-sensitivity/{'v2' if v2 else 'v1'}",
-        "display_role": "stress_sensitivity" if registry else "primary_sensitivity",
-        "label": "Death-anchored stress sensitivity" if registry else "Primary death-anchored sensitivity",
-        "central": central,
-        "confirmed_floor": confirmed,
-        "estimated_unreported": max(0, round(central - confirmed)),
-        "case_ascertainment": round(confirmed / central, 4),
-        "multiplier": round(central / confirmed, 2),
-        "scenario_range": [low, high],
-        "uncertainty_type": "sensitivity_scenario",
-        "validation_status": "parameter_sensitivity_not_independently_calibrated",
-        "provenance": "lovs",
-        "method": (
-            "death-anchored IFR and death-ascertainment parameter sensitivity; "
-            "v2 clamps the estimator clock to the last published data day so a reporting "
-            "gap is never read as observed zero incidence"
-        ) if v2 else "death-anchored IFR and death-ascertainment parameter sensitivity",
-        **({"supersedes": "death-anchored-sensitivity/v1"} if v2 else {}),
-        "is_observed": False,
-    })
+    if not people_ill:
+        registry.append({
+            "estimate_id": f"death-anchored-sensitivity/{'v2' if v2 else 'v1'}",
+            "display_role": "stress_sensitivity" if registry else "primary_sensitivity",
+            "label": "Death-anchored stress sensitivity" if registry else "Primary death-anchored sensitivity",
+            "central": central,
+            "confirmed_floor": confirmed,
+            "estimated_unreported": max(0, round(central - confirmed)),
+            "case_ascertainment": round(confirmed / central, 4),
+            "multiplier": round(central / confirmed, 2),
+            "scenario_range": [low, high],
+            "uncertainty_type": "sensitivity_scenario",
+            "validation_status": "parameter_sensitivity_not_independently_calibrated",
+            "provenance": "lovs",
+            "method": (
+                "death-anchored IFR and death-ascertainment parameter sensitivity; "
+                "v2 clamps the estimator clock to the last published data day so a reporting "
+                "gap is never read as observed zero incidence"
+            ) if v2 else "death-anchored IFR and death-ascertainment parameter sensitivity",
+            **({"supersedes": "death-anchored-sensitivity/v1"} if v2 else {}),
+            "is_observed": False,
+        })
     cross_check = estimated.get("cross_check")
     if isinstance(cross_check, dict) and all(
         isinstance(cross_check.get(key), (int, float))
@@ -717,6 +827,7 @@ def build_convergence(
     confirmed_series: list[dict[str, Any]] | None = None,
     reconciliation: Mapping[str, Mapping[str, Any]] | None = None,
     testing_series: list[dict[str, Any]] | None = None,
+    people_ill: bool | None = None,
 ) -> dict[str, Any]:
     """Compute the convergent-signal burden nowcast (snake_case, for the website sync).
 
@@ -732,7 +843,12 @@ def build_convergence(
     scenario multipliers (provenance 'lovs'); the Imperial Method-2 interval (CFR varied
     over its 95% range at the central doubling time) is carried under
     estimated_total_cases.cross_check as an external independent validator.
+
+    Snapshots dated after PEOPLE_ILL_AFTER estimate people ill instead of infections, see
+    FATALITY_IF_ILL; ``people_ill`` forces either model.
     """
+    if people_ill is None:
+        people_ill = people_ill_applies(as_of)
     # ANALYSIS CLOCK vs PUBLICATION CLOCK (death-anchored-sensitivity/v2).
     #
     # Every estimator below measures the confirmed series against a "now" T. The Nishiura
@@ -919,6 +1035,18 @@ def build_convergence(
         death_timing_bracket = None
         deaths_display = {"low": deaths_low, "central": deaths_central, "high": deaths_high}
 
+    if people_ill:
+        # Deaths keep both of their ranges. Their central is the midpoint the infection model
+        # reached by multiplying and dividing by the same fatality, so it does not move.
+        if death_timing_bracket:
+            deaths_display["central"] = _round(
+                math.sqrt(death_timing_bracket["low"] * death_timing_bracket["high"])
+            )
+        cases_low, cases_central, cases_high = people_ill_band(confirmed_deaths)
+        # Both rested on the retired infection fatality.
+        care_adjusted = None
+        excess_fatality_decomposition = None
+
     # (1c) DERIVED level multiplier M_stock = true infections / confirmed (an OUTPUT, not a
     # frozen input) and (2) case ascertainment = confirmed / estimated total infections.
     m_low = round(cases_low / confirmed, 2) if confirmed else 0.0
@@ -1027,6 +1155,82 @@ def build_convergence(
             f"are recorded; an estimate, not a count)"
         )
 
+    fatality_low, fatality_central, fatality_high = FATALITY_IF_ILL
+    total_name = "people ill" if people_ill else "total infections"
+    if people_ill:
+        head_worked = (
+            f"{confirmed_deaths} / ({da_central:.3f} x {fatality_central}) = {cases_central} "
+            f"({m_central}x the {confirmed} confirmed)"
+        )
+        head_result = (
+            f"{cases_low}-{cases_high} (central {cases_central}; middle 90% of results when "
+            "both shares vary over their ranges)"
+        )
+        if delay_anchor:
+            deaths_worked = (
+                f"{confirmed_deaths} / {da_central:.3f} = {deaths_central} so far, "
+                f"{da_deaths_central} counting deaths still to come; midpoint "
+                f"{deaths_display['central']}; across the band {da_lo}-{da_hi}, "
+                f"{deaths_display['low']} to {deaths_display['high']}"
+            )
+    infection_examples = [
+        {"without_symptoms": share, "central": _round(cases_central / (1.0 - share))}
+        for share in WITHOUT_SYMPTOMS_EXAMPLES
+    ]
+    level_row = (
+        {
+            "quantity": "People who may have fallen ill",
+            "attribution": "Arcede LOVS",
+            "provenance": "lovs",
+            "equation": "people ill = confirmed deaths / (share of deaths recorded x share of ill people who die)",
+            "inputs": {
+                "confirmed_deaths": confirmed_deaths,
+                "share_of_deaths_recorded": f"{da_lo}-{da_hi} (central {da_central:.3f})",
+                "share_of_ill_people_who_die": f"{fatality_low}-{fatality_high} (central {fatality_central})",
+            },
+            "worked_central": head_worked,
+            "result": head_result,
+            "sources": PEOPLE_ILL_SOURCES[:2],
+        }
+        if people_ill
+        else {
+            "quantity": "Estimated total infections (death-anchored level model)",
+            "attribution": "Arcede LOVS",
+            "provenance": "lovs",
+            "equation": "true infections = confirmed_deaths / (death_ascertainment x IFR); implied M_stock = true infections / confirmed (derived, floats)",
+            "inputs": {
+                "confirmed_deaths": confirmed_deaths,
+                "death_ascertainment": f"{da_lo}-{da_hi} (central {da_central:.3f})",
+                "IFR_true": f"{ifr_lo}-{ifr_high} (central {ifr_central})",
+                "derived_M_stock": f"{m_low}-{m_high} (central {m_central})",
+            },
+            "worked_central": head_worked,
+            "result": head_result,
+            "sources": [
+                "Arcede LOVS true-burden capacity model (validated 2026-06-21; death anchor + anti-correlated IFR band, now recomputed each cycle from the live death:case ratio)",
+                "Death anchor: deaths are the well-ascertained binding signal; positivity fell as testing rose (a widening net on a plateau, not hidden growth)",
+            ],
+        }
+    )
+    level_rows = [level_row]
+    if people_ill:
+        level_rows.append({
+            "quantity": "Infections with no or mild symptoms (worked examples)",
+            "attribution": "Arcede LOVS",
+            "provenance": "lovs",
+            "equation": "infections = people ill / (1 - share with no or mild symptoms)",
+            "inputs": {"people_ill_central": cases_central},
+            "worked_central": "; ".join(
+                f"{cases_central} / (1 - {row['without_symptoms']}) = {row['central']}"
+                for row in infection_examples
+            ),
+            "result": (
+                f"{infection_examples[0]['central']} if a quarter, "
+                f"{infection_examples[1]['central']} if a half; not measured in this outbreak"
+            ),
+            "sources": PEOPLE_ILL_SOURCES[2:],
+        })
+
     result: dict[str, Any] = {
         "as_of": as_of,
         "severity_cfr": severity_cfr,
@@ -1036,7 +1240,8 @@ def build_convergence(
                 "central": cases_central,
                 "high": cases_high,
                 "provenance": "lovs",
-                "method": (
+                **({"population": "people_ill"} if people_ill else {}),
+                "method": PEOPLE_ILL_METHOD if people_ill else (
                     "LOVS death-anchored range: crude death anchor (lower, deaths lag) to "
                     "delay-adjusted death anchor (upper, eventual deaths), geometric-mean "
                     "central; recomputed each cycle, multiplier derived"
@@ -1044,8 +1249,17 @@ def build_convergence(
                     else "LOVS death-anchored level model (true cases = confirmed_deaths / (death_ascertainment x IFR); recomputed each cycle, multiplier derived)"
                 ),
                 "multipliers": {"low": m_low, "central": m_central, "high": m_high},
-                "crude_anchor": crude_anchor,
-                **({"delay_adjusted_anchor": delay_anchor} if delay_anchor else {}),
+                **(
+                    {
+                        "fatality_if_ill": list(FATALITY_IF_ILL),
+                        "death_ascertainment": list(DEATH_ASCERTAINMENT_BAND),
+                    }
+                    if people_ill
+                    else {
+                        "crude_anchor": crude_anchor,
+                        **({"delay_adjusted_anchor": delay_anchor} if delay_anchor else {}),
+                    }
+                ),
                 "cross_check": {
                     "low": imperial_low,
                     "central": imperial_central,
@@ -1055,6 +1269,9 @@ def build_convergence(
                         "Imperial College MRC GIDA, Method 2 (deaths back-projection; total "
                         "symptomatic cases via CFR, a different denominator from the infection "
                         "headline)"
+                    ) if not people_ill else (
+                        "Imperial College MRC GIDA, Method 2 (deaths back-projection; people ill, "
+                        "from recorded deaths only and the fatality of past outbreaks)"
                     ),
                     "doubling_time_days_used": (None if math.isinf(doubling_used) else doubling_used),
                     "growth_regime": growth_regime,
@@ -1105,8 +1322,8 @@ def build_convergence(
                 "method": "LOVS death under-ascertainment correction"
                 + (
                     " (range spans the death-ascertainment band and death timing: observed "
-                    "deaths at the band's high edge to eventual deaths at its low edge; the "
-                    "infections range spans death timing only)"
+                    "deaths at the band's high edge to eventual deaths at its low edge"
+                    + (")" if people_ill else "; the infections range spans death timing only)")
                     if delay_anchor
                     else " (range spans the death-ascertainment band)"
                 ),
@@ -1117,6 +1334,7 @@ def build_convergence(
                 "estimated_unreported_cases": unreported,
                 "provenance": "lovs",
             },
+            **({"infection_examples": infection_examples} if people_ill else {}),
             **({"care_adjusted": care_adjusted} if care_adjusted else {}),
             **({"excess_fatality_decomposition": excess_fatality_decomposition} if excess_fatality_decomposition else {}),
             **({"convergence_signals": convergence_signals} if convergence_signals else {}),
@@ -1134,27 +1352,18 @@ def build_convergence(
             },
         },
         "methodology": [
+            *level_rows,
             {
-                "quantity": "Estimated total infections (death-anchored level model)",
-                "attribution": "Arcede LOVS",
-                "provenance": "lovs",
-                "equation": "true infections = confirmed_deaths / (death_ascertainment x IFR); implied M_stock = true infections / confirmed (derived, floats)",
-                "inputs": {
-                    "confirmed_deaths": confirmed_deaths,
-                    "death_ascertainment": f"{da_lo}-{da_hi} (central {da_central:.3f})",
-                    "IFR_true": f"{ifr_lo}-{ifr_high} (central {ifr_central})",
-                    "derived_M_stock": f"{m_low}-{m_high} (central {m_central})",
-                },
-                "worked_central": head_worked,
-                "result": head_result,
-                "sources": [
-                    "Arcede LOVS true-burden capacity model (validated 2026-06-21; death anchor + anti-correlated IFR band, now recomputed each cycle from the live death:case ratio)",
-                    "Death anchor: deaths are the well-ascertained binding signal; positivity fell as testing rose (a widening net on a plateau, not hidden growth)",
-                ],
-            },
-            {
-                "quantity": "Estimated total infections (Imperial Method 2, external cross-check)",
-                "attribution": "Imperial College MRC GIDA (external method, shown as an independent validator)",
+                "quantity": (
+                    "People who may have fallen ill (Imperial Method 2, cross-check on the same deaths)"
+                    if people_ill
+                    else "Estimated total infections (Imperial Method 2, external cross-check)"
+                ),
+                "attribution": (
+                    "Imperial College MRC GIDA (external method, applied to the same confirmed deaths)"
+                    if people_ill
+                    else "Imperial College MRC GIDA (external method, shown as an independent validator)"
+                ),
                 "provenance": "external",
                 "equation": "C = (D / CFR) * (1 + r/beta)^alpha,   r = ln(2) / doubling",
                 "inputs": {
@@ -1175,7 +1384,7 @@ def build_convergence(
                 "quantity": "Case ascertainment (reporting completeness)",
                 "attribution": "Arcede LOVS",
                 "provenance": "lovs",
-                "equation": "ascertainment = confirmed cases / estimated total infections",
+                "equation": f"ascertainment = confirmed cases / estimated {total_name}",
                 "inputs": {"confirmed": confirmed, "estimated_total_central": cases_central},
                 "worked_central": f"{confirmed} / {cases_central} = {asc_central:.3f}",
                 "result": f"{asc_central:.3f} [{asc_low:.3f}-{asc_high:.3f}]",
@@ -1201,10 +1410,14 @@ def build_convergence(
                 "quantity": "Estimated unreported cases (under-ascertainment)",
                 "attribution": "Arcede LOVS",
                 "provenance": "lovs",
-                "equation": "under-ascertainment = estimated total infections - confirmed cases",
+                "equation": f"under-ascertainment = estimated {total_name} - confirmed cases",
                 "inputs": {"estimated_total_central": cases_central, "confirmed": confirmed},
                 "worked_central": f"{cases_central} - {confirmed} = {unreported}",
-                "result": f"{unreported} cases not yet reported (central)",
+                "result": (
+                    f"{unreported} people ill and not confirmed (central)"
+                    if people_ill
+                    else f"{unreported} cases not yet reported (central)"
+                ),
                 "sources": ["LOVS: tracked across snapshots as the surveillance-response signal"],
             },
             {

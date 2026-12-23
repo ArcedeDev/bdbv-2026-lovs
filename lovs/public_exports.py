@@ -2017,6 +2017,38 @@ Use the public artifacts for source review, situational awareness, citation, and
 
 CHANGELOG_MD = """# Changelog
 
+## 2026-12-23
+
+- **Method change with a series discontinuity, effective from the first snapshot dated after
+  2026-12-21: the estimate is now of people who fell ill, not of infections.**
+  `people-ill/v1` supersedes `care-vs-ascertainment-sensitivity/v1`, and
+  `infections-with-few-symptoms/v1` supersedes `death-anchored-sensitivity/v2`.
+  - **Why.** The two infection scenarios assumed that 15% and 20% of infected people die. The
+    15% was a judgement of 21 June with no cited evidence, made when 25% of confirmed patients
+    had died. It was never revisited while that share rose to 50%. The 20% was the same value
+    raised to a fixed cap, not a second estimate. With the fatality held still, every rise
+    in deaths per confirmed case was read as more hidden infections, so the higher total rose
+    from 2.5 to 5.2 times the confirmed count and the main one reached 3.8 times.
+  - **What replaces them.** People ill = confirmed deaths / (share of deaths recorded x share
+    of ill people who die). The share recorded is unchanged (52.6% to 83.3%, central 66.7%). The
+    share of ill people who die is 40%, as among the 56 laboratory-confirmed patients of the 2007
+    outbreak (MacNeil 2010, doi:10.3201/eid1612.100627), within a band from 25% to 55%. The band
+    runs from below the pooled record of past outbreaks (33%) to above this outbreak's confirmed
+    patients (50%). The published range is the middle 90% of results when both shares vary over
+    their bands.
+  - **Effect.** On the 21 December counts the method gives about 26,000 people ill (20,000 to
+    36,000), where the released snapshot gives about 52,000 and 69,000 to 73,000 infections. The lower
+    number is a change of method, not a fall in the outbreak.
+  - **Infections with no or mild symptoms** are shown as two worked examples, about 35,000
+    infections in all if they are a quarter and about 52,000 if they are half. No blood survey
+    has measured that share in this outbreak.
+  - **Comparability.** Released snapshots are immutable: every snapshot dated on or before
+    2026-12-21 keeps its figures. The two methods count different people, so a series across
+    the change is not comparable. Estimated deaths, confirmed counts and forecasts do not change.
+  - **Fields.** From the change, `estimated_total_cases.population` is `people_ill`,
+    `infection_examples` is added, and `care_adjusted`, `excess_fatality_decomposition` and the
+    infection anchors are no longer written.
+
 ## 2026-12-22
 
 - **Corrections file for reviewed SitRep figures.** `data/sitrep_promotion_corrections.json`

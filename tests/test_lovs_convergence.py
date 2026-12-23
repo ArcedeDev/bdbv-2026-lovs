@@ -506,6 +506,73 @@ class TestCareVsAscertainmentBand(unittest.TestCase):
         self.assertEqual("external", by_role["external_cross_check"]["provenance"])
 
 
+class TestPeopleIllModel(unittest.TestCase):
+    """From the first snapshot after 2026-12-21 the estimate is of people who fell ill."""
+
+    SERIES = [{"date": "2026-08-01", "value": 7000}, {"date": "2026-12-01", "value": 13779}]
+
+    def _build(self, as_of="2026-12-22", deaths=6919, series=None, **extra):
+        return lovs_convergence.build_convergence(
+            as_of=as_of, confirmed=13779, confirmed_deaths=deaths,
+            contacts_under_follow_up=9000, followup_coverage_pct=70.0,
+            methodology_constants=METHODOLOGY_CONSTANTS, confirmed_series=series, **extra,
+        )
+
+    def test_released_snapshots_keep_the_infection_model(self):
+        last = lovs_convergence.PEOPLE_ILL_AFTER
+        self.assertEqual("2026-12-21", last)
+        old = self._build(as_of=last, series=self.SERIES)["true_burden_nowcast"]
+        self.assertEqual(0.20, old["care_adjusted"]["effective_ifr"])
+        self.assertEqual(old["care_adjusted"]["central"], 51865)
+        self.assertNotIn("population", old["estimated_total_cases"])
+        self.assertNotIn("infection_examples", old)
+
+    def test_worked_values(self):
+        nc = self._build(series=self.SERIES)["true_burden_nowcast"]
+        ill = nc["estimated_total_cases"]
+        self.assertEqual("people_ill", ill["population"])
+        self.assertEqual((19555, 25933, 35764), (ill["low"], ill["central"], ill["high"]))
+        self.assertEqual(ill["central"], round(6919 / (0.667 * 0.40)))
+        self.assertEqual([34577, 51866], [r["central"] for r in nc["infection_examples"]])
+
+    def test_range_is_the_middle_90_percent(self):
+        import random
+
+        rng = random.Random(1)
+        fl, fc, fh = lovs_convergence.FATALITY_IF_ILL
+        al, ac, ah = lovs_convergence.DEATH_ASCERTAINMENT_BAND
+        draws = sorted(
+            6919 / (rng.triangular(fl, fh, fc) * rng.triangular(al, ah, ac)) for _ in range(60000)
+        )
+        low, _, high = lovs_convergence.people_ill_band(6919)
+        self.assertAlmostEqual(low / draws[3000], 1.0, delta=0.02)
+        self.assertAlmostEqual(high / draws[57000], 1.0, delta=0.02)
+
+    def test_retired_scenarios_are_gone(self):
+        import json
+
+        nc = self._build(series=self.SERIES)["true_burden_nowcast"]
+        for key in ("care_adjusted", "excess_fatality_decomposition"):
+            self.assertNotIn(key, nc)
+        self.assertNotIn("crude_anchor", nc["estimated_total_cases"])
+        ids = {row["estimate_id"] for row in nc["estimate_registry"]}
+        self.assertEqual(
+            {"people-ill/v1", "infections-with-few-symptoms/v1", "imperial-method-2-cross-check/v1"}, ids
+        )
+        self.assertNotIn("IFR", json.dumps(self._build(series=self.SERIES)["methodology"]))
+
+    def test_estimated_deaths_do_not_move(self):
+        new = self._build(series=self.SERIES, people_ill=True)["true_burden_nowcast"]["estimated_total_deaths"]
+        old = self._build(series=self.SERIES, people_ill=False)["true_burden_nowcast"]["estimated_total_deaths"]
+        for key in ("low", "central", "high", "death_timing_bracket"):
+            self.assertEqual(old[key], new[key], key)
+
+    def test_builds_without_a_case_series(self):
+        nc = self._build()["true_burden_nowcast"]
+        self.assertEqual(25933, nc["estimated_total_cases"]["central"])
+        self.assertEqual(10373, nc["estimated_total_deaths"]["central"])
+
+
 if __name__ == "__main__":
     unittest.main()
 
