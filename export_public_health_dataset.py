@@ -2018,15 +2018,29 @@ def build_public_claim_audit_rows(
         public_id = public_claims.get(
             chain.get("chain_id", ""), "BDBV-CLAIM-UNMAPPED"
         )
+        ill_range = primary.get("scenario_range")
+        people_ill = primary.get("estimate_id") == "people-ill/v1"
+        examples = stress.get("scenario_range") or [stress_total, stress_total]
+        lead = (
+            f"Modeled people who fell ill = {primary_total} "
+            f"(range {_round_int(ill_range[0])} to {_round_int(ill_range[1])}; {confirmed} "
+            f"confirmed; about {primary_unreported} not confirmed; about {ascertainment_pct} "
+            f"confirmed). Infections with no or mild symptoms would add to this: "
+            f"{_round_int(examples[0])} infections if they are a quarter of all infections and "
+            f"{_round_int(examples[1])} if they are half; not measured in this outbreak. "
+            if people_ill and isinstance(ill_range, list)
+            else None
+        )
         return {
             "public_claim_id": public_id,
             "topic": "Death back projection",
-            "claim": (
+            "claim": (lead or (
                 f"Primary modeled burden = {primary_total} total infections "
                 f"({confirmed} confirmed; about {primary_unreported} unreported; "
                 f"about {ascertainment_pct} ascertainment). "
                 f"Death-anchored stress = {stress_total} total infections "
                 f"(about {stress_unreported} unreported if the death anchor is taken literally). "
+            )) + (
                 f"Imperial Method 2 external cross-check = {external_low} to {external_high} "
                 f"at deaths {deaths}; not the primary burden estimate. The onset-to-death "
                 "growth correction is taken from the Rosello 2015 BDBV gamma and the CFR "
@@ -2045,9 +2059,13 @@ def build_public_claim_audit_rows(
                 public_locator(source.get("url", "")) for source in chain.get("sources", [])
             ),
             "public_action": (
-                "Keep the Imperial Method 2 cross-check separate from the primary "
-                "care-adjusted burden and death-anchored stress sensitivity. Do not "
-                "conflate suspected deaths with the laboratory-confirmed death basis."
+                "Keep the Imperial Method 2 cross-check separate from the "
+                + (
+                    "estimate of people ill and the infection examples. Do not "
+                    if lead
+                    else "primary care-adjusted burden and death-anchored stress sensitivity. Do not "
+                )
+                + "conflate suspected deaths with the laboratory-confirmed death basis."
             ),
         }
 
