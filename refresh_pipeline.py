@@ -2214,6 +2214,25 @@ def _scrub_display_excluded_zones(output: dict[str, Any]) -> None:
                 blz.pop(zone, None)
 
 
+# Released snapshots never change, so the split starts with the first one after this day.
+CONFIRMED_IN_CARE_AFTER = "2026-12-21"
+
+
+def _with_patient_split(by_province: dict, figures: dict) -> dict:
+    """Each province's patients in beds split into confirmed and suspected, as its own care line prints them.
+
+    A split that does not add up to the province's census is left out. The national split stays empty unless
+    the report prints one, because a sum over the provinces is not a printed national figure."""
+    care = (figures.get("operational_tables") or {}).get("care_capacity_by_province") or []
+    splits = {row["province"]: (row.get("confirmed_patients"), row.get("suspect_patients")) for row in care}
+    out = {}
+    for province, row in by_province.items():
+        confirmed, suspected = splits.get(province, (None, None))
+        closes = None not in (confirmed, suspected) and confirmed + suspected == row.get("patientsInIsolation")
+        out[province] = {**row, "confirmedInIsolation": confirmed, "suspectsInIsolation": suspected} if closes else row
+    return out
+
+
 def _build_current_province_response(snapshot_as_of: str) -> dict[str, Any] | None:
     """Province-level CURRENT operational axis for the website's stale-aware
     per-zone cards.
@@ -2294,6 +2313,8 @@ def _build_current_province_response(snapshot_as_of: str) -> dict[str, Any] | No
                     f"provinceCurrent {province!r} has invalid bedOccupancyPct {occupancy!r}; "
                     "reviewed occupancy must be a positive percentage or omitted"
                 )
+        if meta["dataAsOf"] > CONFIRMED_IN_CARE_AFTER:
+            by_province = _with_patient_split(by_province, figures)
         return {**meta, "byProvince": by_province, "national": national}
 
     # Schema B (SitRep 027+): the promotion dropped province_operational and instead splits the

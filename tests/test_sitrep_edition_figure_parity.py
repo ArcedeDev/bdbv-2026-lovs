@@ -103,6 +103,7 @@ KNOWN_EDITION_DISAGREEMENTS: dict[int, dict[str, str]] = {
     217: {"alert_rows": "reviewed: the Bas-Uele row's living cells repeat SR216's and are withheld (5 validated living suspects), so the rows sum to 454 validated against the printed 459 national total, which is kept as printed"},
     219: {"alert_rows": "reviewed: the Sud-Ubangi row repeats SR210's and is withheld (3 validated suspects), so the rows sum to 444 validated against the printed 447 national total, which is kept as printed"},
     220: {"alert_rows": "reviewed: the Sud-Ubangi row repeats SR219's and is withheld (3 validated suspects), so the rows sum to 288 validated against the printed 291 national total, which is kept as printed"},
+    222: {"alert_rows": "reviewed: the Sud-Ubangi row repeats data of 10 December and is withheld (3 validated suspects), so the rows sum to 459 validated against the printed 462 national total, which is kept as printed"},
 }
 
 MIRRORED_PATHS = (("province_operational", "national"), ("province_table",), ("preserved_conflicts",))

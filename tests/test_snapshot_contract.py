@@ -62,11 +62,11 @@ class TestSnapshotContract(unittest.TestCase):
     def test_stale_combined_residual_prose_fails_the_narrative_gate(self):
         contract = snapshot_contract.build_contract(self._snapshot())
         fragments = contract["narrative_required_fragments"]["headline_zone_unallocated"]
-        self.assertIn("DRC national count is 13759 confirmed cases", fragments)
+        self.assertIn("DRC national count is 13875 confirmed cases", fragments)
         current = (
             "There is no DRC confirmed-case source-attribution lag in this cut. The "
-            "headline is 13779 confirmed cases; the DRC national count is 13759 confirmed "
-            "cases. Corridor risk uses 13759 confirmed cases that are officially "
+            "headline is 13895 confirmed cases; the DRC national count is 13875 confirmed "
+            "cases. Corridor risk uses 13875 confirmed cases that are officially "
             "zone-attributed. The DRC residual is 0 confirmed cases, so none is unallocated."
         )
         tail = " ".join(f for f in fragments if "confirmed cases" not in f)
@@ -82,9 +82,9 @@ class TestSnapshotContract(unittest.TestCase):
     def test_contract_captures_current_partition(self):
         contract = snapshot_contract.build_contract(self._snapshot())
 
-        self.assertEqual(13779, contract["confirmed_case_partition"]["headline_confirmed_total"])
-        self.assertEqual(13759, contract["confirmed_case_partition"]["drc_confirmed_total"])
-        self.assertEqual(13759, contract["confirmed_case_partition"]["zone_attributed_confirmed_total"])
+        self.assertEqual(13895, contract["confirmed_case_partition"]["headline_confirmed_total"])
+        self.assertEqual(13875, contract["confirmed_case_partition"]["drc_confirmed_total"])
+        self.assertEqual(13875, contract["confirmed_case_partition"]["zone_attributed_confirmed_total"])
         self.assertEqual(0, contract["confirmed_case_partition"]["unallocated_confirmed_total"])
         self.assertEqual(69, contract["corridor_watchlist"]["source_zone_count"])
         # Biena and Manguredjipa, registered by SitRep 104, widen the reviewed
@@ -126,21 +126,21 @@ class TestSnapshotContract(unittest.TestCase):
             ],
         )
         self.assertEqual(
-            {"total": 13779, "drc": 13759, "uganda": 20},
+            {"total": 13895, "drc": 13875, "uganda": 20},
             {
                 key: contract["country_scope_composition"]["confirmed"][key]
                 for key in ("total", "drc", "uganda")
             },
         )
         self.assertEqual(
-            {"total": 6919, "drc": 6917, "uganda": 2},
+            {"total": 6976, "drc": 6974, "uganda": 2},
             {
                 key: contract["country_scope_composition"]["confirmed_deaths"][key]
                 for key in ("total", "drc", "uganda")
             },
         )
         self.assertEqual(
-            {"total": 3903, "drc": 3885, "uganda": 18},
+            {"total": 3939, "drc": 3921, "uganda": 18},
             {
                 key: contract["country_scope_composition"]["recovered"][key]
                 for key in ("total", "drc", "uganda")
