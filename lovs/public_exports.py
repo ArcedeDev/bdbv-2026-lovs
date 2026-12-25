@@ -2017,6 +2017,17 @@ Use the public artifacts for source review, situational awareness, citation, and
 
 CHANGELOG_MD = """# Changelog
 
+## 2026-12-24
+
+- **INSP SitReps 222 and 223 (data of 22 and 23 December) reviewed and added.** This is the first
+  snapshot to carry the people-ill estimate described under 2026-12-23. The lower modelled total
+  is a change of method, not a fall in the outbreak.
+- **Confirmed patients in treatment beds, by province.** From this snapshot, each row of
+  `responseState.provinceCurrent.byProvince` splits its patients into `confirmedInIsolation` and
+  `suspectsInIsolation` where the province prints a split that adds up to its own total. SitRep 223
+  gives 284 confirmed patients across seven provinces. That is a minimum, because care data for
+  Beni and Oicha are missing. Earlier snapshots do not change.
+
 ## 2026-12-23
 
 - **Method change with a series discontinuity, effective from the first snapshot dated after

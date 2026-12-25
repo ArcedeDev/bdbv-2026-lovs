@@ -1,6 +1,6 @@
 # Bundibugyo virus, DRC, 2026: public evidence snapshot and adaptation package
 
-This repository accompanies Arcede's public-evidence methodology brief on the 2026 Ebola disease outbreak caused by Bundibugyo virus (BDBV). It publishes the public-facing evidence package for the 21 December 2026 snapshot: browser/PDF brief, visuals, citations, source manifest, public count tables, calibration-accountability artifacts, schemas, and aggregate-only adaptation examples.
+This repository accompanies Arcede's public-evidence methodology brief on the 2026 Ebola disease outbreak caused by Bundibugyo virus (BDBV). It publishes the public-facing evidence package for the 23 December 2026 snapshot: browser/PDF brief, visuals, citations, source manifest, public count tables, calibration-accountability artifacts, schemas, and aggregate-only adaptation examples.
 
 The code that builds this package is published here under Apache 2.0 (see [`LICENSES.md`](LICENSES.md)). The repo is designed to be useful to MOH, INSP, INRB, CDC, WHO, Africa CDC, ECDC, and peer analysts; private-data workflows, private source captures, and restricted publisher bytes stay outside it.
 
@@ -49,17 +49,17 @@ This is the useful public-good surface: an evidence package, not an operational 
 
 ## Current Public Snapshot
 
-The 21 December 2026 snapshot uses independently reviewed INSP SitRep #221. The PDF gives 22 December as its publication date. INSP posted it on 22 December at 20:09:08 UTC, nine minutes after SitRep #220 (data of 20 December), which is reviewed and included as its own edition.
+The 23 December 2026 snapshot uses independently reviewed INSP SitRep #223. The PDF gives 24 December as its publication date, and INSP posted it that day at 19:56:33 UTC. SitRep #222 (data of 22 December) was posted earlier the same day and is reviewed and included as its own edition.
 
-- **DRC reported 13,759 confirmed cases, 6,917 confirmed deaths and 3,885 recoveries.** The historical Uganda closeout adds 20 cases, two deaths and 18 recoveries, bringing the COD|UGA totals to 13,779, 6,919 and 3,903 respectively. Kenya, Nigeria and France are tracked separately.
-- **Daily notifications** for 21 December included 50 confirmed cases (35 in Nord-Kivu and 15 in Ituri), 38 confirmed deaths (24 in the community and 14 in treatment centres) and 27 recoveries. SitRep #220 reported 72 cases, 36 deaths and nine recoveries for 20 December.
-- **Geography** covers 69 named zones in eight provinces. All confirmed cases and 6,424 confirmed deaths have a zone attribution. A further 493 deaths in Ituri lack a zone assignment.
-- **Care** figures conflict. The cover reports 890 people in care and the five printed provincial censuses total 886. The Bas-Uele admission and exit counts also fail to reconcile. We withhold the national census.
-- **Contact follow-up** is printed as 24,137 of 30,712 listed contacts (78.6%) across four provinces. The report says that one large group of contacts in Ituri may be counted twice, so this rate is likely overstated. Bunia does not appear in the day's data. We do not read the change from 77.4% the day before as an improvement. The report gives no national laboratory volume or positivity rate.
-- **Alerts** included 5,230 received and 419 carried forward. Of 5,649 verified alerts, 493 were validated as suspected cases, 358 investigated and 221 transferred.
-- **Vaccination** in Nord-Kivu reached 11,378 cumulatively, including 549 on the day. The printed split between frontline workers and contacts contradicts earlier editions and is withheld. Ituri reported 6,283 of 8,000, and Haut-Uele repeated its count of 10,077.
+- **DRC reported 13,875 confirmed cases, 6,974 confirmed deaths and 3,921 recoveries.** The historical Uganda closeout adds 20 cases, two deaths and 18 recoveries, bringing the COD|UGA totals to 13,895, 6,976 and 3,939 respectively. Kenya, Nigeria and France are tracked separately.
+- **Daily notifications** for 23 December included 47 confirmed cases (28 in Nord-Kivu, 16 in Ituri and three in Haut-Uele), 19 confirmed deaths (12 in the community and seven in treatment centres) and 13 recoveries. SitRep #222 reported 69 cases, 38 deaths and 23 recoveries for 22 December. The deaths and recoveries of 23 December may be incomplete. Every Ituri zone is blank for deaths in treatment while the care section lists five confirmed there, and care data for Beni and Oicha are missing. We do not read the change from the day before as a fall.
+- **Geography** covers 69 named zones in eight provinces. All confirmed cases and 6,481 confirmed deaths have a zone attribution. A further 493 deaths in Ituri lack a zone assignment.
+- **Care** figures agree. The cover reports 909 people in care, the sum of the seven printed provincial censuses. Data for Beni and Oicha are missing from the Nord-Kivu part, so the total may not be current for those zones. SitRep #222 printed 929, which we withhold because it includes two patients in Sud-Ubangi dated 10 December.
+- **Contact follow-up** is printed as 24,486 of 31,038 listed contacts (78.9%) across four provinces. SitRep #222 printed 80.9% with Bunia, six other Ituri zones and Boma Mangbetu in Haut-Uele missing, and SitRep #223 does not say which zones reported. The two rates are not comparable and we read no trend from them. The report gives no national laboratory volume or positivity rate.
+- **Alerts** included 5,318 received and 631 carried forward. Of 5,949 alerts, 517 were validated as suspected cases, 394 investigated and 232 transferred.
+- **Vaccination** in Nord-Kivu reached 12,694 cumulatively, including 704 on the day. Haut-Uele repeated its count of 10,077 and Tshopo its count of 17,366. Ituri printed no count.
 
-The country-scope headline is 13779 confirmed cases. The DRC national count is 13759 confirmed cases; 13759 confirmed cases are officially zone-attributed across 69 official source zones, leaving 0 confirmed cases unallocated. The descriptive 619-corridor watchlist is not a validated current-outbreak forecast; revised source allocations do not validate prediction.
+The country-scope headline is 13895 confirmed cases. The DRC national count is 13875 confirmed cases; 13875 confirmed cases are officially zone-attributed across 69 official source zones, leaving 0 confirmed cases unallocated. The descriptive 619-corridor watchlist is not a validated current-outbreak forecast; revised source allocations do not validate prediction.
 
 Cumulative confirmed cases, confirmed active cases and current operational stocks remain separate concepts. Public reporting is not complete line-list surveillance. Registered forecasts, scoring dates and historical released snapshots remain unchanged; descriptive watchlists do not recommend deployment or forecast spread.
 
