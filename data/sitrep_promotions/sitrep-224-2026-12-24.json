@@ -1,0 +1,2538 @@
+{
+  "schema_version": "sitrep-promotion/v1",
+  "status": "reviewed",
+  "sitrep_number": 224,
+  "source_id": "inrb-sitrep-224-2026-12-24",
+  "registry_id": "insp-wordpress-sitrep-feed",
+  "source_url": "https://insp.cd/wp-content/uploads/2026/12/SitRep_N224_24-12-2026_VF.pdf",
+  "data_as_of": "2026-12-24",
+  "published_at": "2026-12-26T08:11:41Z",
+  "publication_state": "published",
+  "new_confirmed_24h": 71,
+  "new_confirmed_deaths_24h": 43,
+  "new_affected_health_zones": 0,
+  "movement_basis": "SR224 alone reports 71 new confirmed cases, 43 confirmed deaths and 16 recoveries for 2026-12-24. The 493 unallocated Ituri deaths remain separate from named zones. The 43 deaths are the count printed for the day, while the printed cumulative rises by 47 from SR223 (6,974 to 7,021). The 4 extra deaths are one each in the Ituri zones of Bunia, Komanda, Nizi and Rwampara, and the report does not explain them. The 16 recoveries may be incomplete, because Nord-Kivu care data were not reported for Mabalako and Mutwanga.",
+  "supplemental_source_anchors": [
+    {
+      "confirmed_cases": 20,
+      "confirmed_deaths": 2,
+      "date_note": "Publication/closeout date; no current DRC cutoff is imputed to Uganda. WHO article states last patient discharged 16 July; no separate statistical table cutoff is asserted.",
+      "earth_primary_excerpt_id": "research:chunk:hemorrhagic-fevers:0744185cf85c:0",
+      "historical_note": "Current country scope uses the separately reviewed WHO August closeout anchor; earlier reviewed promotions retain their historical anchors. No new Uganda statistical cutoff is inferred.",
+      "published_date": "2026-08-27",
+      "publisher": "WHO Regional Office for Africa",
+      "recovered": 18,
+      "reverified_on": "2026-10-12",
+      "scope": "Uganda cumulative confirmed outbreak closeout",
+      "source_id": "who-afro-uganda-outbreak-closeout-2026-08-27",
+      "source_url": "https://www.afro.who.int/countries/uganda/news/uganda-ends-ebola-outbreak-following-completion-42-day-countdown"
+    }
+  ],
+  "review_receipt": {
+    "release_authorized_by_user": true,
+    "confirmation_date": "2026-12-26",
+    "source_review_confirmed_by_user": false,
+    "scope": "Released under the founder standing approval of 2026-12-17 for releases that pass every check. Independent source, draft and scenario reviews completed."
+  },
+  "source_receipt": {
+    "source_url": "https://insp.cd/wp-content/uploads/2026/12/SitRep_N224_24-12-2026_VF.pdf",
+    "sha256": "f1114fd8a95fc2a32d15b1ca64f255c395f99434cc60b419f8ba395175b7a2d8",
+    "byte_length": 919155,
+    "page_count": 13,
+    "pdf_report_date": "2026-12-24",
+    "pdf_publication_date": "2026-12-25",
+    "edition_label_date": "2026-12-24",
+    "post_id": 26373,
+    "post_url": "https://insp.cd/sitrep-n224-mve-bdbv-24-12-2026/",
+    "media_id": 26374,
+    "media_uploaded_at": "2026-12-26T08:10:03Z",
+    "wordpress_published_at": "2026-12-26T08:11:41Z",
+    "wordpress_modified_at": "2026-12-26T08:12:56Z",
+    "retrieved_at": "2026-12-26T17:57:17Z",
+    "text_sha256": "75fccf342ac6ff469a77715125e763a16cedd4ce24626469564664665b5f4493",
+    "text_extraction_method": "Poppler pdftotext -layout and independent review of every original rendered page"
+  },
+  "figures": {
+    "cumul_cas_confirmes_drc": 13946,
+    "cumul_deces_parmi_confirmes_drc": 7021,
+    "gueris": 3937,
+    "patients_en_isolement_hospitalisation": null,
+    "contact_followup_rate_pct": 80.2,
+    "new_confirmed_24h": 71,
+    "new_confirmed_deaths_24h": 43,
+    "community_deaths_24h": 28,
+    "cte_deaths_24h": 15,
+    "recovered_24h": 16,
+    "report_format": "standard_full_v2",
+    "source_id": "inrb-sitrep-224-2026-12-24",
+    "letalite_pct": 50.3,
+    "new_affected_health_zones": 0,
+    "province_table": [
+      {
+        "province": "Ituri",
+        "new_confirmed_24h": 20,
+        "confirmed": 8816,
+        "confirmed_deaths": 4224,
+        "cfr_percent": 47.9,
+        "health_zones_touched": "28/36 (77,8 %)",
+        "source_page": 2
+      },
+      {
+        "province": "Nord-Kivu",
+        "new_confirmed_24h": 50,
+        "confirmed": 4358,
+        "confirmed_deaths": 2492,
+        "cfr_percent": 57.2,
+        "health_zones_touched": "18/34 (52,9 %)",
+        "source_page": 2
+      },
+      {
+        "province": "Haut-Uele",
+        "new_confirmed_24h": 0,
+        "confirmed": 618,
+        "confirmed_deaths": 256,
+        "cfr_percent": 41.4,
+        "health_zones_touched": "8/13 (61,5 %)",
+        "source_page": 2
+      },
+      {
+        "province": "Tshopo",
+        "new_confirmed_24h": 1,
+        "confirmed": 125,
+        "confirmed_deaths": 41,
+        "cfr_percent": 32.8,
+        "health_zones_touched": "7/23 (30,4 %)",
+        "source_page": 2
+      },
+      {
+        "province": "Sud-Kivu",
+        "new_confirmed_24h": 0,
+        "confirmed": 3,
+        "confirmed_deaths": 1,
+        "cfr_percent": 33.3,
+        "health_zones_touched": "1/34 (2,9 %)",
+        "source_page": 2
+      },
+      {
+        "province": "Bas-Uele",
+        "new_confirmed_24h": 0,
+        "confirmed": 13,
+        "confirmed_deaths": 4,
+        "cfr_percent": 30.8,
+        "health_zones_touched": "4/11 (36,4%)",
+        "source_page": 2
+      },
+      {
+        "province": "Sud-Ubangi",
+        "new_confirmed_24h": 0,
+        "confirmed": 2,
+        "confirmed_deaths": 1,
+        "cfr_percent": 50.0,
+        "health_zones_touched": "1/16 (6,3%)",
+        "source_page": 2
+      },
+      {
+        "province": "Nord-Ubangi",
+        "new_confirmed_24h": 0,
+        "confirmed": 11,
+        "confirmed_deaths": 2,
+        "cfr_percent": 18.2,
+        "health_zones_touched": "2/11 (18,2%)",
+        "source_page": 2
+      }
+    ],
+    "health_zone_table": {
+      "basis": "Literal original Table 2; blank/NA remain null; A ventiler is not a named zone.",
+      "date": "2026-12-24",
+      "zone_attribution_status": "published",
+      "rows": [
+        {
+          "province": "Ituri",
+          "confirmed": 11,
+          "confirmed_deaths": 1,
+          "cfr_percent": 9.1,
+          "source_page": 2,
+          "zone": "Adja"
+        },
+        {
+          "province": "Ituri",
+          "confirmed": 28,
+          "confirmed_deaths": 9,
+          "cfr_percent": 32.1,
+          "source_page": 2,
+          "zone": "Aru"
+        },
+        {
+          "province": "Ituri",
+          "confirmed": 12,
+          "confirmed_deaths": 3,
+          "cfr_percent": 25.0,
+          "source_page": 2,
+          "zone": "Ariwara"
+        },
+        {
+          "province": "Ituri",
+          "confirmed": 12,
+          "confirmed_deaths": 5,
+          "cfr_percent": 41.7,
+          "source_page": 2,
+          "zone": "Aungba"
+        },
+        {
+          "province": "Ituri",
+          "confirmed": 223,
+          "confirmed_deaths": 52,
+          "cfr_percent": 23.3,
+          "source_page": 2,
+          "zone": "Bambu"
+        },
+        {
+          "province": "Ituri",
+          "confirmed": 2,
+          "confirmed_deaths": 2,
+          "cfr_percent": 100.0,
+          "source_page": 2,
+          "zone": "Boga"
+        },
+        {
+          "province": "Ituri",
+          "confirmed": 2332,
+          "confirmed_deaths": 866,
+          "cfr_percent": 37.1,
+          "source_page": 2,
+          "zone": "Bunia"
+        },
+        {
+          "province": "Ituri",
+          "confirmed": 41,
+          "confirmed_deaths": 10,
+          "cfr_percent": 24.4,
+          "source_page": 2,
+          "zone": "Damas"
+        },
+        {
+          "province": "Ituri",
+          "confirmed": 19,
+          "confirmed_deaths": 9,
+          "cfr_percent": 47.4,
+          "source_page": 2,
+          "zone": "Drodro"
+        },
+        {
+          "province": "Ituri",
+          "confirmed": 100,
+          "confirmed_deaths": 33,
+          "cfr_percent": 33.0,
+          "source_page": 2,
+          "zone": "Fataki"
+        },
+        {
+          "province": "Ituri",
+          "confirmed": 11,
+          "confirmed_deaths": 7,
+          "cfr_percent": 63.6,
+          "source_page": 2,
+          "zone": "Gethy"
+        },
+        {
+          "province": "Ituri",
+          "confirmed": 4,
+          "confirmed_deaths": 1,
+          "cfr_percent": 25.0,
+          "source_page": 2,
+          "zone": "Kambala"
+        },
+        {
+          "province": "Ituri",
+          "confirmed": 47,
+          "confirmed_deaths": 18,
+          "cfr_percent": 38.3,
+          "source_page": 2,
+          "zone": "Kilo"
+        },
+        {
+          "province": "Ituri",
+          "confirmed": 201,
+          "confirmed_deaths": 127,
+          "cfr_percent": 63.2,
+          "source_page": 2,
+          "zone": "Komanda"
+        },
+        {
+          "province": "Ituri",
+          "confirmed": 400,
+          "confirmed_deaths": 197,
+          "cfr_percent": 49.3,
+          "source_page": 2,
+          "zone": "Lita"
+        },
+        {
+          "province": "Ituri",
+          "confirmed": 14,
+          "confirmed_deaths": 11,
+          "cfr_percent": 78.6,
+          "source_page": 2,
+          "zone": "Logo"
+        },
+        {
+          "province": "Ituri",
+          "confirmed": 54,
+          "confirmed_deaths": 12,
+          "cfr_percent": 22.2,
+          "source_page": 2,
+          "zone": "Lolwa"
+        },
+        {
+          "province": "Ituri",
+          "confirmed": 7,
+          "confirmed_deaths": 2,
+          "cfr_percent": 28.6,
+          "source_page": 2,
+          "zone": "Mahagi"
+        },
+        {
+          "province": "Ituri",
+          "confirmed": 244,
+          "confirmed_deaths": 150,
+          "cfr_percent": 61.5,
+          "source_page": 2,
+          "zone": "Mambasa"
+        },
+        {
+          "province": "Ituri",
+          "confirmed": 825,
+          "confirmed_deaths": 408,
+          "cfr_percent": 49.5,
+          "source_page": 2,
+          "zone": "Mandima"
+        },
+        {
+          "province": "Ituri",
+          "confirmed": 514,
+          "confirmed_deaths": 208,
+          "cfr_percent": 40.5,
+          "source_page": 2,
+          "zone": "Mangala"
+        },
+        {
+          "province": "Ituri",
+          "confirmed": 774,
+          "confirmed_deaths": 392,
+          "cfr_percent": 50.6,
+          "source_page": 2,
+          "zone": "Mongbwalu"
+        },
+        {
+          "province": "Ituri",
+          "confirmed": 352,
+          "confirmed_deaths": 211,
+          "cfr_percent": 59.9,
+          "source_page": 2,
+          "zone": "Nia-Nia"
+        },
+        {
+          "province": "Ituri",
+          "confirmed": 968,
+          "confirmed_deaths": 375,
+          "cfr_percent": 38.7,
+          "source_page": 2,
+          "zone": "Nizi"
+        },
+        {
+          "province": "Ituri",
+          "confirmed": 146,
+          "confirmed_deaths": 48,
+          "cfr_percent": 32.9,
+          "source_page": 2,
+          "zone": "Nyankunde"
+        },
+        {
+          "province": "Ituri",
+          "confirmed": 31,
+          "confirmed_deaths": 7,
+          "cfr_percent": 22.6,
+          "source_page": 3,
+          "zone": "Rimba"
+        },
+        {
+          "province": "Ituri",
+          "confirmed": 1358,
+          "confirmed_deaths": 540,
+          "cfr_percent": 39.8,
+          "source_page": 3,
+          "zone": "Rwampara"
+        },
+        {
+          "province": "Ituri",
+          "confirmed": 86,
+          "confirmed_deaths": 27,
+          "cfr_percent": 31.4,
+          "source_page": 3,
+          "zone": "Tchomia"
+        },
+        {
+          "province": "Ituri",
+          "confirmed": 0,
+          "confirmed_deaths": 493,
+          "cfr_percent": null,
+          "source_page": 3,
+          "zone": "A ventiler"
+        },
+        {
+          "province": "Nord-Kivu",
+          "confirmed": 1554,
+          "confirmed_deaths": 1012,
+          "cfr_percent": 65.1,
+          "source_page": 3,
+          "zone": "Beni"
+        },
+        {
+          "province": "Nord-Kivu",
+          "confirmed": 34,
+          "confirmed_deaths": 14,
+          "cfr_percent": 41.2,
+          "source_page": 3,
+          "zone": "Biena"
+        },
+        {
+          "province": "Nord-Kivu",
+          "confirmed": 396,
+          "confirmed_deaths": 249,
+          "cfr_percent": 62.9,
+          "source_page": 3,
+          "zone": "Butembo"
+        },
+        {
+          "province": "Nord-Kivu",
+          "confirmed": 1,
+          "confirmed_deaths": 0,
+          "cfr_percent": 0.0,
+          "source_page": 3,
+          "zone": "Goma"
+        },
+        {
+          "province": "Nord-Kivu",
+          "confirmed": 194,
+          "confirmed_deaths": 91,
+          "cfr_percent": 46.9,
+          "source_page": 3,
+          "zone": "Kalunguta"
+        },
+        {
+          "province": "Nord-Kivu",
+          "confirmed": 807,
+          "confirmed_deaths": 535,
+          "cfr_percent": 66.3,
+          "source_page": 3,
+          "zone": "Katwa"
+        },
+        {
+          "province": "Nord-Kivu",
+          "confirmed": 3,
+          "confirmed_deaths": 2,
+          "cfr_percent": 66.7,
+          "source_page": 3,
+          "zone": "Kayna"
+        },
+        {
+          "province": "Nord-Kivu",
+          "confirmed": 85,
+          "confirmed_deaths": 35,
+          "cfr_percent": 41.2,
+          "source_page": 3,
+          "zone": "Kyondo"
+        },
+        {
+          "province": "Nord-Kivu",
+          "confirmed": 1,
+          "confirmed_deaths": 1,
+          "cfr_percent": 100.0,
+          "source_page": 3,
+          "zone": "Kibirizi"
+        },
+        {
+          "province": "Nord-Kivu",
+          "confirmed": 58,
+          "confirmed_deaths": 26,
+          "cfr_percent": 44.8,
+          "source_page": 3,
+          "zone": "Lubero"
+        },
+        {
+          "province": "Nord-Kivu",
+          "confirmed": 207,
+          "confirmed_deaths": 77,
+          "cfr_percent": 37.2,
+          "source_page": 3,
+          "zone": "Mabalako"
+        },
+        {
+          "province": "Nord-Kivu",
+          "confirmed": 6,
+          "confirmed_deaths": 4,
+          "cfr_percent": 66.7,
+          "source_page": 3,
+          "zone": "Alimbongo"
+        },
+        {
+          "province": "Nord-Kivu",
+          "confirmed": 16,
+          "confirmed_deaths": 5,
+          "cfr_percent": 31.3,
+          "source_page": 3,
+          "zone": "Manguredjipa"
+        },
+        {
+          "province": "Nord-Kivu",
+          "confirmed": 84,
+          "confirmed_deaths": 25,
+          "cfr_percent": 29.8,
+          "source_page": 3,
+          "zone": "Masereka"
+        },
+        {
+          "province": "Nord-Kivu",
+          "confirmed": 236,
+          "confirmed_deaths": 121,
+          "cfr_percent": 51.3,
+          "source_page": 3,
+          "zone": "Musienene"
+        },
+        {
+          "province": "Nord-Kivu",
+          "confirmed": 299,
+          "confirmed_deaths": 133,
+          "cfr_percent": 44.5,
+          "source_page": 3,
+          "zone": "Mutwanga"
+        },
+        {
+          "province": "Nord-Kivu",
+          "confirmed": 290,
+          "confirmed_deaths": 129,
+          "cfr_percent": 44.5,
+          "source_page": 3,
+          "zone": "Oicha"
+        },
+        {
+          "province": "Nord-Kivu",
+          "confirmed": 87,
+          "confirmed_deaths": 33,
+          "cfr_percent": 37.9,
+          "source_page": 3,
+          "zone": "Vuhovi"
+        },
+        {
+          "province": "Haut-Uele",
+          "confirmed": 57,
+          "confirmed_deaths": 25,
+          "cfr_percent": 43.9,
+          "source_page": 3,
+          "zone": "Boma Mangbetu"
+        },
+        {
+          "province": "Haut-Uele",
+          "confirmed": 1,
+          "confirmed_deaths": 1,
+          "cfr_percent": 100.0,
+          "source_page": 3,
+          "zone": "Dungu"
+        },
+        {
+          "province": "Haut-Uele",
+          "confirmed": 3,
+          "confirmed_deaths": 1,
+          "cfr_percent": 33.3,
+          "source_page": 3,
+          "zone": "Gombari"
+        },
+        {
+          "province": "Haut-Uele",
+          "confirmed": 133,
+          "confirmed_deaths": 63,
+          "cfr_percent": 47.4,
+          "source_page": 3,
+          "zone": "Isiro"
+        },
+        {
+          "province": "Haut-Uele",
+          "confirmed": 37,
+          "confirmed_deaths": 9,
+          "cfr_percent": 24.3,
+          "source_page": 3,
+          "zone": "Watsa"
+        },
+        {
+          "province": "Haut-Uele",
+          "confirmed": 164,
+          "confirmed_deaths": 77,
+          "cfr_percent": 47.0,
+          "source_page": 3,
+          "zone": "Pawa"
+        },
+        {
+          "province": "Haut-Uele",
+          "confirmed": 12,
+          "confirmed_deaths": 6,
+          "cfr_percent": 50.0,
+          "source_page": 3,
+          "zone": "Rungu"
+        },
+        {
+          "province": "Haut-Uele",
+          "confirmed": 211,
+          "confirmed_deaths": 74,
+          "cfr_percent": 35.1,
+          "source_page": 3,
+          "zone": "Wamba"
+        },
+        {
+          "province": "Tshopo",
+          "confirmed": 19,
+          "confirmed_deaths": 3,
+          "cfr_percent": 15.8,
+          "source_page": 3,
+          "zone": "Bafwasende"
+        },
+        {
+          "province": "Tshopo",
+          "confirmed": 36,
+          "confirmed_deaths": 9,
+          "cfr_percent": 25.0,
+          "source_page": 3,
+          "zone": "Kabondo"
+        },
+        {
+          "province": "Tshopo",
+          "confirmed": 1,
+          "confirmed_deaths": 0,
+          "cfr_percent": 0.0,
+          "source_page": 3,
+          "zone": "Lubunga"
+        },
+        {
+          "province": "Tshopo",
+          "confirmed": 51,
+          "confirmed_deaths": 20,
+          "cfr_percent": 39.2,
+          "source_page": 3,
+          "zone": "Makiso-Kisangani"
+        },
+        {
+          "province": "Tshopo",
+          "confirmed": 11,
+          "confirmed_deaths": 8,
+          "cfr_percent": 72.7,
+          "source_page": 3,
+          "zone": "Mangobo"
+        },
+        {
+          "province": "Tshopo",
+          "confirmed": 6,
+          "confirmed_deaths": 0,
+          "cfr_percent": 0.0,
+          "source_page": 3,
+          "zone": "Tshopo"
+        },
+        {
+          "province": "Tshopo",
+          "confirmed": 1,
+          "confirmed_deaths": 1,
+          "cfr_percent": 100.0,
+          "source_page": 3,
+          "zone": "Wanie-Rukula"
+        },
+        {
+          "province": "Sud-Kivu",
+          "confirmed": 3,
+          "confirmed_deaths": 1,
+          "cfr_percent": 33.3,
+          "source_page": 3,
+          "zone": "Miti-Murhesa"
+        },
+        {
+          "province": "Bas-Uele",
+          "confirmed": 1,
+          "confirmed_deaths": 1,
+          "cfr_percent": 100.0,
+          "source_page": 3,
+          "zone": "Buta"
+        },
+        {
+          "province": "Bas-Uele",
+          "confirmed": 6,
+          "confirmed_deaths": 1,
+          "cfr_percent": 16.7,
+          "source_page": 3,
+          "zone": "Viadana"
+        },
+        {
+          "province": "Bas-Uele",
+          "confirmed": 1,
+          "confirmed_deaths": 0,
+          "cfr_percent": 0.0,
+          "source_page": 3,
+          "zone": "Dakwa",
+          "geometry_status": "not_in_pinned_grid3",
+          "geometry_note": "Same reviewed GRID 3 v 8 absence as SR147-SR149; facility proxy is not a model centroid or boundary."
+        },
+        {
+          "province": "Bas-Uele",
+          "confirmed": 5,
+          "confirmed_deaths": 2,
+          "cfr_percent": 40.0,
+          "source_page": 3,
+          "zone": "Ganga"
+        },
+        {
+          "province": "Sud-Ubangi",
+          "confirmed": 2,
+          "confirmed_deaths": 1,
+          "cfr_percent": 50.0,
+          "source_page": 3,
+          "zone": "Bulu"
+        },
+        {
+          "province": "Nord-Ubangi",
+          "confirmed": 7,
+          "confirmed_deaths": 2,
+          "cfr_percent": 28.6,
+          "source_page": 3,
+          "zone": "Wapinda"
+        },
+        {
+          "province": "Nord-Ubangi",
+          "confirmed": 4,
+          "confirmed_deaths": 0,
+          "cfr_percent": 0.0,
+          "source_page": 3,
+          "zone": "Yakoma"
+        }
+      ],
+      "day_rows": [
+        {
+          "province": "Ituri",
+          "zone": "Adja",
+          "new_confirmed_24h": null,
+          "community_deaths_24h": null,
+          "cte_deaths_24h": null,
+          "total_confirmed_deaths_24h": 0,
+          "source_page": 2
+        },
+        {
+          "province": "Ituri",
+          "zone": "Aru",
+          "new_confirmed_24h": null,
+          "community_deaths_24h": null,
+          "cte_deaths_24h": null,
+          "total_confirmed_deaths_24h": 0,
+          "source_page": 2
+        },
+        {
+          "province": "Ituri",
+          "zone": "Ariwara",
+          "new_confirmed_24h": null,
+          "community_deaths_24h": null,
+          "cte_deaths_24h": null,
+          "total_confirmed_deaths_24h": 0,
+          "source_page": 2
+        },
+        {
+          "province": "Ituri",
+          "zone": "Aungba",
+          "new_confirmed_24h": null,
+          "community_deaths_24h": null,
+          "cte_deaths_24h": null,
+          "total_confirmed_deaths_24h": 0,
+          "source_page": 2
+        },
+        {
+          "province": "Ituri",
+          "zone": "Bambu",
+          "new_confirmed_24h": null,
+          "community_deaths_24h": null,
+          "cte_deaths_24h": null,
+          "total_confirmed_deaths_24h": 0,
+          "source_page": 2
+        },
+        {
+          "province": "Ituri",
+          "zone": "Boga",
+          "new_confirmed_24h": null,
+          "community_deaths_24h": null,
+          "cte_deaths_24h": null,
+          "total_confirmed_deaths_24h": 0,
+          "source_page": 2
+        },
+        {
+          "province": "Ituri",
+          "zone": "Bunia",
+          "new_confirmed_24h": 3,
+          "community_deaths_24h": 0,
+          "cte_deaths_24h": 1,
+          "total_confirmed_deaths_24h": 1,
+          "source_page": 2
+        },
+        {
+          "province": "Ituri",
+          "zone": "Damas",
+          "new_confirmed_24h": null,
+          "community_deaths_24h": null,
+          "cte_deaths_24h": null,
+          "total_confirmed_deaths_24h": 0,
+          "source_page": 2
+        },
+        {
+          "province": "Ituri",
+          "zone": "Drodro",
+          "new_confirmed_24h": null,
+          "community_deaths_24h": null,
+          "cte_deaths_24h": null,
+          "total_confirmed_deaths_24h": 0,
+          "source_page": 2
+        },
+        {
+          "province": "Ituri",
+          "zone": "Fataki",
+          "new_confirmed_24h": null,
+          "community_deaths_24h": null,
+          "cte_deaths_24h": null,
+          "total_confirmed_deaths_24h": 0,
+          "source_page": 2
+        },
+        {
+          "province": "Ituri",
+          "zone": "Gethy",
+          "new_confirmed_24h": null,
+          "community_deaths_24h": null,
+          "cte_deaths_24h": null,
+          "total_confirmed_deaths_24h": 0,
+          "source_page": 2
+        },
+        {
+          "province": "Ituri",
+          "zone": "Kambala",
+          "new_confirmed_24h": null,
+          "community_deaths_24h": null,
+          "cte_deaths_24h": null,
+          "total_confirmed_deaths_24h": 0,
+          "source_page": 2
+        },
+        {
+          "province": "Ituri",
+          "zone": "Kilo",
+          "new_confirmed_24h": null,
+          "community_deaths_24h": null,
+          "cte_deaths_24h": null,
+          "total_confirmed_deaths_24h": 0,
+          "source_page": 2
+        },
+        {
+          "province": "Ituri",
+          "zone": "Komanda",
+          "new_confirmed_24h": null,
+          "community_deaths_24h": null,
+          "cte_deaths_24h": null,
+          "total_confirmed_deaths_24h": 0,
+          "source_page": 2
+        },
+        {
+          "province": "Ituri",
+          "zone": "Lita",
+          "new_confirmed_24h": 1,
+          "community_deaths_24h": 1,
+          "cte_deaths_24h": 0,
+          "total_confirmed_deaths_24h": 1,
+          "source_page": 2
+        },
+        {
+          "province": "Ituri",
+          "zone": "Logo",
+          "new_confirmed_24h": null,
+          "community_deaths_24h": null,
+          "cte_deaths_24h": null,
+          "total_confirmed_deaths_24h": 0,
+          "source_page": 2
+        },
+        {
+          "province": "Ituri",
+          "zone": "Lolwa",
+          "new_confirmed_24h": 1,
+          "community_deaths_24h": 0,
+          "cte_deaths_24h": 0,
+          "total_confirmed_deaths_24h": 0,
+          "source_page": 2
+        },
+        {
+          "province": "Ituri",
+          "zone": "Mahagi",
+          "new_confirmed_24h": null,
+          "community_deaths_24h": null,
+          "cte_deaths_24h": null,
+          "total_confirmed_deaths_24h": 0,
+          "source_page": 2
+        },
+        {
+          "province": "Ituri",
+          "zone": "Mambasa",
+          "new_confirmed_24h": 6,
+          "community_deaths_24h": 4,
+          "cte_deaths_24h": 2,
+          "total_confirmed_deaths_24h": 6,
+          "source_page": 2
+        },
+        {
+          "province": "Ituri",
+          "zone": "Mandima",
+          "new_confirmed_24h": 3,
+          "community_deaths_24h": 1,
+          "cte_deaths_24h": 0,
+          "total_confirmed_deaths_24h": 1,
+          "source_page": 2
+        },
+        {
+          "province": "Ituri",
+          "zone": "Mangala",
+          "new_confirmed_24h": 1,
+          "community_deaths_24h": 0,
+          "cte_deaths_24h": 1,
+          "total_confirmed_deaths_24h": 1,
+          "source_page": 2
+        },
+        {
+          "province": "Ituri",
+          "zone": "Mongbwalu",
+          "new_confirmed_24h": 1,
+          "community_deaths_24h": 1,
+          "cte_deaths_24h": 0,
+          "total_confirmed_deaths_24h": 1,
+          "source_page": 2
+        },
+        {
+          "province": "Ituri",
+          "zone": "Nia-Nia",
+          "new_confirmed_24h": null,
+          "community_deaths_24h": null,
+          "cte_deaths_24h": null,
+          "total_confirmed_deaths_24h": 0,
+          "source_page": 2
+        },
+        {
+          "province": "Ituri",
+          "zone": "Nizi",
+          "new_confirmed_24h": 4,
+          "community_deaths_24h": 2,
+          "cte_deaths_24h": 0,
+          "total_confirmed_deaths_24h": 2,
+          "source_page": 2
+        },
+        {
+          "province": "Ituri",
+          "zone": "Nyankunde",
+          "new_confirmed_24h": null,
+          "community_deaths_24h": null,
+          "cte_deaths_24h": null,
+          "total_confirmed_deaths_24h": 0,
+          "source_page": 2
+        },
+        {
+          "province": "Ituri",
+          "zone": "Rimba",
+          "new_confirmed_24h": null,
+          "community_deaths_24h": null,
+          "cte_deaths_24h": null,
+          "total_confirmed_deaths_24h": 0,
+          "source_page": 3
+        },
+        {
+          "province": "Ituri",
+          "zone": "Rwampara",
+          "new_confirmed_24h": 0,
+          "community_deaths_24h": 0,
+          "cte_deaths_24h": 1,
+          "total_confirmed_deaths_24h": 1,
+          "source_page": 3
+        },
+        {
+          "province": "Ituri",
+          "zone": "Tchomia",
+          "new_confirmed_24h": null,
+          "community_deaths_24h": null,
+          "cte_deaths_24h": null,
+          "total_confirmed_deaths_24h": 0,
+          "source_page": 3
+        },
+        {
+          "province": "Ituri",
+          "zone": "A ventiler",
+          "new_confirmed_24h": null,
+          "community_deaths_24h": null,
+          "cte_deaths_24h": null,
+          "total_confirmed_deaths_24h": 0,
+          "source_page": 3
+        },
+        {
+          "province": "Nord-Kivu",
+          "zone": "Beni",
+          "new_confirmed_24h": 28,
+          "community_deaths_24h": 13,
+          "cte_deaths_24h": 4,
+          "total_confirmed_deaths_24h": 17,
+          "source_page": 3
+        },
+        {
+          "province": "Nord-Kivu",
+          "zone": "Biena",
+          "new_confirmed_24h": null,
+          "community_deaths_24h": null,
+          "cte_deaths_24h": null,
+          "total_confirmed_deaths_24h": 0,
+          "source_page": 3
+        },
+        {
+          "province": "Nord-Kivu",
+          "zone": "Butembo",
+          "new_confirmed_24h": 2,
+          "community_deaths_24h": 0,
+          "cte_deaths_24h": 1,
+          "total_confirmed_deaths_24h": 1,
+          "source_page": 3
+        },
+        {
+          "province": "Nord-Kivu",
+          "zone": "Goma",
+          "new_confirmed_24h": null,
+          "community_deaths_24h": null,
+          "cte_deaths_24h": null,
+          "total_confirmed_deaths_24h": 0,
+          "source_page": 3
+        },
+        {
+          "province": "Nord-Kivu",
+          "zone": "Kalunguta",
+          "new_confirmed_24h": 5,
+          "community_deaths_24h": 3,
+          "cte_deaths_24h": 0,
+          "total_confirmed_deaths_24h": 3,
+          "source_page": 3
+        },
+        {
+          "province": "Nord-Kivu",
+          "zone": "Katwa",
+          "new_confirmed_24h": 4,
+          "community_deaths_24h": 2,
+          "cte_deaths_24h": 3,
+          "total_confirmed_deaths_24h": 5,
+          "source_page": 3
+        },
+        {
+          "province": "Nord-Kivu",
+          "zone": "Kayna",
+          "new_confirmed_24h": null,
+          "community_deaths_24h": null,
+          "cte_deaths_24h": null,
+          "total_confirmed_deaths_24h": 0,
+          "source_page": 3
+        },
+        {
+          "province": "Nord-Kivu",
+          "zone": "Kyondo",
+          "new_confirmed_24h": null,
+          "community_deaths_24h": null,
+          "cte_deaths_24h": null,
+          "total_confirmed_deaths_24h": 0,
+          "source_page": 3
+        },
+        {
+          "province": "Nord-Kivu",
+          "zone": "Kibirizi",
+          "new_confirmed_24h": null,
+          "community_deaths_24h": null,
+          "cte_deaths_24h": null,
+          "total_confirmed_deaths_24h": 0,
+          "source_page": 3
+        },
+        {
+          "province": "Nord-Kivu",
+          "zone": "Lubero",
+          "new_confirmed_24h": null,
+          "community_deaths_24h": null,
+          "cte_deaths_24h": null,
+          "total_confirmed_deaths_24h": 0,
+          "source_page": 3
+        },
+        {
+          "province": "Nord-Kivu",
+          "zone": "Mabalako",
+          "new_confirmed_24h": 1,
+          "community_deaths_24h": 0,
+          "cte_deaths_24h": 0,
+          "total_confirmed_deaths_24h": 0,
+          "source_page": 3
+        },
+        {
+          "province": "Nord-Kivu",
+          "zone": "Alimbongo",
+          "new_confirmed_24h": null,
+          "community_deaths_24h": null,
+          "cte_deaths_24h": null,
+          "total_confirmed_deaths_24h": 0,
+          "source_page": 3
+        },
+        {
+          "province": "Nord-Kivu",
+          "zone": "Manguredjipa",
+          "new_confirmed_24h": null,
+          "community_deaths_24h": null,
+          "cte_deaths_24h": null,
+          "total_confirmed_deaths_24h": 0,
+          "source_page": 3
+        },
+        {
+          "province": "Nord-Kivu",
+          "zone": "Masereka",
+          "new_confirmed_24h": 1,
+          "community_deaths_24h": 0,
+          "cte_deaths_24h": 0,
+          "total_confirmed_deaths_24h": 0,
+          "source_page": 3
+        },
+        {
+          "province": "Nord-Kivu",
+          "zone": "Musienene",
+          "new_confirmed_24h": 0,
+          "community_deaths_24h": 0,
+          "cte_deaths_24h": 1,
+          "total_confirmed_deaths_24h": 1,
+          "source_page": 3
+        },
+        {
+          "province": "Nord-Kivu",
+          "zone": "Mutwanga",
+          "new_confirmed_24h": 5,
+          "community_deaths_24h": 0,
+          "cte_deaths_24h": 0,
+          "total_confirmed_deaths_24h": 0,
+          "source_page": 3
+        },
+        {
+          "province": "Nord-Kivu",
+          "zone": "Oicha",
+          "new_confirmed_24h": 3,
+          "community_deaths_24h": 1,
+          "cte_deaths_24h": 1,
+          "total_confirmed_deaths_24h": 2,
+          "source_page": 3
+        },
+        {
+          "province": "Nord-Kivu",
+          "zone": "Vuhovi",
+          "new_confirmed_24h": 1,
+          "community_deaths_24h": 0,
+          "cte_deaths_24h": 0,
+          "total_confirmed_deaths_24h": 0,
+          "source_page": 3
+        },
+        {
+          "province": "Haut-Uele",
+          "zone": "Boma Mangbetu",
+          "new_confirmed_24h": null,
+          "community_deaths_24h": null,
+          "cte_deaths_24h": null,
+          "total_confirmed_deaths_24h": 0,
+          "source_page": 3
+        },
+        {
+          "province": "Haut-Uele",
+          "zone": "Dungu",
+          "new_confirmed_24h": null,
+          "community_deaths_24h": null,
+          "cte_deaths_24h": null,
+          "total_confirmed_deaths_24h": 0,
+          "source_page": 3
+        },
+        {
+          "province": "Haut-Uele",
+          "zone": "Gombari",
+          "new_confirmed_24h": null,
+          "community_deaths_24h": null,
+          "cte_deaths_24h": null,
+          "total_confirmed_deaths_24h": 0,
+          "source_page": 3
+        },
+        {
+          "province": "Haut-Uele",
+          "zone": "Isiro",
+          "new_confirmed_24h": null,
+          "community_deaths_24h": null,
+          "cte_deaths_24h": null,
+          "total_confirmed_deaths_24h": 0,
+          "source_page": 3
+        },
+        {
+          "province": "Haut-Uele",
+          "zone": "Watsa",
+          "new_confirmed_24h": null,
+          "community_deaths_24h": null,
+          "cte_deaths_24h": null,
+          "total_confirmed_deaths_24h": 0,
+          "source_page": 3
+        },
+        {
+          "province": "Haut-Uele",
+          "zone": "Pawa",
+          "new_confirmed_24h": null,
+          "community_deaths_24h": null,
+          "cte_deaths_24h": null,
+          "total_confirmed_deaths_24h": 0,
+          "source_page": 3
+        },
+        {
+          "province": "Haut-Uele",
+          "zone": "Rungu",
+          "new_confirmed_24h": null,
+          "community_deaths_24h": null,
+          "cte_deaths_24h": null,
+          "total_confirmed_deaths_24h": 0,
+          "source_page": 3
+        },
+        {
+          "province": "Haut-Uele",
+          "zone": "Wamba",
+          "new_confirmed_24h": null,
+          "community_deaths_24h": null,
+          "cte_deaths_24h": null,
+          "total_confirmed_deaths_24h": 0,
+          "source_page": 3
+        },
+        {
+          "province": "Tshopo",
+          "zone": "Bafwasende",
+          "new_confirmed_24h": null,
+          "community_deaths_24h": null,
+          "cte_deaths_24h": null,
+          "total_confirmed_deaths_24h": 0,
+          "source_page": 3
+        },
+        {
+          "province": "Tshopo",
+          "zone": "Kabondo",
+          "new_confirmed_24h": null,
+          "community_deaths_24h": null,
+          "cte_deaths_24h": null,
+          "total_confirmed_deaths_24h": 0,
+          "source_page": 3
+        },
+        {
+          "province": "Tshopo",
+          "zone": "Lubunga",
+          "new_confirmed_24h": null,
+          "community_deaths_24h": null,
+          "cte_deaths_24h": null,
+          "total_confirmed_deaths_24h": 0,
+          "source_page": 3
+        },
+        {
+          "province": "Tshopo",
+          "zone": "Makiso-Kisangani",
+          "new_confirmed_24h": 1,
+          "community_deaths_24h": 0,
+          "cte_deaths_24h": 0,
+          "total_confirmed_deaths_24h": 0,
+          "source_page": 3
+        },
+        {
+          "province": "Tshopo",
+          "zone": "Mangobo",
+          "new_confirmed_24h": null,
+          "community_deaths_24h": null,
+          "cte_deaths_24h": null,
+          "total_confirmed_deaths_24h": 0,
+          "source_page": 3
+        },
+        {
+          "province": "Tshopo",
+          "zone": "Tshopo",
+          "new_confirmed_24h": null,
+          "community_deaths_24h": null,
+          "cte_deaths_24h": null,
+          "total_confirmed_deaths_24h": 0,
+          "source_page": 3
+        },
+        {
+          "province": "Tshopo",
+          "zone": "Wanie-Rukula",
+          "new_confirmed_24h": null,
+          "community_deaths_24h": null,
+          "cte_deaths_24h": null,
+          "total_confirmed_deaths_24h": 0,
+          "source_page": 3
+        },
+        {
+          "province": "Sud-Kivu",
+          "zone": "Miti-Murhesa",
+          "new_confirmed_24h": null,
+          "community_deaths_24h": null,
+          "cte_deaths_24h": null,
+          "total_confirmed_deaths_24h": 0,
+          "source_page": 3
+        },
+        {
+          "province": "Bas-Uele",
+          "zone": "Buta",
+          "new_confirmed_24h": null,
+          "community_deaths_24h": null,
+          "cte_deaths_24h": null,
+          "total_confirmed_deaths_24h": 0,
+          "source_page": 3
+        },
+        {
+          "province": "Bas-Uele",
+          "zone": "Viadana",
+          "new_confirmed_24h": null,
+          "community_deaths_24h": null,
+          "cte_deaths_24h": null,
+          "total_confirmed_deaths_24h": 0,
+          "source_page": 3
+        },
+        {
+          "province": "Bas-Uele",
+          "zone": "Dakwa",
+          "new_confirmed_24h": null,
+          "community_deaths_24h": null,
+          "cte_deaths_24h": null,
+          "total_confirmed_deaths_24h": 0,
+          "source_page": 3
+        },
+        {
+          "province": "Bas-Uele",
+          "zone": "Ganga",
+          "new_confirmed_24h": null,
+          "community_deaths_24h": null,
+          "cte_deaths_24h": null,
+          "total_confirmed_deaths_24h": 0,
+          "source_page": 3
+        },
+        {
+          "province": "Sud-Ubangi",
+          "zone": "Bulu",
+          "new_confirmed_24h": null,
+          "community_deaths_24h": null,
+          "cte_deaths_24h": null,
+          "total_confirmed_deaths_24h": 0,
+          "source_page": 3
+        },
+        {
+          "province": "Nord-Ubangi",
+          "zone": "Wapinda",
+          "new_confirmed_24h": null,
+          "community_deaths_24h": null,
+          "cte_deaths_24h": null,
+          "total_confirmed_deaths_24h": 0,
+          "source_page": 3
+        },
+        {
+          "province": "Nord-Ubangi",
+          "zone": "Yakoma",
+          "new_confirmed_24h": null,
+          "community_deaths_24h": null,
+          "cte_deaths_24h": null,
+          "total_confirmed_deaths_24h": 0,
+          "source_page": 3
+        }
+      ],
+      "province_totals": [
+        {
+          "province": "Ituri",
+          "confirmed": 8816,
+          "confirmed_deaths": 4224,
+          "cfr_percent": 47.9,
+          "source_page": 2,
+          "new_confirmed_24h": 20,
+          "community_deaths_24h": 9,
+          "cte_deaths_24h": 5,
+          "total_confirmed_deaths_24h": 14
+        },
+        {
+          "province": "Nord-Kivu",
+          "confirmed": 4358,
+          "confirmed_deaths": 2492,
+          "cfr_percent": 57.2,
+          "source_page": 3,
+          "new_confirmed_24h": 50,
+          "community_deaths_24h": 19,
+          "cte_deaths_24h": 10,
+          "total_confirmed_deaths_24h": 29
+        },
+        {
+          "province": "Haut-Uele",
+          "confirmed": 618,
+          "confirmed_deaths": 256,
+          "cfr_percent": 41.4,
+          "source_page": 3,
+          "new_confirmed_24h": 0,
+          "community_deaths_24h": 0,
+          "cte_deaths_24h": 0,
+          "total_confirmed_deaths_24h": 0
+        },
+        {
+          "province": "Tshopo",
+          "confirmed": 125,
+          "confirmed_deaths": 41,
+          "cfr_percent": 32.8,
+          "source_page": 3,
+          "new_confirmed_24h": 1,
+          "community_deaths_24h": 0,
+          "cte_deaths_24h": 0,
+          "total_confirmed_deaths_24h": 0
+        },
+        {
+          "province": "Sud-Kivu",
+          "confirmed": 3,
+          "confirmed_deaths": 1,
+          "cfr_percent": 33.3,
+          "source_page": 3,
+          "new_confirmed_24h": 0,
+          "community_deaths_24h": 0,
+          "cte_deaths_24h": 0,
+          "total_confirmed_deaths_24h": 0
+        },
+        {
+          "province": "Bas-Uele",
+          "confirmed": 13,
+          "confirmed_deaths": 4,
+          "cfr_percent": 30.8,
+          "source_page": 3,
+          "new_confirmed_24h": 0,
+          "community_deaths_24h": 0,
+          "cte_deaths_24h": 0,
+          "total_confirmed_deaths_24h": 0
+        },
+        {
+          "province": "Sud-Ubangi",
+          "confirmed": 2,
+          "confirmed_deaths": 1,
+          "cfr_percent": 50.0,
+          "source_page": 3,
+          "new_confirmed_24h": 0,
+          "community_deaths_24h": 0,
+          "cte_deaths_24h": 0,
+          "total_confirmed_deaths_24h": 0
+        },
+        {
+          "province": "Nord-Ubangi",
+          "confirmed": 11,
+          "confirmed_deaths": 2,
+          "cfr_percent": 18.2,
+          "source_page": 3,
+          "new_confirmed_24h": 0,
+          "community_deaths_24h": 0,
+          "cte_deaths_24h": 0,
+          "total_confirmed_deaths_24h": 0
+        }
+      ],
+      "reconciliation": {
+        "named_zone_confirmed_sum": 13946,
+        "named_zone_confirmed_deaths": 6528,
+        "national_confirmed_total": 13946,
+        "national_confirmed_deaths_total": 7021,
+        "unventilated_confirmed_deaths": 493,
+        "printed_zone_row_count": 70,
+        "named_zone_row_count": 69,
+        "notified_24h_confirmed": 71,
+        "notified_24h_confirmed_deaths": 43,
+        "province_arithmetic": [
+          {
+            "province": "Ituri",
+            "named_zone_cases_sum": 8816,
+            "named_zone_deaths_sum": 3731,
+            "daily_cases_sum": 20,
+            "daily_community_sum": 9,
+            "daily_cte_sum": 5,
+            "daily_total_sum": 14
+          },
+          {
+            "province": "Nord-Kivu",
+            "named_zone_cases_sum": 4358,
+            "named_zone_deaths_sum": 2492,
+            "daily_cases_sum": 50,
+            "daily_community_sum": 19,
+            "daily_cte_sum": 10,
+            "daily_total_sum": 29
+          },
+          {
+            "province": "Haut-Uele",
+            "named_zone_cases_sum": 618,
+            "named_zone_deaths_sum": 256,
+            "daily_cases_sum": 0,
+            "daily_community_sum": 0,
+            "daily_cte_sum": 0,
+            "daily_total_sum": 0
+          },
+          {
+            "province": "Tshopo",
+            "named_zone_cases_sum": 125,
+            "named_zone_deaths_sum": 41,
+            "daily_cases_sum": 1,
+            "daily_community_sum": 0,
+            "daily_cte_sum": 0,
+            "daily_total_sum": 0
+          },
+          {
+            "province": "Sud-Kivu",
+            "named_zone_cases_sum": 3,
+            "named_zone_deaths_sum": 1,
+            "daily_cases_sum": 0,
+            "daily_community_sum": 0,
+            "daily_cte_sum": 0,
+            "daily_total_sum": 0
+          },
+          {
+            "province": "Bas-Uele",
+            "named_zone_cases_sum": 13,
+            "named_zone_deaths_sum": 4,
+            "daily_cases_sum": 0,
+            "daily_community_sum": 0,
+            "daily_cte_sum": 0,
+            "daily_total_sum": 0
+          },
+          {
+            "province": "Sud-Ubangi",
+            "named_zone_cases_sum": 2,
+            "named_zone_deaths_sum": 1,
+            "daily_cases_sum": 0,
+            "daily_community_sum": 0,
+            "daily_cte_sum": 0,
+            "daily_total_sum": 0
+          },
+          {
+            "province": "Nord-Ubangi",
+            "named_zone_cases_sum": 11,
+            "named_zone_deaths_sum": 2,
+            "daily_cases_sum": 0,
+            "daily_community_sum": 0,
+            "daily_cte_sum": 0,
+            "daily_total_sum": 0
+          }
+        ]
+      }
+    },
+    "operational_tables": {
+      "note": "All 13 pages inspected. Reports differ in geographic scope and reporting coverage.",
+      "alerts_by_province": [
+        {
+          "province": "Haut-Uele",
+          "alerts_live": 78,
+          "alerts_deceased": 4,
+          "alerts_reported": 82,
+          "validated_living": 16,
+          "validated_deaths": 3,
+          "invalidated_living": 62,
+          "invalidated_deaths": 1,
+          "suspects_investigated": 14,
+          "suspects_transferred": 8,
+          "alerts_new": 73,
+          "alerts_report_j_minus_1": 9,
+          "source_page": 5,
+          "scope_note": "Table 3 includes carried alerts. Received and carried counts each combine the living and deceased columns."
+        },
+        {
+          "province": "Bas-Uele",
+          "alerts_live": 138,
+          "alerts_deceased": 2,
+          "alerts_reported": 140,
+          "validated_living": 8,
+          "validated_deaths": 2,
+          "invalidated_living": 130,
+          "invalidated_deaths": 0,
+          "suspects_investigated": 10,
+          "suspects_transferred": 0,
+          "alerts_new": 140,
+          "alerts_report_j_minus_1": 0,
+          "source_page": 5,
+          "scope_note": "Table 3 includes carried alerts. Received and carried counts each combine the living and deceased columns. Page 6 says the province does not reach the number of alerts expected."
+        },
+        {
+          "province": "Ituri",
+          "alerts_live": 2052,
+          "alerts_deceased": 62,
+          "alerts_reported": 2114,
+          "validated_living": 150,
+          "validated_deaths": 61,
+          "invalidated_living": 1902,
+          "invalidated_deaths": 1,
+          "suspects_investigated": 126,
+          "suspects_transferred": 61,
+          "alerts_new": 1961,
+          "alerts_report_j_minus_1": 153,
+          "source_page": 5,
+          "scope_note": "Table 3 includes carried alerts. Received and carried counts each combine the living and deceased columns."
+        },
+        {
+          "province": "Nord-Kivu",
+          "alerts_live": 2592,
+          "alerts_deceased": 110,
+          "alerts_reported": 2702,
+          "validated_living": 210,
+          "validated_deaths": 104,
+          "invalidated_living": 2382,
+          "invalidated_deaths": 6,
+          "suspects_investigated": 250,
+          "suspects_transferred": 167,
+          "alerts_new": 2476,
+          "alerts_report_j_minus_1": 226,
+          "source_page": 5,
+          "scope_note": "Table 3 includes carried alerts. Received and carried counts each combine the living and deceased columns. 314 alerts were validated, 250 investigated and 167 transferred."
+        },
+        {
+          "province": "Nord-Ubangi",
+          "alerts_live": 44,
+          "alerts_deceased": 0,
+          "alerts_reported": 44,
+          "validated_living": 1,
+          "validated_deaths": 0,
+          "invalidated_living": 43,
+          "invalidated_deaths": 0,
+          "suspects_investigated": null,
+          "suspects_transferred": 0,
+          "alerts_new": 27,
+          "alerts_report_j_minus_1": 17,
+          "source_page": 5,
+          "scope_note": "Table 3 includes carried alerts. Received and carried counts each combine the living and deceased columns. The number of suspects investigated is printed as ND and stays unknown. One alert was validated."
+        },
+        {
+          "province": "Sud-Ubangi",
+          "alerts_live": 6,
+          "alerts_deceased": 0,
+          "alerts_reported": 6,
+          "validated_living": 0,
+          "validated_deaths": 0,
+          "invalidated_living": 6,
+          "invalidated_deaths": 0,
+          "suspects_investigated": 0,
+          "suspects_transferred": 0,
+          "alerts_new": 6,
+          "alerts_report_j_minus_1": 0,
+          "source_page": 5,
+          "scope_note": "Table 3 includes carried alerts. Received and carried counts each combine the living and deceased columns."
+        },
+        {
+          "province": "Tshopo",
+          "alerts_live": 259,
+          "alerts_deceased": 15,
+          "alerts_reported": 274,
+          "validated_living": 15,
+          "validated_deaths": 15,
+          "invalidated_living": 244,
+          "invalidated_deaths": 0,
+          "suspects_investigated": 3,
+          "suspects_transferred": 2,
+          "alerts_new": 256,
+          "alerts_report_j_minus_1": 18,
+          "source_page": 5,
+          "scope_note": "Table 3 includes carried alerts. Received and carried counts each combine the living and deceased columns. 30 alerts were validated, 3 investigated and 2 transferred. Pages 4 and 6 say 87% of validated alerts in Tshopo were not isolated. Table 3 gives 15 living and 15 deceased validated alerts and 2 transfers. 13 of the 15 living alerts without a transfer would be 87%, but the page does not state its denominator, so the rate is not carried."
+        }
+      ],
+      "alerts_total": {
+        "alerts_live": 5169,
+        "alerts_deceased": 193,
+        "alerts_reported": 5362,
+        "validated_living": 400,
+        "validated_deaths": 185,
+        "invalidated_living": 4769,
+        "invalidated_deaths": 8,
+        "suspects_investigated": 403,
+        "suspects_transferred": 238,
+        "alerts_new": 4939,
+        "alerts_report_j_minus_1": 423,
+        "source_page": 5,
+        "scope_note": "Seven provinces reported. The 5,362 verified alerts include 423 carried over and 4,939 received. Of 585 validated, 403 were investigated (68.9% on page 6) and 238 transferred. Nord-Ubangi prints ND for suspects investigated, so the 403 covers the other six provinces. No national transfer rate is printed. Totals that include carried alerts are not comparable from day to day.",
+        "alerts_verified_24h": 5362,
+        "verification_rate_pct": 100,
+        "investigation_rate_pct": 68.9,
+        "investigation_rate_basis": "suspects_investigated / validated_as_suspect",
+        "suspect_transfer_rate_pct": null,
+        "validated_as_suspect": 585
+      },
+      "alerts_reconciliation": {
+        "status": "totals_close"
+      },
+      "contacts_by_province": [
+        {
+          "province": "Ituri",
+          "contacts_under_follow_up": 7228,
+          "contacts_seen_24h": 5993,
+          "followup_rate_pct": 82.9,
+          "source_page": 6,
+          "scope_note": "Bunia is included and saw 1841 of 2553 (72.1%). It holds 58% of the Ituri contacts not seen, 203 of them lost to follow-up. The page gives Bunia 84.3% the day before, a rate SR223 did not print. Mandima saw 1743 of 2001, against a list of 2650 in SR223. Mambasa, which had 1451 contacts in SR223, is not mentioned. The page compares 82.9% with 80.6% the day before. The Ituri list went from 11453 contacts in SR223 to 7228. The page does not explain the fall or list the zones that reported. No trend is read from the two rates."
+        },
+        {
+          "province": "Haut-Uele",
+          "contacts_under_follow_up": 1197,
+          "contacts_seen_24h": 997,
+          "followup_rate_pct": 83.3,
+          "source_page": 6,
+          "scope_note": "Watsa saw 547 of 719 and holds 172 of the 200 contacts not seen. Contacts never seen there went from 34 to 98. Reporting is described as incomplete, and armed abuses have displaced people in several zones. 96 contacts in Rungu remain displaced, the number SR223 printed."
+        },
+        {
+          "province": "Nord-Kivu",
+          "contacts_under_follow_up": 17370,
+          "contacts_seen_24h": 13659,
+          "followup_rate_pct": 78.6,
+          "source_page": 6,
+          "scope_note": "Beni saw 3703 of 5854 and holds 58% of the Nord-Kivu contacts not seen, 1874 of them lost or never seen. Mutwanga saw 1141 of 1694 (67.4%), against 55.8% the day before. No trend is read from the two rates."
+        },
+        {
+          "province": "Tshopo",
+          "contacts_under_follow_up": 355,
+          "contacts_seen_24h": 331,
+          "followup_rate_pct": 93.2,
+          "source_page": 6,
+          "scope_note": "The page compares 93.2% with 86.2% the day before. Contacts not seen in Makiso-Kisangani went from 33 to 6. No trend is read from the two rates."
+        },
+        {
+          "province": "Nord-Ubangi",
+          "contacts_under_follow_up": null,
+          "contacts_seen_24h": null,
+          "followup_rate_pct": null,
+          "source_page": 6,
+          "scope_note": "Table on page 6. Entries marked NA stay unknown. The page says no contact is under follow-up."
+        },
+        {
+          "province": "Sud-Ubangi",
+          "contacts_under_follow_up": null,
+          "contacts_seen_24h": null,
+          "followup_rate_pct": null,
+          "source_page": 6,
+          "scope_note": "Table on page 6. Entries marked NA stay unknown. The page says no contact is under follow-up."
+        },
+        {
+          "province": "Bas-Uele",
+          "contacts_under_follow_up": null,
+          "contacts_seen_24h": null,
+          "followup_rate_pct": null,
+          "source_page": 6,
+          "scope_note": "Table on page 6. Entries marked NA stay unknown. The page says no contact is under follow-up."
+        }
+      ],
+      "contacts_total": {
+        "contacts_under_follow_up": 26150,
+        "contacts_seen_24h": 20980,
+        "followup_rate_pct": 80.2,
+        "source_pages": [
+          6
+        ],
+        "total_source_page": 6,
+        "provinces_with_active_follow_up": 4,
+        "scope_note": "Four provinces report active contacts. The page compares 80.2% with 78.9% the day before. The list went from 31038 contacts in SR223 to 26150, and 4225 of the 4888 fewer are in Ituri. The page does not explain the fall or list the zones that reported, so the two national rates do not cover the same list and no trend is inferred."
+      },
+      "care_capacity_by_province": [
+        {
+          "province": "Nord-Kivu",
+          "patients": 613,
+          "confirmed_patients": 193,
+          "suspect_patients": 420,
+          "occupancy_percent": null,
+          "beds": null,
+          "meals_received": null,
+          "meals_expected": null,
+          "source_page": 8,
+          "scope_note": "Nord-Kivu prints 613 patients in beds with data not reported for Mabalako and Mutwanga (86% complete). The line closes with the 570 of SR223, in total and by status. The page does not say how patients in those two zones are counted. The census is kept as printed. The 11 care deaths include 10 confirmed, the number Table 2 counts in treatment in Nord-Kivu. 27 patients are critical. No occupancy rate is printed in this edition. National care census withheld because the cover figure does not equal the provincial censuses.",
+          "bed_denominator_published": false
+        },
+        {
+          "province": "Ituri",
+          "patients": 239,
+          "confirmed_patients": 85,
+          "suspect_patients": 154,
+          "occupancy_percent": 24,
+          "beds": null,
+          "meals_received": 206,
+          "meals_expected": 207,
+          "source_page": 8,
+          "scope_note": "Ituri prints 239 patients in beds after 275 carried over, 49 admissions and 84 exits, which would leave 240. The exits close by type (4 recovered, 71 non-cases, 8 deaths and 1 without medical advice). The admissions are not split by status, so the printed split (154 suspects and 85 confirmed) cannot be checked against SR223. The census and split are kept as printed. Ituri lists 8 care deaths, 6 of them confirmed. Table 2 counts 5 confirmed deaths in treatment in Ituri. The page does not explain the difference. Both are kept as printed. All 27 of 27 facilities reported. Occupancy is printed as 24% overall, with no rate by status and no bed count. 25 patients are critical. Food support is counted for 207 patients, not the 239 in beds. The page does not explain the difference. National care census withheld because the cover figure does not equal the provincial censuses.",
+          "bed_denominator_published": false
+        },
+        {
+          "province": "Nord-Ubangi",
+          "patients": null,
+          "confirmed_patients": null,
+          "suspect_patients": null,
+          "occupancy_percent": null,
+          "beds": null,
+          "meals_received": null,
+          "meals_expected": null,
+          "source_page": 9,
+          "scope_note": "The Nord-Ubangi care line repeats SR223 in every figure: 4 suspects carried over, 2 admissions, 6 in beds, no exit, and occupancy of 16% overall and 18% for suspects. SR223 ended with 6 in beds, not the 4 carried over here. The line is not served as a new day and its values are withheld. National care census withheld because the cover figure does not equal the provincial censuses.",
+          "bed_denominator_published": false
+        },
+        {
+          "province": "Sud-Ubangi",
+          "patients": 0,
+          "confirmed_patients": 0,
+          "suspect_patients": 0,
+          "occupancy_percent": null,
+          "beds": null,
+          "meals_received": null,
+          "meals_expected": null,
+          "source_page": 9,
+          "scope_note": "Sud-Ubangi prints 2 patients carried over, no admission, no exit and no death, but 0 in beds and an occupancy of 3%. The line does not close. SR223 printed no patient carried over or in beds from 21 to 23 December. The 2 patients and the 3% are the figures dated 10 December in SR212, SR219 and SR220 and repeated in SR222. The census of 0 is kept, and the occupancy rate and the carried figure are not used. National care census withheld because the cover figure does not equal the provincial censuses.",
+          "bed_denominator_published": false
+        },
+        {
+          "province": "Haut-Uele",
+          "patients": 18,
+          "confirmed_patients": 10,
+          "suspect_patients": 8,
+          "occupancy_percent": 10,
+          "beds": null,
+          "meals_received": null,
+          "meals_expected": null,
+          "source_page": 9,
+          "scope_note": "Haut-Uele prints 18 patients in beds after 4 admissions and 1 exit. From the 18 that SR223 printed, 18 + 4 - 1 = 21. By status, 10 + 1 would leave 11 confirmed and 8 + 3 - 1 would leave 10 suspects, against the 10 and 8 printed. The census, its split, the three occupancy rates and the cumulative recoveries all repeat SR223, while the admissions differ (7 there). No carried figure is printed. The census is kept as printed and marked as repeated, so it may not be current for 24 December. Occupancy is printed as 10% overall, 12% for suspects and 8% for confirmed patients, with no bed count. National care census withheld because the cover figure does not equal the provincial censuses.",
+          "bed_denominator_published": false
+        },
+        {
+          "province": "Tshopo",
+          "patients": 4,
+          "confirmed_patients": 0,
+          "suspect_patients": 4,
+          "occupancy_percent": 8.3,
+          "beds": 48,
+          "meals_received": null,
+          "meals_expected": null,
+          "source_page": 9,
+          "scope_note": "4 suspects in beds after 3 admissions and 2 exits as non-cases, which closes with the 3 SR223 printed. Occupancy is printed as 4 of 48 beds (8.3%). SR223 printed occupancy only by site. The page prints no count of deaths for the day in its care line. National care census withheld because the cover figure does not equal the provincial censuses.",
+          "bed_denominator_published": true
+        }
+      ],
+      "patient_movement_by_province": [
+        {
+          "province": "Nord-Kivu",
+          "patients_in_isolation_end_day": 613,
+          "source_pages": [
+            8
+          ],
+          "scope_note": "Nord-Kivu prints 613 patients in beds with data not reported for Mabalako and Mutwanga (86% complete). The line closes with the 570 of SR223, in total and by status. The page does not say how patients in those two zones are counted. The census is kept as printed. The 11 care deaths include 10 confirmed, the number Table 2 counts in treatment in Nord-Kivu. 27 patients are critical. No occupancy rate is printed in this edition. National care census withheld because the cover figure does not equal the provincial censuses.",
+          "admissions_24h": 148,
+          "admissions_confirmed_24h": 22,
+          "admissions_suspect_24h": 126,
+          "total_exits_24h": 105,
+          "recovered_24h": 12,
+          "deaths_24h": 11,
+          "non_cases_discharged_24h": 82,
+          "exits_without_medical_advice_24h": null
+        },
+        {
+          "province": "Ituri",
+          "patients_in_isolation_end_day": 239,
+          "source_pages": [
+            8
+          ],
+          "scope_note": "Ituri prints 239 patients in beds after 275 carried over, 49 admissions and 84 exits, which would leave 240. The exits close by type (4 recovered, 71 non-cases, 8 deaths and 1 without medical advice). The admissions are not split by status, so the printed split (154 suspects and 85 confirmed) cannot be checked against SR223. The census and split are kept as printed. Ituri lists 8 care deaths, 6 of them confirmed. Table 2 counts 5 confirmed deaths in treatment in Ituri. The page does not explain the difference. Both are kept as printed. All 27 of 27 facilities reported. Occupancy is printed as 24% overall, with no rate by status and no bed count. 25 patients are critical. Food support is counted for 207 patients, not the 239 in beds. The page does not explain the difference. National care census withheld because the cover figure does not equal the provincial censuses.",
+          "admissions_24h": 49,
+          "admissions_confirmed_24h": null,
+          "admissions_suspect_24h": null,
+          "total_exits_24h": 84,
+          "recovered_24h": 4,
+          "deaths_24h": 8,
+          "non_cases_discharged_24h": 71,
+          "exits_without_medical_advice_24h": 1
+        },
+        {
+          "province": "Nord-Ubangi",
+          "patients_in_isolation_end_day": null,
+          "source_pages": [
+            9
+          ],
+          "scope_note": "The Nord-Ubangi care line repeats SR223 in every figure: 4 suspects carried over, 2 admissions, 6 in beds, no exit, and occupancy of 16% overall and 18% for suspects. SR223 ended with 6 in beds, not the 4 carried over here. The line is not served as a new day and its values are withheld. National care census withheld because the cover figure does not equal the provincial censuses.",
+          "admissions_24h": null,
+          "admissions_confirmed_24h": null,
+          "admissions_suspect_24h": null,
+          "total_exits_24h": null,
+          "recovered_24h": null,
+          "deaths_24h": null,
+          "non_cases_discharged_24h": null,
+          "exits_without_medical_advice_24h": null
+        },
+        {
+          "province": "Sud-Ubangi",
+          "patients_in_isolation_end_day": 0,
+          "source_pages": [
+            9
+          ],
+          "scope_note": "Sud-Ubangi prints 2 patients carried over, no admission, no exit and no death, but 0 in beds and an occupancy of 3%. The line does not close. SR223 printed no patient carried over or in beds from 21 to 23 December. The 2 patients and the 3% are the figures dated 10 December in SR212, SR219 and SR220 and repeated in SR222. The census of 0 is kept, and the occupancy rate and the carried figure are not used. National care census withheld because the cover figure does not equal the provincial censuses.",
+          "admissions_24h": 0,
+          "admissions_confirmed_24h": null,
+          "admissions_suspect_24h": null,
+          "total_exits_24h": 0,
+          "recovered_24h": null,
+          "deaths_24h": 0,
+          "non_cases_discharged_24h": null,
+          "exits_without_medical_advice_24h": null
+        },
+        {
+          "province": "Haut-Uele",
+          "patients_in_isolation_end_day": 18,
+          "source_pages": [
+            9
+          ],
+          "scope_note": "Haut-Uele prints 18 patients in beds after 4 admissions and 1 exit. From the 18 that SR223 printed, 18 + 4 - 1 = 21. By status, 10 + 1 would leave 11 confirmed and 8 + 3 - 1 would leave 10 suspects, against the 10 and 8 printed. The census, its split, the three occupancy rates and the cumulative recoveries all repeat SR223, while the admissions differ (7 there). No carried figure is printed. The census is kept as printed and marked as repeated, so it may not be current for 24 December. Occupancy is printed as 10% overall, 12% for suspects and 8% for confirmed patients, with no bed count. National care census withheld because the cover figure does not equal the provincial censuses.",
+          "admissions_24h": 4,
+          "admissions_confirmed_24h": 1,
+          "admissions_suspect_24h": 3,
+          "total_exits_24h": 1,
+          "recovered_24h": null,
+          "deaths_24h": 0,
+          "non_cases_discharged_24h": 1,
+          "exits_without_medical_advice_24h": null
+        },
+        {
+          "province": "Tshopo",
+          "patients_in_isolation_end_day": 4,
+          "source_pages": [
+            9
+          ],
+          "scope_note": "4 suspects in beds after 3 admissions and 2 exits as non-cases, which closes with the 3 SR223 printed. Occupancy is printed as 4 of 48 beds (8.3%). SR223 printed occupancy only by site. The page prints no count of deaths for the day in its care line. National care census withheld because the cover figure does not equal the provincial censuses.",
+          "admissions_24h": 3,
+          "admissions_confirmed_24h": null,
+          "admissions_suspect_24h": null,
+          "total_exits_24h": 2,
+          "recovered_24h": null,
+          "deaths_24h": null,
+          "non_cases_discharged_24h": 2,
+          "exits_without_medical_advice_24h": null
+        }
+      ],
+      "patient_movement_publication_status": "partial_with_preserved_source_conflicts",
+      "recovered_24h": 16,
+      "laboratory_by_province": [
+        {
+          "province": "Nord-Kivu",
+          "samples_received": 372,
+          "samples_analyzed": 315,
+          "samples_positive": null,
+          "positive_living": null,
+          "positive_deceased": null,
+          "positivity_percent": null,
+          "positivity_percent_basis": "printed_by_sample_type_only",
+          "new_confirmations": 50,
+          "surveillance_confirmed_living": null,
+          "surveillance_confirmed_deceased": null,
+          "source_pages": [
+            7
+          ],
+          "scope_note": "Nord-Kivu prints 372 samples received, 315 analysed and 38 in progress, which leaves 19 without a status. Results are printed for 177 new samples, 82 repeats and 77 from deaths or others, which make 336, not 315. The page asks for the positivity rates to be reconciled. No overall positive count is derived. 34 of 177 new samples (19.2%), 26 of 82 repeats (32%) and 25 of 77 from deaths or others (32%) were positive. Laboratory positives are not compared with case counts."
+        },
+        {
+          "province": "Ituri",
+          "samples_received": 192,
+          "samples_analyzed": 192,
+          "samples_positive": null,
+          "positive_living": null,
+          "positive_deceased": null,
+          "positivity_percent": null,
+          "positivity_percent_basis": "printed_by_sample_type_only",
+          "new_confirmations": 20,
+          "surveillance_confirmed_living": null,
+          "surveillance_confirmed_deceased": null,
+          "source_pages": [
+            7
+          ],
+          "scope_note": "None pending. 11 of 91 new samples (12.1%), 11 of 51 repeats (21.6%) and 9 of 50 from deaths or others (18.0%) were positive. No overall positive count is printed and none is derived. Laboratory positives are not compared with case counts."
+        },
+        {
+          "province": "Tshopo",
+          "samples_received": 14,
+          "samples_analyzed": null,
+          "samples_positive": null,
+          "positive_living": null,
+          "positive_deceased": null,
+          "positivity_percent": null,
+          "positivity_percent_basis": "not_printed",
+          "new_confirmations": 1,
+          "surveillance_confirmed_living": null,
+          "surveillance_confirmed_deceased": null,
+          "source_pages": [
+            7
+          ],
+          "scope_note": "14 samples received. 14 people were reported for sampling (11 living and 3 deceased) and 12 new suspects were sampled. Two repeat samples were negative and one new case was confirmed. No count of analyses is printed. Laboratory positives are not compared with case counts."
+        },
+        {
+          "province": "Bas-Uele",
+          "samples_received": 11,
+          "samples_analyzed": 10,
+          "samples_positive": 0,
+          "positive_living": null,
+          "positive_deceased": null,
+          "positivity_percent": null,
+          "positivity_percent_basis": "not_printed",
+          "new_confirmations": 0,
+          "surveillance_confirmed_living": null,
+          "surveillance_confirmed_deceased": null,
+          "source_pages": [
+            7
+          ],
+          "scope_note": "11 samples received (10 blood and 1 swab) and 10 analysed, all negative. One sample did not meet the standard for testing. 36 blood samples carried from 21 December are mentioned separately, as in SR223. The page asks for the counts to be reconciled between health zones and the laboratory. Laboratory positives are not compared with case counts."
+        },
+        {
+          "province": "Haut-Uele",
+          "samples_received": null,
+          "samples_analyzed": null,
+          "samples_positive": 1,
+          "positive_living": null,
+          "positive_deceased": null,
+          "positivity_percent": null,
+          "positivity_percent_basis": "not_printed",
+          "new_confirmations": 0,
+          "surveillance_confirmed_living": null,
+          "surveillance_confirmed_deceased": null,
+          "source_pages": [
+            7
+          ],
+          "scope_note": "The report lists 38 samples (33 blood and 5 swabs) without saying how many were received or analysed. One was positive and none was a first positive, which agrees with no new case in Table 1. Three of 13 laboratories are active (23.1%), as in SR223. Laboratory positives are not compared with case counts."
+        },
+        {
+          "province": "Nord-Ubangi",
+          "samples_received": null,
+          "samples_analyzed": 2,
+          "samples_positive": 0,
+          "positive_living": null,
+          "positive_deceased": null,
+          "positivity_percent": null,
+          "positivity_percent_basis": "not_printed",
+          "new_confirmations": 0,
+          "surveillance_confirmed_living": null,
+          "surveillance_confirmed_deceased": null,
+          "source_pages": [
+            7
+          ],
+          "scope_note": "One new sample received and one repeat, both analysed and negative, and none in progress. The Nord-Ubangi laboratory line prints 2 analyses on the day and 4 in all from 22 to 24 December. SR222 and SR223 each printed 1 analysis, which with these 2 makes 4. The SR223 line was withheld in its record as a repeat of SR222. SR223 also printed 6 analyses in total, with no start date, so the two totals do not cover the same period. Laboratory positives are not compared with case counts."
+        }
+      ],
+      "lab_indicators_24h": {
+        "samples_analyzed": null,
+        "samples_positive": null,
+        "new_confirmations": 71,
+        "positivity_percent": null,
+        "positivity_percent_basis": "not_printed",
+        "source_pages": [
+          1,
+          2,
+          7,
+          8
+        ],
+        "scope_note": "No national test volume or positivity rate is printed. The 71 confirmations come from Table 1."
+      },
+      "poe_poc_by_province": [],
+      "poe_poc_national": {
+        "data_as_of": "2026-12-24",
+        "reporting_complete": null,
+        "reporting_expected": null,
+        "reporting_completeness_pct": null,
+        "strategic_poe_poc_printed_count": null,
+        "travelers_passed": null,
+        "alerts_notified_table": null,
+        "validated_live_suspects": null,
+        "bodies_intercepted": null,
+        "provinces_reporting": 7,
+        "source_page": 6,
+        "scope_note": "Seven provincial narratives on pages 6 and 7. No national table or aggregate is printed."
+      },
+      "poe_poc_table_publication_status": "not_printed_narrative_only",
+      "poe_poc_narrative_by_province": [
+        {
+          "province": "Ituri",
+          "data_as_of": "2026-12-24",
+          "travelers_passed": 185560,
+          "reporting_complete": 61,
+          "reporting_expected": 62,
+          "reporting_completeness_pct": 98.4,
+          "screening_rate_pct": 97,
+          "handwashing_rate_pct": 96.3,
+          "travelers_sensitized_pct": 100,
+          "alerts_notified": 6,
+          "validated_live_suspects": 4,
+          "bodies_intercepted": 1,
+          "suspects_transferred": 2,
+          "source_page": 6,
+          "scope_note": "61 of 62 sites reported. The Ituri control points print 6 alerts, of which 4 were living people and validated and 1 was a body. The sixth is not described. Two people were transferred and no body was swabbed. Transfers were refused in two zones and an ambulance was late in another. The cumulative counts at control points are not carried."
+        },
+        {
+          "province": "Nord-Kivu",
+          "data_as_of": "2026-12-24",
+          "travelers_passed": 115407,
+          "reporting_complete": 16,
+          "reporting_expected": 23,
+          "reporting_completeness_pct": 69.6,
+          "screening_rate_pct": 97.59,
+          "handwashing_rate_pct": 97.59,
+          "travelers_sensitized_pct": 97.59,
+          "alerts_notified": 3,
+          "validated_live_suspects": 2,
+          "bodies_intercepted": null,
+          "suspects_transferred": 1,
+          "source_page": 6,
+          "scope_note": "Pages 6 and 7. 112622 travellers were screened, informed and washed their hands, and 2785 refused to wash their hands. 16 of 23 strategic sites reported, as in SR223. Three living people raised alerts, of whom 2 were validated."
+        },
+        {
+          "province": "Tshopo",
+          "data_as_of": "2026-12-24",
+          "travelers_passed": 38982,
+          "reporting_complete": 26,
+          "reporting_expected": 26,
+          "reporting_completeness_pct": 100,
+          "screening_rate_pct": 99.5,
+          "handwashing_rate_pct": null,
+          "travelers_sensitized_pct": 100,
+          "alerts_notified": 4,
+          "validated_live_suspects": null,
+          "bodies_intercepted": null,
+          "suspects_transferred": null,
+          "source_page": 7,
+          "scope_note": "207 travellers refused screening. 38602 washed their hands and 380 refused (1.0%), and no handwashing rate is printed. Of the 4 alerts, 3 were ruled out and 1 was validated. The page reports delays in investigation and referral."
+        },
+        {
+          "province": "Sud-Ubangi",
+          "data_as_of": "2026-12-24",
+          "travelers_passed": 820,
+          "reporting_complete": null,
+          "reporting_expected": null,
+          "reporting_completeness_pct": null,
+          "screening_rate_pct": 100,
+          "handwashing_rate_pct": 100,
+          "travelers_sensitized_pct": 100,
+          "alerts_notified": 0,
+          "validated_live_suspects": null,
+          "bodies_intercepted": 0,
+          "suspects_transferred": null,
+          "source_page": 7,
+          "scope_note": "520 men and 300 women. The Sud-Ubangi control point figures cover one river port only (820 passengers). SR223 printed 40297 travellers for the province. The two are not comparable. Three of 7 control points are not working. No reporting rate is printed."
+        },
+        {
+          "province": "Nord-Ubangi",
+          "data_as_of": "2026-12-24",
+          "travelers_passed": 3818,
+          "reporting_complete": null,
+          "reporting_expected": null,
+          "reporting_completeness_pct": 100,
+          "screening_rate_pct": 90.9,
+          "handwashing_rate_pct": 71.4,
+          "travelers_sensitized_pct": 90.9,
+          "alerts_notified": 0,
+          "validated_live_suspects": null,
+          "bodies_intercepted": 0,
+          "suspects_transferred": null,
+          "source_page": 7,
+          "scope_note": "2033 men and 1785 women. Reporting is printed as 100% with no count of sites. Nord-Ubangi control points print 90.9% screened with 30 refusals given as 1.1%, and 71.4% washing hands with 40 refusals given as 1.4%. Neither count of refusals explains the share of the 3818 travellers left out. The rates are kept as printed."
+        },
+        {
+          "province": "Bas-Uele",
+          "data_as_of": "2026-12-24",
+          "travelers_passed": 8324,
+          "reporting_complete": 29,
+          "reporting_expected": 34,
+          "reporting_completeness_pct": 85.3,
+          "screening_rate_pct": 97.5,
+          "handwashing_rate_pct": 98,
+          "travelers_sensitized_pct": 86,
+          "alerts_notified": 0,
+          "validated_live_suspects": null,
+          "bodies_intercepted": 0,
+          "suspects_transferred": null,
+          "source_page": 7,
+          "scope_note": "34 of 61 planned sites are covered (55.7%) and 29 of the 34 reported. Five sites did not report for lack of connection or transport. The cumulative counts repeat SR223 and are not carried."
+        },
+        {
+          "province": "Haut-Uele",
+          "data_as_of": "2026-12-24",
+          "travelers_passed": 77915,
+          "reporting_complete": 13,
+          "reporting_expected": 17,
+          "reporting_completeness_pct": 76,
+          "screening_rate_pct": 98.9,
+          "handwashing_rate_pct": null,
+          "travelers_sensitized_pct": null,
+          "alerts_notified": 0,
+          "validated_live_suspects": null,
+          "bodies_intercepted": null,
+          "suspects_transferred": null,
+          "source_page": 7,
+          "scope_note": "77078 travellers were screened and 837 were not. 13 of 17 sites reported, as in SR223."
+        }
+      ],
+      "operational_notes": [
+        "The cover lists 874 patients in isolation or care. The six provincial censuses printed on pages 8 and 9 (Nord-Kivu 613, Ituri 239, Haut-Uele 18, Nord-Ubangi 6, Tshopo 4 and Sud-Ubangi 0) make 880. Without the 6 patients of Nord-Ubangi they make 874. The page does not say that Nord-Ubangi was left out. No Bas-Uele care line is printed, and SR223 counted 37 patients there. The national census is withheld.",
+        "The cumulative confirmed deaths do not follow from the day. SR223 printed 6974 and this edition prints 43 deaths for the day, which would make 7017. The printed cumulative is 7021, 4 more. The day columns close for cases in every zone and for deaths in every province except Ituri, where 4206 and 14 make 4220 and the table prints 4224. The cumulative rises by one more than the day column in each of Bunia (2 against 1), Komanda (1 against 0), Nizi (3 against 2) and Rwampara (2 against 1). The unassigned row is unchanged at 493. The report does not explain the 4. The day count of 43 and the cumulative of 7021 are both kept as printed, and neither is derived from the other.",
+        "The page compares the day with SR223: 43 deaths against 19 (up 126.3%) and 15 deaths in treatment against 7 (up 114.3%). The arithmetic is right. SR223 left the in-treatment cells of all Ituri zones blank while its care section listed 5 confirmed deaths there, so its count may be incomplete. The rises are not read as a trend.",
+        "Ituri prints 239 patients in beds after 275 carried over, 49 admissions and 84 exits, which would leave 240. The exits close by type (4 recovered, 71 non-cases, 8 deaths and 1 without medical advice). The admissions are not split by status, so the printed split (154 suspects and 85 confirmed) cannot be checked against SR223. The census and split are kept as printed.",
+        "Ituri lists 8 care deaths, 6 of them confirmed. Table 2 counts 5 confirmed deaths in treatment in Ituri. The page does not explain the difference. Both are kept as printed.",
+        "Nord-Kivu prints 613 patients in beds with data not reported for Mabalako and Mutwanga (86% complete). The line closes with the 570 of SR223, in total and by status. The page does not say how patients in those two zones are counted. The census is kept as printed.",
+        "The Nord-Ubangi care line repeats SR223 in every figure: 4 suspects carried over, 2 admissions, 6 in beds, no exit, and occupancy of 16% overall and 18% for suspects. SR223 ended with 6 in beds, not the 4 carried over here. The line is not served as a new day and its values are withheld.",
+        "Sud-Ubangi prints 2 patients carried over, no admission, no exit and no death, but 0 in beds and an occupancy of 3%. The line does not close. SR223 printed no patient carried over or in beds from 21 to 23 December. The 2 patients and the 3% are the figures dated 10 December in SR212, SR219 and SR220 and repeated in SR222. The census of 0 is kept, and the occupancy rate and the carried figure are not used.",
+        "Haut-Uele prints 18 patients in beds after 4 admissions and 1 exit. From the 18 that SR223 printed, 18 + 4 - 1 = 21. By status, 10 + 1 would leave 11 confirmed and 8 + 3 - 1 would leave 10 suspects, against the 10 and 8 printed. The census, its split, the three occupancy rates and the cumulative recoveries all repeat SR223, while the admissions differ (7 there). No carried figure is printed. The census is kept as printed and marked as repeated, so it may not be current for 24 December.",
+        "The day-before comparison of contact follow-up (80.2% against 78.9%) does not cover the same list. The Ituri list went from 11453 contacts in SR223 to 7228. The page does not explain the fall or list the zones that reported. Bunia is included this time and the page also gives it a rate for the day before, while SR223 did not mention Bunia in its contact section. SR222 had said Bunia was absent. The printed rates are kept and no trend is read from them.",
+        "Nord-Kivu prints 372 samples received, 315 analysed and 38 in progress, which leaves 19 without a status. Results are printed for 177 new samples, 82 repeats and 77 from deaths or others, which make 336, not 315. The page asks for the positivity rates to be reconciled. No overall positive count is derived.",
+        "The Nord-Ubangi laboratory line prints 2 analyses on the day and 4 in all from 22 to 24 December. SR222 and SR223 each printed 1 analysis, which with these 2 makes 4. The SR223 line was withheld in its record as a repeat of SR222. SR223 also printed 6 analyses in total, with no start date, so the two totals do not cover the same period.",
+        "Pages 4 and 6 say 87% of validated alerts in Tshopo were not isolated. Table 3 gives 15 living and 15 deceased validated alerts and 2 transfers. 13 of the 15 living alerts without a transfer would be 87%, but the page does not state its denominator, so the rate is not carried.",
+        "The Ituri control points print 6 alerts, of which 4 were living people and validated and 1 was a body. The sixth is not described.",
+        "Nord-Ubangi control points print 90.9% screened with 30 refusals given as 1.1%, and 71.4% washing hands with 40 refusals given as 1.4%. Neither count of refusals explains the share of the 3818 travellers left out. The rates are kept as printed.",
+        "The Sud-Ubangi control point figures cover one river port only (820 passengers). SR223 printed 40297 travellers for the province. The two are not comparable.",
+        "Nord-Kivu counts 1514 high-risk contacts vaccinated, which is the 1431 of SR223 and the 83 of the day. No split of the vaccinated total by group is printed, and the count is not carried.",
+        "Tshopo prints 0 serious adverse events after vaccination. SR197 printed 1 in cumulative, and a cumulative count cannot fall. The count is withheld.",
+        "The Nord-Kivu burial figures are dated 23 December and repeat SR223 in every count. They are not served as data for 24 December. Haut-Uele community engagement and psychosocial counts and several Nord-Kivu psychosocial counts also repeat SR223 and are not carried.",
+        "The 297 affected frontline workers are cumulative and repeat SR223, province by province. Community engagement and burial alerts are distinct from surveillance alerts.",
+        "Tshopo case numbering runs above the 125 confirmed cases in Tables 1 and 2. The tables are kept and no case is added.",
+        "The 16 recoveries of the day are 12 in Nord-Kivu and 4 in Ituri. Nord-Kivu data were not reported for Mabalako and Mutwanga, so recoveries there may not be in the count and the cumulative 3937 may be incomplete. The rise from 13 in SR223, which had its own reporting gaps, is not read as a trend.",
+        "More than 42 days have passed since the last confirmed case in Sud-Ubangi (22 September, 93 days) and Bas-Uele (9 October, 76 days). Nord-Ubangi is at day 43 of its own count, which starts from a different event. The report does not declare an end in any province.",
+        "No Ituri vaccination line, no Bas-Uele care line, no Sud-Ubangi laboratory line and no national laboratory line is printed in SR224.",
+        "No Nord-Kivu data for the day are available on the prevention of sexual exploitation and abuse."
+      ],
+      "challenges": [
+        {
+          "topic": "Coordination and data",
+          "finding": "Tshopo and Bas-Uele report refusals of transfer and isolation, community resistance, strikes by health workers and infection prevention supervisors, late payments, and too little water, protective equipment, transport and connection.",
+          "source_pages": [
+            4,
+            5
+          ]
+        },
+        {
+          "topic": "Surveillance and contacts",
+          "finding": "Validated alerts are often not followed by transfer or isolation, above all in Tshopo. Few community alerts and deaths are reported, and few bodies are swabbed. A strike by health workers affects the running of health areas. Bas-Uele does not reach the number of alerts expected. In Haut-Uele, armed abuses have displaced people in several zones and contact reports are incomplete.",
+          "source_pages": [
+            6
+          ]
+        },
+        {
+          "topic": "Points of entry and control",
+          "finding": "Reports did not arrive from 4 of 17 sites in Haut-Uele, 5 of 34 in Bas-Uele and 7 of 23 in Nord-Kivu. The Haut-Uele and Nord-Kivu figures are the same as in SR223. Three of 7 Sud-Ubangi control points are not working. In Ituri, refusals of transfer, a late ambulance and insecurity slowed the response to alerts. Sites lack shelters in Tshopo, and water and materials in Bas-Uele. Rumours and distrust lead some travellers to refuse checks.",
+          "source_pages": [
+            6,
+            7
+          ]
+        },
+        {
+          "topic": "Laboratory",
+          "finding": "38 samples are in progress in Nord-Kivu, where the page asks for faster testing and for positivity rates to be reconciled. Counts differ between Bas-Uele health zones and the laboratory. Three of 13 Haut-Uele laboratories are active, a figure that repeats SR223.",
+          "source_pages": [
+            7,
+            8
+          ]
+        },
+        {
+          "topic": "Infection prevention and burials",
+          "finding": "Nord-Kivu opened 13 of 22 rings and Ituri 9 of 13. Neither of the 2 rings in Haut-Uele was opened. In Nord-Kivu 16 of 20 facilities and 11 of 26 households were decontaminated, and none of 11 households received a kit. Ituri completed 46 of 66 burials. Families refuse swabs and burials in Haut-Uele. Tshopo reports stock-outs of infection prevention kits, limited water in facilities and 807 of 1400 providers trained.",
+          "source_pages": [
+            8
+          ]
+        },
+        {
+          "topic": "Care",
+          "finding": "Care data were not reported for Mabalako and Mutwanga in Nord-Kivu. The report counts 27 critical patients in Nord-Kivu and 25 in Ituri. In Tshopo some high-risk contacts refuse preventive treatment, meals do not reach every suspect or companion, and a staff reduction at a treatment centre is under discussion.",
+          "source_pages": [
+            8,
+            9
+          ]
+        },
+        {
+          "topic": "Vaccination",
+          "finding": "Haut-Uele has no doses left for vaccination around new cases. In Nord-Kivu nearly all vaccinated high-risk contacts are in Beni. Tshopo has 95 doses left and reports refusals of follow-up.",
+          "source_pages": [
+            9
+          ]
+        },
+        {
+          "topic": "Community engagement and psychosocial support",
+          "finding": "In Nord-Kivu 11 of 15 incidents remain unresolved, with resistance in Beni and Katwa and rumours linked to late payment of workers. Tshopo reports attacks on response workers, a staff strike and late payments. Only 3 of 13 Bas-Uele zones sent community engagement reports, and transport is lacking. Some suspects in Tshopo are lost to follow-up.",
+          "source_pages": [
+            9,
+            10
+          ]
+        },
+        {
+          "topic": "Logistics",
+          "finding": "Tshopo expects to run short of protective suits within 24 to 72 hours and needs two motorised boats to reach Lubunga.",
+          "source_pages": [
+            10,
+            11
+          ]
+        }
+      ],
+      "priorities": [],
+      "priorities_publication_status": "narrative_only_no_new_operational_directive",
+      "vaccination_by_province": [
+        {
+          "province": "Haut-Uele",
+          "source_page": 9,
+          "vaccinated_daily": null,
+          "vaccinated_cumulative": 10077,
+          "men_cumulative": 5774,
+          "women_cumulative": 4303,
+          "pre_registered": 10602,
+          "coverage_pct": 95,
+          "doses_received": 10100,
+          "doses_remaining": 0,
+          "vaccinating_zone_count": 12,
+          "carried_unchanged_from_sitrep": 223,
+          "scope_note": "Haut-Uele counts people vaccinated in a frontline worker campaign, out of 10602 people registered in advance, the denominator of the printed 95%. The report lists 12 of 13 zones. Every figure carried here repeats SR223, so no new day of vaccination is read from it. There is no national total. The SitRep does not name the vaccine product."
+        },
+        {
+          "province": "Nord-Kivu",
+          "source_page": 9,
+          "vaccinated_daily": 243,
+          "vaccinated_cumulative": 12937,
+          "men_cumulative": 6682,
+          "women_cumulative": 6255,
+          "doses_received": 14500,
+          "doses_remaining": 1562,
+          "doses_lost": 1,
+          "mapi_nonserious_cumulative": 57,
+          "mapi_serious_cumulative": 3,
+          "scope_note": "Nord-Kivu counts people vaccinated. 12694 in SR223 plus 243 makes 12937, and the stock falls by the same 243 (1805 to 1562). The stock closes with the 1 dose printed as lost. No target or coverage is printed. The 57 other and 3 serious adverse events are printed beside the cumulative figures, and SR223 also printed 3 serious events as cumulative. None was serious on the day. Nord-Kivu counts 1514 high-risk contacts vaccinated, which is the 1431 of SR223 and the 83 of the day. No split of the vaccinated total by group is printed, and the count is not carried. There is no national total. The SitRep does not name the vaccine product."
+        },
+        {
+          "province": "Tshopo",
+          "source_page": 9,
+          "vaccinated_daily": null,
+          "vaccinated_cumulative": 17505,
+          "men_cumulative": 10296,
+          "women_cumulative": 7209,
+          "vaccination_expected": 14960,
+          "coverage_pct": 117.0,
+          "doses_received": 17600,
+          "doses_remaining": 95,
+          "mapi_nonserious_cumulative": 1760,
+          "scope_note": "Tshopo counts people vaccinated. The planned target of 14960 is the denominator of the printed 117.0%, so the count exceeds the plan. SR222 and SR223 both printed 17366. No count for the day is printed and none is derived. The stock closes (17505 + 95 = 17600), with 100 more doses received than in SR223. Coverage by zone is not carried. Tshopo prints 0 serious adverse events after vaccination. SR197 printed 1 in cumulative, and a cumulative count cannot fall. The count is withheld. There is no national total. The SitRep does not name the vaccine product."
+        }
+      ],
+      "smsps_by_province": [],
+      "ipc_eds_by_province": [],
+      "crec_by_province": [],
+      "psea": {
+        "publication_status": "narrative_primary_passages_retained"
+      },
+      "supplementary_pillar_publication_status": "narrative_primary_passages_retained",
+      "not_promoted_numeric_fields": [
+        "national_care_census",
+        "nord_ubangi_care_repeat",
+        "sud_ubangi_occupancy_and_carried_patients",
+        "tshopo_alerts_not_isolated_share",
+        "haut_uele_laboratory_sample_status",
+        "nord_kivu_vaccination_high_risk_contacts",
+        "tshopo_vaccination_contacts",
+        "tshopo_vaccination_serious_adverse_events",
+        "tshopo_vaccination_zone_coverage",
+        "control_point_cumulative_counts",
+        "laboratory_positives_by_sample_type",
+        "crec_counts",
+        "safe_burial_counts",
+        "infected_health_worker_count",
+        "smsps_counts",
+        "logistics_security_counts",
+        "psea_counts",
+        "affected_health_area_footprint",
+        "symptom_onset_series"
+      ]
+    },
+    "preserved_conflicts": [
+      "The cover lists 874 patients in isolation or care. The six provincial censuses printed on pages 8 and 9 (Nord-Kivu 613, Ituri 239, Haut-Uele 18, Nord-Ubangi 6, Tshopo 4 and Sud-Ubangi 0) make 880. Without the 6 patients of Nord-Ubangi they make 874. The page does not say that Nord-Ubangi was left out. No Bas-Uele care line is printed, and SR223 counted 37 patients there. The national census is withheld.",
+      "The cumulative confirmed deaths do not follow from the day. SR223 printed 6974 and this edition prints 43 deaths for the day, which would make 7017. The printed cumulative is 7021, 4 more. The day columns close for cases in every zone and for deaths in every province except Ituri, where 4206 and 14 make 4220 and the table prints 4224. The cumulative rises by one more than the day column in each of Bunia (2 against 1), Komanda (1 against 0), Nizi (3 against 2) and Rwampara (2 against 1). The unassigned row is unchanged at 493. The report does not explain the 4. The day count of 43 and the cumulative of 7021 are both kept as printed, and neither is derived from the other.",
+      "The page compares the day with SR223: 43 deaths against 19 (up 126.3%) and 15 deaths in treatment against 7 (up 114.3%). The arithmetic is right. SR223 left the in-treatment cells of all Ituri zones blank while its care section listed 5 confirmed deaths there, so its count may be incomplete. The rises are not read as a trend.",
+      "Ituri prints 239 patients in beds after 275 carried over, 49 admissions and 84 exits, which would leave 240. The exits close by type (4 recovered, 71 non-cases, 8 deaths and 1 without medical advice). The admissions are not split by status, so the printed split (154 suspects and 85 confirmed) cannot be checked against SR223. The census and split are kept as printed.",
+      "Ituri lists 8 care deaths, 6 of them confirmed. Table 2 counts 5 confirmed deaths in treatment in Ituri. The page does not explain the difference. Both are kept as printed.",
+      "Nord-Kivu prints 613 patients in beds with data not reported for Mabalako and Mutwanga (86% complete). The line closes with the 570 of SR223, in total and by status. The page does not say how patients in those two zones are counted. The census is kept as printed.",
+      "The Nord-Ubangi care line repeats SR223 in every figure: 4 suspects carried over, 2 admissions, 6 in beds, no exit, and occupancy of 16% overall and 18% for suspects. SR223 ended with 6 in beds, not the 4 carried over here. The line is not served as a new day and its values are withheld.",
+      "Sud-Ubangi prints 2 patients carried over, no admission, no exit and no death, but 0 in beds and an occupancy of 3%. The line does not close. SR223 printed no patient carried over or in beds from 21 to 23 December. The 2 patients and the 3% are the figures dated 10 December in SR212, SR219 and SR220 and repeated in SR222. The census of 0 is kept, and the occupancy rate and the carried figure are not used.",
+      "Haut-Uele prints 18 patients in beds after 4 admissions and 1 exit. From the 18 that SR223 printed, 18 + 4 - 1 = 21. By status, 10 + 1 would leave 11 confirmed and 8 + 3 - 1 would leave 10 suspects, against the 10 and 8 printed. The census, its split, the three occupancy rates and the cumulative recoveries all repeat SR223, while the admissions differ (7 there). No carried figure is printed. The census is kept as printed and marked as repeated, so it may not be current for 24 December.",
+      "The day-before comparison of contact follow-up (80.2% against 78.9%) does not cover the same list. The Ituri list went from 11453 contacts in SR223 to 7228. The page does not explain the fall or list the zones that reported. Bunia is included this time and the page also gives it a rate for the day before, while SR223 did not mention Bunia in its contact section. SR222 had said Bunia was absent. The printed rates are kept and no trend is read from them.",
+      "Nord-Kivu prints 372 samples received, 315 analysed and 38 in progress, which leaves 19 without a status. Results are printed for 177 new samples, 82 repeats and 77 from deaths or others, which make 336, not 315. The page asks for the positivity rates to be reconciled. No overall positive count is derived.",
+      "The Nord-Ubangi laboratory line prints 2 analyses on the day and 4 in all from 22 to 24 December. SR222 and SR223 each printed 1 analysis, which with these 2 makes 4. The SR223 line was withheld in its record as a repeat of SR222. SR223 also printed 6 analyses in total, with no start date, so the two totals do not cover the same period.",
+      "Pages 4 and 6 say 87% of validated alerts in Tshopo were not isolated. Table 3 gives 15 living and 15 deceased validated alerts and 2 transfers. 13 of the 15 living alerts without a transfer would be 87%, but the page does not state its denominator, so the rate is not carried.",
+      "The Ituri control points print 6 alerts, of which 4 were living people and validated and 1 was a body. The sixth is not described.",
+      "Nord-Ubangi control points print 90.9% screened with 30 refusals given as 1.1%, and 71.4% washing hands with 40 refusals given as 1.4%. Neither count of refusals explains the share of the 3818 travellers left out. The rates are kept as printed.",
+      "The Sud-Ubangi control point figures cover one river port only (820 passengers). SR223 printed 40297 travellers for the province. The two are not comparable.",
+      "Nord-Kivu counts 1514 high-risk contacts vaccinated, which is the 1431 of SR223 and the 83 of the day. No split of the vaccinated total by group is printed, and the count is not carried.",
+      "Tshopo prints 0 serious adverse events after vaccination. SR197 printed 1 in cumulative, and a cumulative count cannot fall. The count is withheld.",
+      "The Nord-Kivu burial figures are dated 23 December and repeat SR223 in every count. They are not served as data for 24 December. Haut-Uele community engagement and psychosocial counts and several Nord-Kivu psychosocial counts also repeat SR223 and are not carried.",
+      "The 297 affected frontline workers are cumulative and repeat SR223, province by province. Community engagement and burial alerts are distinct from surveillance alerts.",
+      "Tshopo case numbering runs above the 125 confirmed cases in Tables 1 and 2. The tables are kept and no case is added.",
+      "The 16 recoveries of the day are 12 in Nord-Kivu and 4 in Ituri. Nord-Kivu data were not reported for Mabalako and Mutwanga, so recoveries there may not be in the count and the cumulative 3937 may be incomplete. The rise from 13 in SR223, which had its own reporting gaps, is not read as a trend.",
+      "The cover prints the affected health-area count (249) with its denominator and percentage (3104, 8.0%), which agree. The count of 249 has stood unchanged since SR192 (the reviewed records of recent editions, SR205 among them, found the denominator only in the PDF text layer), so it is not read as a current daily footprint and no current numeric health-area footprint is promoted."
+    ],
+    "affected_health_zone_footprint": {
+      "affected": 69,
+      "total": 178,
+      "provinces": 8,
+      "percent": 38.8,
+      "new_24h": 0,
+      "scope_note": "69 affected health zones across 8 provinces; 178 is the denominator within affected provinces, not all DRC zones or active zones."
+    },
+    "not_published_fields": [
+      "onset_series",
+      "laboratory_turnaround",
+      "laboratory_backlog",
+      "ituri_current_bed_denominator",
+      "affected_health_area_footprint",
+      "national_confirmed_suspect_care_split"
+    ],
+    "withheld_source_conflict_fields": [
+      "patients_en_isolement_hospitalisation"
+    ],
+    "uganda_anchor_source_ids": [
+      "who-afro-uganda-outbreak-closeout-2026-08-27"
+    ],
+    "country_scope_confirmed_uganda_anchor": 20,
+    "country_scope_confirmed_deaths_uganda_anchor": 2,
+    "country_scope_recovered_uganda_anchor": 18,
+    "source_ids": [
+      "inrb-sitrep-224-2026-12-24",
+      "who-afro-uganda-outbreak-closeout-2026-08-27"
+    ],
+    "country_scope_confirmed_total": 13966,
+    "country_scope_confirmed_deaths": 7023,
+    "country_scope_recovered_total": 3955,
+    "laboratory_status": "reported",
+    "lab_indicators_24h": {
+      "samples_analyzed": null,
+      "samples_positive": null,
+      "new_confirmations": 71,
+      "positivity_percent": null,
+      "positivity_percent_basis": "not_printed",
+      "source_pages": [
+        1,
+        2,
+        7,
+        8
+      ],
+      "scope_note": "No national test volume or positivity rate is printed. The 71 confirmations come from Table 1."
+    },
+    "care_capacity_ituri": {
+      "patients": 239,
+      "beds": null,
+      "occupancy_percent": 24,
+      "note": "Ituri prints 239 patients in beds after 275 carried over, 49 admissions and 84 exits, which would leave 240. The exits close by type (4 recovered, 71 non-cases, 8 deaths and 1 without medical advice). The admissions are not split by status, so the printed split (154 suspects and 85 confirmed) cannot be checked against SR223. The census and split are kept as printed. Ituri lists 8 care deaths, 6 of them confirmed. Table 2 counts 5 confirmed deaths in treatment in Ituri. The page does not explain the difference. Both are kept as printed. All 27 of 27 facilities reported. Occupancy is printed as 24% overall, with no rate by status and no bed count. 25 patients are critical. Food support is counted for 207 patients, not the 239 in beds. The page does not explain the difference. National care census withheld because the cover figure does not equal the provincial censuses."
+    },
+    "province_operational": {
+      "byProvince": {
+        "Ituri": {
+          "contactsUnderFollowUp": 7228,
+          "contactsSeen": 5993,
+          "followUpCoveragePct": 82.9,
+          "patientsInIsolation": 239,
+          "bedOccupancyPct": 24
+        },
+        "Nord-Kivu": {
+          "contactsUnderFollowUp": 17370,
+          "contactsSeen": 13659,
+          "followUpCoveragePct": 78.6,
+          "patientsInIsolation": 613,
+          "bedOccupancyPct": null
+        },
+        "Haut-Uele": {
+          "contactsUnderFollowUp": 1197,
+          "contactsSeen": 997,
+          "followUpCoveragePct": 83.3,
+          "patientsInIsolation": 18,
+          "bedOccupancyPct": 10
+        },
+        "Tshopo": {
+          "contactsUnderFollowUp": 355,
+          "contactsSeen": 331,
+          "followUpCoveragePct": 93.2,
+          "patientsInIsolation": 4,
+          "bedOccupancyPct": 8.3
+        },
+        "Sud-Kivu": {
+          "contactsUnderFollowUp": null,
+          "contactsSeen": null,
+          "followUpCoveragePct": null,
+          "patientsInIsolation": null,
+          "bedOccupancyPct": null
+        },
+        "Bas-Uele": {
+          "contactsUnderFollowUp": null,
+          "contactsSeen": null,
+          "followUpCoveragePct": null,
+          "patientsInIsolation": null,
+          "bedOccupancyPct": null
+        },
+        "Sud-Ubangi": {
+          "contactsUnderFollowUp": null,
+          "contactsSeen": null,
+          "followUpCoveragePct": null,
+          "patientsInIsolation": 0,
+          "bedOccupancyPct": null
+        },
+        "Nord-Ubangi": {
+          "contactsUnderFollowUp": null,
+          "contactsSeen": null,
+          "followUpCoveragePct": null,
+          "patientsInIsolation": null,
+          "bedOccupancyPct": null
+        }
+      },
+      "national": {
+        "contactsUnderFollowUp": 26150,
+        "contactsSeen": 20980,
+        "followUpCoveragePct": 80.2,
+        "patientsInIsolation": null,
+        "suspectsInIsolation": null,
+        "unclassifiedInIsolation": null
+      },
+      "scope_note": "Contact cohorts and reporting provinces vary by edition; province rows whose attribution or values are withheld stay null. The national care census is withheld because the six printed provincial censuses make 880, and the 874 equals the sum without the 6 patients of Nord-Ubangi. Missing provincial care or patient-status splits remain unknown. The 80.2% cannot be read as a change from the 78.9% of SR223. The contact list went from 31,038 to 26,150, with 4,225 of the 4,888 fewer in Ituri, and the report does not explain the fall or list the zones that reported."
+    },
+    "narrative": {
+      "highlights": [
+        "SR224: DRC: 13,946 confirmed cases, 7,021 confirmed deaths and 3,937 recoveries. The separate historical Uganda closeout anchor is 20/2/18; destination-country cases are outside that model scope.",
+        "SR224 alone reports 71 new confirmed cases, 43 confirmed deaths and 16 recoveries for 2026-12-24. The 493 unallocated Ituri deaths remain separate from named zones. The 43 deaths are the count printed for the day, while the printed cumulative rises by 47 from SR223 (6,974 to 7,021). The 4 extra deaths are one each in the Ituri zones of Bunia, Komanda, Nizi and Rwampara, and the report does not explain them. The 16 recoveries may be incomplete, because Nord-Kivu care data were not reported for Mabalako and Mutwanga.",
+        "Contacts 20980/26150 (80.2%) retain this edition's reporting scope and changing denominator; withheld province rows stay null. The 80.2% cannot be read as a change from the 78.9% of SR223. The contact list went from 31,038 to 26,150, with 4,225 of the 4,888 fewer in Ituri, and the report does not explain the fall or list the zones that reported.",
+        "Source table: 69 named zones and 493 unallocated confirmed deaths; 69/178 affected-zone footprint is restricted to the eight affected provinces, not the national zone denominator. Unallocated deaths remain outside named-zone totals."
+      ],
+      "care_continuity": [
+        "The printed national care census (874) is withheld because the six printed provincial censuses make 880, and the 874 equals the sum without the 6 patients of Nord-Ubangi; provincial censuses and patient-status splits are incomplete.",
+        "Nord-Kivu: Nord-Kivu prints 613 patients in beds with data not reported for Mabalako and Mutwanga (86% complete). The line closes with the 570 of SR223, in total and by status. The page does not say how patients in those two zones are counted. The census is kept as printed. The 11 care deaths include 10 confirmed, the number Table 2 counts in treatment in Nord-Kivu. 27 patients are critical. No occupancy rate is printed in this edition. National care census withheld because the cover figure does not equal the provincial censuses.",
+        "Ituri: Ituri prints 239 patients in beds after 275 carried over, 49 admissions and 84 exits, which would leave 240. The exits close by type (4 recovered, 71 non-cases, 8 deaths and 1 without medical advice). The admissions are not split by status, so the printed split (154 suspects and 85 confirmed) cannot be checked against SR223. The census and split are kept as printed. Ituri lists 8 care deaths, 6 of them confirmed. Table 2 counts 5 confirmed deaths in treatment in Ituri. The page does not explain the difference. Both are kept as printed. All 27 of 27 facilities reported. Occupancy is printed as 24% overall, with no rate by status and no bed count. 25 patients are critical. Food support is counted for 207 patients, not the 239 in beds. The page does not explain the difference. National care census withheld because the cover figure does not equal the provincial censuses.",
+        "Nord-Ubangi: The Nord-Ubangi care line repeats SR223 in every figure: 4 suspects carried over, 2 admissions, 6 in beds, no exit, and occupancy of 16% overall and 18% for suspects. SR223 ended with 6 in beds, not the 4 carried over here. The line is not served as a new day and its values are withheld. National care census withheld because the cover figure does not equal the provincial censuses.",
+        "Sud-Ubangi: Sud-Ubangi prints 2 patients carried over, no admission, no exit and no death, but 0 in beds and an occupancy of 3%. The line does not close. SR223 printed no patient carried over or in beds from 21 to 23 December. The 2 patients and the 3% are the figures dated 10 December in SR212, SR219 and SR220 and repeated in SR222. The census of 0 is kept, and the occupancy rate and the carried figure are not used. National care census withheld because the cover figure does not equal the provincial censuses.",
+        "Haut-Uele: Haut-Uele prints 18 patients in beds after 4 admissions and 1 exit. From the 18 that SR223 printed, 18 + 4 - 1 = 21. By status, 10 + 1 would leave 11 confirmed and 8 + 3 - 1 would leave 10 suspects, against the 10 and 8 printed. The census, its split, the three occupancy rates and the cumulative recoveries all repeat SR223, while the admissions differ (7 there). No carried figure is printed. The census is kept as printed and marked as repeated, so it may not be current for 24 December. Occupancy is printed as 10% overall, 12% for suspects and 8% for confirmed patients, with no bed count. National care census withheld because the cover figure does not equal the provincial censuses.",
+        "Tshopo: 4 suspects in beds after 3 admissions and 2 exits as non-cases, which closes with the 3 SR223 printed. Occupancy is printed as 4 of 48 beds (8.3%). SR223 printed occupancy only by site. The page prints no count of deaths for the day in its care line. National care census withheld because the cover figure does not equal the provincial censuses."
+      ],
+      "challenges": [
+        "Tshopo and Bas-Uele report refusals of transfer and isolation, community resistance, strikes by health workers and infection prevention supervisors, late payments, and too little water, protective equipment, transport and connection.",
+        "Validated alerts are often not followed by transfer or isolation, above all in Tshopo. Few community alerts and deaths are reported, and few bodies are swabbed. A strike by health workers affects the running of health areas. Bas-Uele does not reach the number of alerts expected. In Haut-Uele, armed abuses have displaced people in several zones and contact reports are incomplete.",
+        "Reports did not arrive from 4 of 17 sites in Haut-Uele, 5 of 34 in Bas-Uele and 7 of 23 in Nord-Kivu. The Haut-Uele and Nord-Kivu figures are the same as in SR223. Three of 7 Sud-Ubangi control points are not working. In Ituri, refusals of transfer, a late ambulance and insecurity slowed the response to alerts. Sites lack shelters in Tshopo, and water and materials in Bas-Uele. Rumours and distrust lead some travellers to refuse checks.",
+        "38 samples are in progress in Nord-Kivu, where the page asks for faster testing and for positivity rates to be reconciled. Counts differ between Bas-Uele health zones and the laboratory. Three of 13 Haut-Uele laboratories are active, a figure that repeats SR223.",
+        "Nord-Kivu opened 13 of 22 rings and Ituri 9 of 13. Neither of the 2 rings in Haut-Uele was opened. In Nord-Kivu 16 of 20 facilities and 11 of 26 households were decontaminated, and none of 11 households received a kit. Ituri completed 46 of 66 burials. Families refuse swabs and burials in Haut-Uele. Tshopo reports stock-outs of infection prevention kits, limited water in facilities and 807 of 1400 providers trained.",
+        "Care data were not reported for Mabalako and Mutwanga in Nord-Kivu. The report counts 27 critical patients in Nord-Kivu and 25 in Ituri. In Tshopo some high-risk contacts refuse preventive treatment, meals do not reach every suspect or companion, and a staff reduction at a treatment centre is under discussion.",
+        "Haut-Uele has no doses left for vaccination around new cases. In Nord-Kivu nearly all vaccinated high-risk contacts are in Beni. Tshopo has 95 doses left and reports refusals of follow-up.",
+        "In Nord-Kivu 11 of 15 incidents remain unresolved, with resistance in Beni and Katwa and rumours linked to late payment of workers. Tshopo reports attacks on response workers, a staff strike and late payments. Only 3 of 13 Bas-Uele zones sent community engagement reports, and transport is lacking. Some suspects in Tshopo are lost to follow-up.",
+        "Tshopo expects to run short of protective suits within 24 to 72 hours and needs two motorised boats to reach Lubunga."
+      ],
+      "priorities": []
+    }
+  },
+  "review": {
+    "ready_for_model_use": true,
+    "source_review_status": "reviewed",
+    "reviewed_at": "2026-12-26T18:13:41.006829Z",
+    "reviewed_by": "Independent all-13-page original visual review; all 69 named cumulative/daily zone rows and separate unallocated row; operational cohorts and UTC evidence verified",
+    "evidence_chain_id": "ec:lovs:data:insp-sitrep-224-visual-promotion:2026-12-24",
+    "visual_review_status": "reviewed",
+    "visual_pages_checked": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ]
+  }
+}

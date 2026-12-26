@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "modelVersion": "lovs_spillover_backprojection-v1.2.0",
-  "asOf": "2026-12-23",
+  "asOf": "2026-12-24",
   "detectionAnchor": {
     "date": "2026-05-14",
     "label": "First confirmed case reported",
@@ -20,25 +20,25 @@
     "incidencePlateauPerDay": 36.0,
     "positivityEarlyPct": 41,
     "positivityRecentPct": 27,
-    "caseAscertainment": 0.5314,
-    "trueBurden": 26147,
+    "caseAscertainment": 0.5306,
+    "trueBurden": 26323,
     "rCaseConfounded": 2.24,
     "rDeathCleaner": 1.14,
     "rtNowApprox": 1.1
   },
   "ascertainmentGap": {
-    "caseAscertainment": 0.5314,
+    "caseAscertainment": 0.5306,
     "hiddenCaseFraction": 0.47,
-    "confirmedCumulative": 13895,
-    "trueCumulativeCentral": 26147,
+    "confirmedCumulative": 13966,
+    "trueCumulativeCentral": 26323,
     "trueCumulativeBand": [
-      19716,
-      36058
+      19849,
+      36301
     ],
-    "unreportedCases": 12252,
-    "confirmedDeaths": 6976,
-    "trueDeathsCentral": 10746,
-    "uncountedDeaths": 3770,
+    "unreportedCases": 12357,
+    "confirmedDeaths": 7023,
+    "trueDeathsCentral": 10819,
+    "uncountedDeaths": 3796,
     "observedWindowMultiplier": 1.88,
     "observedWindowMultiplierBand": [
       1.42,
@@ -55,33 +55,33 @@
     "note": "Case and death dates are REPORT/confirmation dates, not infection or symptom-onset dates. An infection precedes its confirmation by the incubation period (2-21 d, mean ~7 d) plus the onset-to-report delay (~1-2 wk). This infection-to-observation lag is DECONVOLVED in the back-calculation (incubation + onset-to-death/report folded in), so the spillover estimate is in infection time, not report time."
   },
   "mortality": {
-    "confirmedDeaths": 6976,
-    "estimatedDeaths": 10746,
+    "confirmedDeaths": 7023,
+    "estimatedDeaths": 10819,
     "note": "Deaths among the undetected-phase (unconfirmed) cases are sub-ascertained WITH the cases: community deaths missed before surveillance engaged, not a separate observed signal. They are part of the gap between confirmed and estimated deaths; the toll scales with the inferred low-incidence phase, not with a separate observed mortality signal."
   },
   "estimates": {
     "deathAnchored": {
-      "median": "2025-04-25",
+      "median": "2025-04-22",
       "iqr": [
-        "2025-03-29",
-        "2025-05-21"
+        "2025-03-26",
+        "2025-05-19"
       ],
       "ci95": [
-        "2025-02-03",
-        "2025-07-08"
+        "2025-01-31",
+        "2025-07-06"
       ],
       "rUsed": 1.14,
       "note": "cleaner transmission proxy (death ascertainment 70-95%); infection time, reporting delay deconvolved"
     },
     "confirmedCurve": {
-      "median": "2026-08-30",
+      "median": "2026-08-31",
       "iqr": [
-        "2026-08-19",
-        "2026-09-10"
+        "2026-08-20",
+        "2026-09-11"
       ],
       "ci95": [
-        "2026-07-24",
-        "2026-09-30"
+        "2026-07-25",
+        "2026-10-01"
       ],
       "rUsed": 2.24,
       "reframe": "visibility/amplification marker (detection-confounded growth rate), not spillover",

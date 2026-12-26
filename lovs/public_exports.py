@@ -2017,6 +2017,13 @@ Use the public artifacts for source review, situational awareness, citation, and
 
 CHANGELOG_MD = """# Changelog
 
+## 2026-12-26
+
+- **INSP SitRep 224 (data of 24 December) reviewed and added.** The report prints 43 deaths for the
+  day while its cumulative count rises by 47. The other four are one each in Bunia, Komanda, Nizi and
+  Rwampara, and the report does not explain them. Both figures are kept as printed. The national care
+  census of 874 is withheld because the provincial censuses make 880.
+
 ## 2026-12-24
 
 - **INSP SitReps 222 and 223 (data of 22 and 23 December) reviewed and added.** This is the first

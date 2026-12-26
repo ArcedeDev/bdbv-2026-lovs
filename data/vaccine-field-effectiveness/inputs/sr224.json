@@ -1,0 +1,166 @@
+{
+ "sitrep_number": 224,
+ "data_as_of": "2026-12-24",
+ "source_id": "inrb-sitrep-224-2026-12-24",
+ "description": "Release inputs for the vaccine field-effectiveness scenario. Values as INSP prints them, each with its SitRep locator. No national total. Read by lovs.vaccine_scenario_release.",
+ "vaccination_rows_as_printed": [
+  {
+   "province": "Nord-Kivu",
+   "vaccinated_cumulative": 12937,
+   "pre_registered": null,
+   "coverage_pct": null,
+   "doses_received": 14500,
+   "doses_remaining": 1562,
+   "doses_used": null,
+   "source": "INSP SitRep 224, section 2.6, page 9. 243 vaccinated on the day. The line counts high-risk contacts vaccinated but prints no split of all people vaccinated. One dose is printed as lost in the cumulative figures."
+  },
+  {
+   "province": "Ituri",
+   "vaccinated_cumulative": null,
+   "vaccination_expected": null,
+   "coverage_pct": null,
+   "doses_received": null,
+   "doses_remaining": null,
+   "doses_used": null,
+   "source": "INSP SitRep 224, section 2.6, page 9. No count printed for this province."
+  },
+  {
+   "province": "Haut-Uele",
+   "vaccinated_cumulative": 10077,
+   "pre_registered": 10602,
+   "coverage_pct": 95,
+   "doses_received": 10100,
+   "doses_remaining": 0,
+   "doses_used": null,
+   "source": "INSP SitRep 224, section 2.6, page 9. The 95% is 10,077 of 10,602 people registered in advance. The count repeats SR223."
+  },
+  {
+   "province": "Tshopo",
+   "vaccinated_cumulative": 17505,
+   "pre_registered": null,
+   "coverage_pct": 117.0,
+   "doses_received": 17600,
+   "doses_remaining": 95,
+   "doses_used": null,
+   "source": "INSP SitRep 224, section 2.6, page 9. 17,505 people vaccinated against a planned target of 14,960, printed as 117.0%. No count for the day is printed. The target is a plan and not a count of people at risk, so a coverage above 100% is not read as a share of a population.",
+   "vaccination_expected": 14960
+  }
+ ],
+ "groups": {
+  "Nord-Kivu": [
+   {
+    "name": "frontline_workers",
+    "role": "frontline_workers",
+    "mode": "pre_exposure",
+    "mode_source": "ASSUMPTION: Nord-Kivu frontline workers were vaccinated ahead of exposure, as a preventive campaign on a frontline-worker target list (SitReps 158-159); a share vaccinated after exposure would lower their timing share below the pre-exposure value of about 0.93",
+    "coverage": {
+     "from": "printed_ratio",
+     "numerator": 8734,
+     "numerator_source": "INSP SitRep 219, page 9. SR224 prints no cumulative split. SR219 page 9 is the last edition with a usable split: 8,734 frontline personnel and 1,909 contacts. The numerator is carried from SR219. ASSUMPTION: SR219's frontline count was correct and has not been revised; if so, it is a lower bound for this edition. The 2,294 people vaccinated since SR219 are not assigned to a group. The frontline designation may include study participants.",
+     "record_difference": "The SR224 record holds 12,937 vaccinated in all. The frontline numerator is the 8,734 of SR219.",
+     "denominator": 36070,
+     "denominator_source": "INSP SitReps 158 and 159: provincial frontline-worker target",
+     "denominator_assumption": "ASSUMPTION: the provincial target of 36,070 in SitReps 158 and 159 still applies with a range from 20% below to 25% above that target.",
+     "denominator_factor_range": [
+      0.8,
+      1.25
+     ]
+    }
+   },
+   {
+    "name": "contacts",
+    "role": "contacts",
+    "mode": "given",
+    "coverage": {
+     "from": "assumption",
+     "range": [
+      0.01,
+      0.1
+     ],
+     "source": "ASSUMPTION: a share of listed contacts had a ring reached by vaccination. SR224 page 6 lists 17,370 under follow-up. SR224 prints no cumulative split. The 1,909 vaccinated contacts of SR219 divided by this roster give 10.99%, across different time windows.",
+     "record_acknowledged": "The SR224 record holds 12,937 vaccinated. The provincial window starts on 16 October. Using 67 held rosters from 2026-10-16 to 2026-12-24, linearly interpolated roster-days divided by 21 give 59,541.7. Subtracting the initial 17,105 or adding the final 17,370 gives approximate bounds of 42,436.7 and 76,911.7 under the 21-day assumption. Forward carry changes the integral by -0.0%, and omitting the three largest deviations from adjacent averages changes it by +0.5%. Early exits and prolonged follow-up can change these bounds. Dividing the 1,909 of SR219 by the estimated contact bounds gives 2.48% to 4.50%. The 1% to 10% ring assumption is retained. The latest roster alone excludes earlier contacts."
+    }
+   }
+  ],
+  "Haut-Uele": [
+   {
+    "name": "pre_registered",
+    "role": "unassigned",
+    "mode": "mixture",
+    "coverage": {
+     "from": "record"
+    },
+    "pre_exposure_weight": {
+     "range": [
+      0.5,
+      1.0
+     ],
+     "source": "ASSUMPTION: share vaccinated ahead of exposure; SitReps 186-187 printed a pre-registered group of 3,300 frontline workers and SitReps 192-193 printed the vaccinated as PPL, then read as frontline workers; SitRep 194 described the pre-registered group of 5,693 as high-risk populations, and SitRep 196 printed a pre-registered group of 6,386 with no population label, SitRep 197 printed the same 6,386 as a target, SitRep 199 printed it as pre-registered, again with no population label, SitRep 201 printed 7,012 pre-registered, SitReps 202, 203 and 204 print 7,011, SitRep 205 prints the same 7,011 people without repeating the word pre-registered and SitReps 206, 207 and 208 print them as pre-registered again, SitRep 209 prints 7,471 pre-registered, 460 more, SitRep 210 repeats SitRep 209's line unchanged and SitRep 211 prints 8,087 pre-registered, 616 more, each with no population label, SitRep 212 prints 8,687, 600 more, and introduces its line as the vaccination of PPL, read in these SitReps as frontline workers, as SitReps 186-187 and 192-193 printed, SitRep 213 repeats SitRep 212's values with no population label, SitRep 214 prints 9,001 pre-registered, 314 more, again with no population label, SitRep 215 repeats SitRep 214's values with no population label, SitRep 216 prints 10,602 pre-registered, 1,601 more, again with no population label, and SitRep 217 repeats SitRep 216's values and introduces its line as the vaccination campaign of PPL, read in these SitReps as frontline workers, as SitRep 212 did; whether the group changed, and whether all its members are frontline workers, is not printed, so the range is kept; its lower end of 0.5 allows up to half to have been vaccinated after exposure, as an outbreak-response campaign among high-risk populations could be. SitRep 218 repeats 10,602 registered frontline personnel, and SitReps 219 to 221 print no registration count. SitReps 222 to 224 print 10,602 registered again."
+    }
+   }
+  ],
+  "Tshopo": [
+   {
+    "name": "target_list",
+    "role": "unassigned",
+    "mode": "mixture",
+    "coverage": {
+     "from": "record"
+    },
+    "pre_exposure_weight": {
+     "range": [
+      0.0,
+      1.0
+     ],
+     "source": "ASSUMPTION: mixed timing is retained. SR224 prints 17,505 vaccinated by sex, against a planned target of 14,960. It also prints a count of vaccinated contacts, which is not used. No full split between frontline workers, contacts and others is printed."
+    }
+   }
+  ],
+  "Ituri": [
+   {
+    "name": "contacts",
+    "role": "contacts",
+    "mode": "given",
+    "coverage": {
+     "from": "assumption",
+     "range": [
+      0.0171,
+      0.1507
+     ],
+     "source": "ASSUMPTION: share of contacts whose ring was reached. Using 89 held rosters from 2026-09-19 to 2026-12-24, linearly interpolated roster-days divided by 21 give 59,042.9. Subtracting the initial 17,365 or adding the final 7,228 gives approximate bounds of 41,677.9 and 66,270.9 under the 21-day assumption. Forward carry changes the integral by +1.3%, and omitting the three largest deviations from adjacent averages changes it by -0.9%. Early exits and prolonged follow-up can change these bounds. SR224 page 6 lists 7,228 contacts in Ituri, 4,225 fewer than SR223, and does not explain the fall. Bunia is included. Any contacts left out would make both ends slightly too high. The lower end is higher than in SR223 only because this list is shorter. With 11,453 as the latest list the range would be about 1.60% to 15.04%. The low SR222 roster is still in the integral. Using 11,453 for that day would lower both ends by less than 0.1 percentage points. The lower end applies the Nord-Kivu contact share of SR219 (1,909/10,643) to the 6,283 vaccinees in Ituri that SR222 printed (SR223 and SR224 print no Ituri count). That share is carried from SR219 and conflicts with the lower contacts count SR221 printed, which is withheld. The upper end assumes all were contacts. Both ends are rounded inward.",
+     "record_acknowledged": "SR224 prints no Ituri count. SR222 reported 6,283 vaccinated, 78.5% of 8,000. The target has no defined contact denominator."
+    }
+   }
+  ],
+  "Bas-Uele": [
+   {
+    "name": "target_list",
+    "role": "unassigned",
+    "mode": "pre_exposure",
+    "mode_source": "ASSUMPTION: Bas-Uele's list was vaccinated ahead of exposure; the province has 13 cumulative confirmed cases and none new in SitReps 187-224 (Table 1), so any exposure in the horizon comes after vaccination",
+    "coverage": {
+     "from": "printed_ratio",
+     "numerator": 2379,
+     "numerator_source": "INSP SitRep 186, section 2.6: 2,379 adults vaccinated in Bas-Uele, the latest printed count (SitReps 187-224 print none; SitRep 211's Bas-Uele bullet under vaccination is its laboratory paragraph printed a second time, with no vaccination figure)",
+     "denominator": 13202,
+     "denominator_source": "INSP SitReps 174-176 and 186: Bas-Uele target of 13,202",
+     "denominator_assumption": "ASSUMPTION: the 13,202 target printed from SitRep 174 to 186 still describes the list: PPL, read as frontline workers although SitRep 179's own Bas-Uele line expands it as persons deprived of liberty (elsewhere in these SitReps PPL is the frontline workers, and the same hot-meals line reads personnels de premiere ligne in SitReps 181-183; either reading leaves the list unassigned to frontline workers or contacts, so no number depends on it), and target groups (religious leaders, community health workers, traditional healers, motorcycle-taxi drivers and hunters; SitRep 179). Vaccination after SitRep 186 is not counted; SitRep 186 reports the 121 remaining doses as expired",
+     "denominator_factor_range": [
+      0.9,
+      1.1
+     ]
+    }
+   }
+  ]
+ },
+ "report_share_of_all_cases": [
+  "Nord-Kivu"
+ ],
+ "notes": [
+  "Nord-Kivu: INSP SitRep 224, section 2.6, page 9. 243 vaccinated on the day. The line counts high-risk contacts vaccinated but prints no split of all people vaccinated. One dose is printed as lost in the cumulative figures.",
+  "Ituri: INSP SitRep 224, section 2.6, page 9. No count printed for this province.",
+  "Haut-Uele: INSP SitRep 224, section 2.6, page 9. The 95% is 10,077 of 10,602 people registered in advance. The count repeats SR223.",
+  "Tshopo: INSP SitRep 224, section 2.6, page 9. 17,505 people vaccinated against a planned target of 14,960, printed as 117.0%. No count for the day is printed. The target is a plan and not a count of people at risk, so a coverage above 100% is not read as a share of a population.",
+  "The Bas-Uele ratio uses 2,379 adults from SR186 and a target of 13,202."
+ ]
+}

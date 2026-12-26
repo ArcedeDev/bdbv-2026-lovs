@@ -108,13 +108,13 @@ GAP_REASONS = frozenset({
 DEFINITIONS = {
     "alerts_reported": (
         "Alerts recorded in the edition's national alert table for the day. In July and early "
-        "August, and in SitReps 207 to 223 (7 to 23 December), the count included alerts carried "
-        "from the day before (SitReps 60, 82 and 207 to 223 print the split; SitRep 207 carries 324 of "
+        "August, and in SitReps 207 to 224 (7 to 24 December), the count included alerts carried "
+        "from the day before (SitReps 60, 82 and 207 to 224 print the split; SitRep 207 carries 324 of "
         "its 4,400, SitRep 208 carries 912 of its 5,944, SitRep 209 carries 211 of its 4,955, "
         "SitRep 210 carries 395 of its 4,593, SitRep 211 carries 299 of its 4,849, SitRep 212 "
         "carries 180 of its 4,787, SitRep 213 carries 395 of its 4,298, SitRep 214 "
         "carries 268 of its 4,724, SitRep 215 carries 496 of its 5,793, SitRep 216 "
-        "carries 405 of its 4,531, SitRep 217 carries 965 of its 5,533, SitRep 218 carries 186 of its 5,361, SitRep 219 carries 268 of its 5,172, SitRep 220 carries 884 of its 4,553, SitRep 221 carries 419 of its 5,649, SitRep 222 carries 570 of its 5,665 and SitRep 223 carries 631 of its 5,949), so a "
+        "carries 405 of its 4,531, SitRep 217 carries 965 of its 5,533, SitRep 218 carries 186 of its 5,361, SitRep 219 carries 268 of its 5,172, SitRep 220 carries 884 of its 4,553, SitRep 221 carries 419 of its 5,649, SitRep 222 carries 570 of its 5,665, SitRep 223 carries 631 of its 5,949 and SitRep 224 carries 423 of its 5,362), so a "
         "rise at SitRep 207 is partly a "
         "change of definition; the table's definition "
         "and the provinces in it changed over time."
@@ -137,6 +137,8 @@ DEFINITIONS = {
         "an ordinary health facility."
         " SitRep 223 leaves every Ituri zone blank for deaths in treatment while its care section "
         "lists five confirmed there, so its split may be incomplete."
+        " SitRep 224's cumulative deaths rise by four more than its day count, and the setting of "
+        "those four is not printed."
     ),
     "new_confirmed_per_day": (
         "New confirmed cases summed over the month and divided by the days the counts cover. A count "
