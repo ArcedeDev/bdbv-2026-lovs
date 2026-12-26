@@ -135,7 +135,7 @@ class TestPublicExports(unittest.TestCase):
         snapshot = json.loads((REPO_ROOT / "data/public_snapshot.json").read_text())
         self.assertEqual("public_source_snapshot", snapshot["snapshot_role"])
         self.assertEqual("bdbv-uga-cod-2026", snapshot["outbreak_id"])
-        self.assertEqual("2026-12-23", snapshot["data_as_of"])
+        self.assertEqual("2026-12-24", snapshot["data_as_of"])
         self.assertIn("reported_counts", snapshot)
         self.assertIn("affected_zones", snapshot)
         self.assertIn("zone_attributed_counts", snapshot)
@@ -317,7 +317,7 @@ class TestPublicExports(unittest.TestCase):
             rows = list(csv.DictReader(handle))
         by_zone = {row["zone_id"]: row for row in rows}
         self.assertEqual(69, len(rows))
-        self.assertEqual("2329", by_zone["bunia"]["confirmed"])
+        self.assertEqual("2332", by_zone["bunia"]["confirmed"])
         self.assertEqual("1", by_zone["dungu"]["confirmed"])
         self.assertEqual("1", by_zone["dungu"]["confirmed_deaths"])
         # Mahagi advances to 3 confirmed at SitRep72 (its second case, notified in the
@@ -333,19 +333,19 @@ class TestPublicExports(unittest.TestCase):
         # The cumulative surface is laboratory-confirmed only after the
         # 2026-06-02 suspected retirement: the per-zone table carries confirmed
         # and confirmed_deaths, with no suspected column and no revision-cap flag.
-        self.assertEqual("864", by_zone["bunia"]["confirmed_deaths"])
+        self.assertEqual("866", by_zone["bunia"]["confirmed_deaths"])
         self.assertNotIn("suspected", by_zone["bunia"])
         self.assertEqual("present_with_data", by_zone["bunia"]["source_row_status"])
-        self.assertEqual("inrb-sitrep-223-2026-12-23", by_zone["bunia"]["source_id"])
+        self.assertEqual("inrb-sitrep-224-2026-12-24", by_zone["bunia"]["source_id"])
         self.assertEqual("19", by_zone["drodro"]["confirmed"])
         self.assertEqual("9", by_zone["drodro"]["confirmed_deaths"])
         self.assertEqual("100", by_zone["fataki"]["confirmed"])
         self.assertEqual("33", by_zone["fataki"]["confirmed_deaths"])
         self.assertEqual("236", by_zone["musienene"]["confirmed"])
-        self.assertEqual("120", by_zone["musienene"]["confirmed_deaths"])
-        self.assertEqual("206", by_zone["mabalako"]["confirmed"])
+        self.assertEqual("121", by_zone["musienene"]["confirmed_deaths"])
+        self.assertEqual("207", by_zone["mabalako"]["confirmed"])
         self.assertEqual("352", by_zone["nia-nia"]["confirmed"])
-        self.assertEqual("294", by_zone["mutwanga"]["confirmed"])
+        self.assertEqual("299", by_zone["mutwanga"]["confirmed"])
         self.assertEqual("34", by_zone["biena"]["confirmed"])
         self.assertEqual("16", by_zone["manguredjipa"]["confirmed"])
         self.assertEqual("5", by_zone["ganga"]["confirmed"])
@@ -639,7 +639,7 @@ class TestPublicExports(unittest.TestCase):
         self.assertEqual("", result.stderr)
         self.assertEqual(0, result.returncode)
         self.assertIn("BDBV Public Package Summary", result.stdout)
-        self.assertIn("confirmed cases: 13895", result.stdout)
+        self.assertIn("confirmed cases: 13966", result.stdout)
         self.assertIn("health-zone rows: 69", result.stdout)
         self.assertIn("open commitments: 84", result.stdout)
         self.assertIn("resolved commitments: 350", result.stdout)
@@ -657,7 +657,7 @@ class TestPublicExports(unittest.TestCase):
         self.assertEqual("", result.stderr)
         self.assertEqual(0, result.returncode)
         self.assertIn("BDBV Public Methodology Review", result.stdout)
-        self.assertIn("confirmed primary: 13895", result.stdout)
+        self.assertIn("confirmed primary: 13966", result.stdout)
         self.assertIn("documented attribution gap: 20", result.stdout)
         self.assertIn("rows missing data_as_of for latency: 20", result.stdout)
         self.assertIn("open commitments: 84", result.stdout)
@@ -677,8 +677,8 @@ class TestPublicExports(unittest.TestCase):
         self.assertEqual("", result.stderr)
         self.assertEqual(0, result.returncode)
         self.assertIn("BDBV Local Aggregate Review", result.stdout)
-        self.assertIn("source-attributed confirmed total: 13875", result.stdout)
-        self.assertIn("headline confirmed total: 13895", result.stdout)
+        self.assertIn("source-attributed confirmed total: 13946", result.stdout)
+        self.assertIn("headline confirmed total: 13966", result.stdout)
         self.assertIn("documented attribution gap: 20", result.stdout)
         self.assertIn("health-zone rows: 69", result.stdout)
         for term in ("risk_adj", "risk_raw", "feature_weights", "posterior_parameters"):
@@ -694,7 +694,7 @@ class TestPublicExports(unittest.TestCase):
         )
         self.assertEqual("", result.stderr)
         self.assertEqual(0, result.returncode)
-        self.assertIn("source-attributed confirmed total: 13875", result.stdout)
+        self.assertIn("source-attributed confirmed total: 13946", result.stdout)
         self.assertIn("documented attribution gap: 20", result.stdout)
 
     def test_local_aggregate_review_rejects_malformed_json(self):
@@ -890,10 +890,10 @@ class TestPublicExports(unittest.TestCase):
                 )
         else:
             self.assertNotIn("operational_status", local_input)
-        # SR223's national census equals its provincial censuses and is served on both surfaces.
-        self.assertIn("care_census", local_input)
+        # SR224 withholds the conflicting national census on both surfaces.
+        self.assertNotIn("care_census", local_input)
         self.assertNotIn("operational_status", local_input)
-        self.assertEqual(909, snapshot["responseState"]["provinceCurrent"]["national"]["patientsInIsolation"])
+        self.assertIsNone(snapshot["responseState"]["provinceCurrent"]["national"]["patientsInIsolation"])
 
         public_zone_by_id = {row["zone_id"]: row for row in public_zone_rows}
         for row in local_input["health_zone_counts"]:
