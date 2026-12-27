@@ -45,6 +45,7 @@ CDC_MM7522E1: dict[str, object] = {
     "report_id": "CDC MMWR mm7522e1",
     "report_url": "https://www.cdc.gov/mmwr/volumes/75/wr/mm7522e1.htm",
     "report_snapshot_date": "2026-06-02",
+    "published_on": "2026-06-05",  # MMWR early release
     "r0": 2.51,
     "detection_anchor_date": "2026-05-14",
     "spillover_median_50_death": "2026-02-19",

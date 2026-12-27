@@ -1,0 +1,42 @@
+{
+  "detectionDepth": {
+    "asOf": "2026-05-20",
+    "recordedOn": "2026-05-21",
+    "minimumGenerations": 6,
+    "probability": 0.927,
+    "commit": "002eecaf1bb7c4c64744806e411a247150de1a16",
+    "sourceUrl": "https://github.com/ArcedeDev/BDBV-2026-LOVS/blob/002eecaf1bb7c4c64744806e411a247150de1a16/NUMBERS_AUDIT.md#L59"
+  },
+  "historical": {
+    "status": "historical",
+    "asOf": "2026-06-27",
+    "publishedOn": "2026-06-29",
+    "modelVersion": "lovs_spillover_backprojection-v1.1.0",
+    "sourceUrl": "https://github.com/ArcedeDev/BDBV-2026-LOVS/blob/545162506f9a29005de50e52eb9b24d90e46f6fb/data/spillover-analysis.json",
+    "median": "2026-02-02",
+    "iqr": [
+      "2026-01-20",
+      "2026-02-13"
+    ],
+    "ci95": [
+      "2025-12-27",
+      "2026-03-05"
+    ],
+    "rUsed": 1.6,
+    "rCaseConfounded": 2.24,
+    "rtAtCutoff": 1.1,
+    "caseAscertainment": 0.4,
+    "detectionAnchor": "2026-05-14"
+  },
+  "genomic": {
+    "kind": "tMRCA",
+    "publishedOn": "2026-10-09",
+    "sourceUrl": "https://doi.org/10.64898/2026.10.07.26365001",
+    "period": "late",
+    "month": "2026-02",
+    "hpdi95": [
+      "2026-01-21",
+      "2026-03-25"
+    ]
+  }
+}
