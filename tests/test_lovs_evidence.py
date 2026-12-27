@@ -19,7 +19,8 @@ class TestEvidenceChains(unittest.TestCase):
         self.assertEqual(summary["corrected"], 29)
         # +1: the v0.2.0 BDBV incubation prior chain (2026-10-14).
         # +1: the tournament round 001 Ango outcome (2026-11-12).
-        self.assertEqual(summary["derived_supported"], 11)
+        # Round 002 adds 111 reviewed outcomes including the pre-window exclusion.
+        self.assertEqual(summary["derived_supported"], 11 + 111)
         self.assertEqual(summary["needs_primary_source"], 3)
         self.assertEqual(summary["pending"], 1)
         # 14 baseline + SitRep #015/#016 headline-promotion and suspected-

@@ -19,6 +19,7 @@ import argparse
 import csv
 import datetime as dt
 import hashlib
+import io
 import json
 import os
 import pathlib
@@ -876,6 +877,100 @@ def write_prep_packet(packet: dict[str, Any], as_of: str, slot_id: str | None) -
     return path
 
 
+def _weekly_status(today: dt.date) -> dict:
+    """Inspect fetched origin branches only. A branch does not prove on-time arrival."""
+    from lovs.forecast.weekly import targets, truth
+
+    def git(*args):
+        return subprocess.check_output(
+            ["git", "-C", str(REPO_ROOT), *args], text=True, stderr=subprocess.DEVNULL, timeout=12,
+        )
+
+    due = targets.registration_day(today)
+    next_day = due + dt.timedelta(days=7)
+    report = {"expected": due.isoformat(), "deadline": targets.deadline(due).isoformat(),
+              "next": next_day.isoformat(), "next_deadline": targets.deadline(next_day).isoformat(),
+              "state": "no_fetched_branch"}
+    try:
+        prefix = "refs/remotes/origin/bdbv-weekly-"
+        refs = git("for-each-ref", "--format=%(objectname) %(refname)", prefix + "*")
+        branches = {}
+        for line in refs.splitlines():
+            sha, ref = line.split(" ", 1)
+            try:
+                day = dt.date.fromisoformat(ref.removeprefix(prefix))
+            except ValueError:
+                continue
+            if day <= due and targets.registration_day(day) == day:
+                branches[day] = sha
+        if not branches:
+            return report
+        day = max(branches)
+        base = f"{branches[day]}:data/weekly-forecasts"
+        manifest = json.loads(git("show", f"{base}/{day}/manifest.json"))
+        if manifest["registration_day"] != day.isoformat():
+            raise ValueError("registration mismatch")
+        report.update(latest=day.isoformat(), commit=branches[day], cutoff=manifest["cutoff"],
+                      state="fetched" if day == due else "behind")
+        path = f"results/{day}.csv"
+        if not git("ls-tree", "--name-only", branches[day], "--", f"data/weekly-forecasts/{path}"):
+            report["results"] = "unavailable"
+            return report
+        resolved, settled, pending = [], [], {}
+        for row in csv.DictReader(io.StringIO(git("show", f"{base}/{path}"))):
+            end = dt.date.fromisoformat(row["target_end"])
+            if end > today:
+                continue
+            if row["status"] in ("resolved_yes", "resolved_no"):
+                resolved.append(end)
+                if row["value_kind"] == "settled":
+                    settled.append(end)
+            elif row["status"] in ("pending", "pending_boundary"):
+                key = end.isoformat()
+                pending[key] = pending.get(key, 0) + 1
+        report.update(last_scored=max(resolved).isoformat() if resolved else None,
+                      last_settled=max(settled).isoformat() if settled else None,
+                      pending=pending, settlement={k: truth.settle_time(dt.date.fromisoformat(k)).isoformat()
+                                                   for k in sorted(pending)})
+    except (subprocess.SubprocessError, OSError, KeyError, TypeError, ValueError, csv.Error) as error:
+        report.update(state="unavailable", reason=type(error).__name__)
+    return report
+
+
+def forecast_status(as_of: str, live: dict | None = None) -> dict:
+    """Read the release projections. The release gate verifies approvals once."""
+    def read(path: pathlib.Path) -> dict:
+        if not path.is_file():
+            return {}
+        return json.loads(path.read_text(encoding="utf-8"))
+
+    if live is None:
+        live = read(release_snapshot.OUT_PATH)
+    as_of = as_of[:10]
+    tournament = live.get("model_tournament") or {}
+    registry = read(REPO_ROOT / "data" / "public_calibration_status.json")
+    # Publication overdue counts include the registered evidence grace. Trigger
+    # review on the due day without changing that historical determination.
+    calibration = {key: registry.get(key) for key in (
+        "snapshot_date", "open_commitments", "next_resolution_date", "overdue_open_commitments")}
+    due = calibration["next_resolution_date"]
+    calibration["review_due"] = due <= as_of if due else (False if registry else None)
+    rounds = tournament.get("rounds") or {}
+    # A later cycle can close an active round before another snapshot is published.
+    waiting = [*rounds.get("awaiting_resolution", []),
+               *(r for r in rounds.get("active", []) if r["window_end"] < as_of)]
+    return {
+        "weekly": _weekly_status(dt.date.fromisoformat(as_of)),
+        "calibration": calibration,
+        "tournament": {
+            "evaluated_as_of": tournament.get("evaluated_as_of"),
+            "status": tournament.get("status", "unavailable"),
+            "awaiting_review": [row["round_id"] for row in waiting],
+            "next_freeze": (tournament.get("next_eligible_round") or {}).get("first_eligible_freeze_date"),
+        },
+    }
+
+
 def run_prep(args: argparse.Namespace) -> int:
     as_of = args.as_of or _today_utc()
     if args.full_cycle_release:
@@ -1055,6 +1150,7 @@ def run_prep(args: argparse.Namespace) -> int:
         "as_of": as_of,
         "slot_id": args.slot,
         "generated_at": generated_at,
+        "forecasts": forecast_status(as_of),
         "purpose": (
             "Autonomous BDBV snapshot prep. Full-cycle release mode can regenerate "
             "LOVS artifacts, export the public-health workbook, sync the website, "
@@ -1107,6 +1203,7 @@ def run_prep(args: argparse.Namespace) -> int:
         print(f"website_sync={website_sync.get('status')} snapshot_date={snapshot_date}")
     if website_gates:
         print(f"website_gates={website_gates.get('status')}")
+    print("forecasts=" + json.dumps(packet["forecasts"], sort_keys=True))
     if packet.get("health_report"):
         print(f"health_report={packet['health_report']} traffic_light={packet['health_traffic_light']}")
     if live_publish:

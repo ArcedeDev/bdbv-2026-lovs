@@ -12,6 +12,7 @@ finds a test fails, and so does a unittest file with a loose test function: a te
 from __future__ import annotations
 
 import argparse
+import os
 import pathlib
 import re
 import subprocess
@@ -60,7 +61,8 @@ def run_file(path: pathlib.Path) -> tuple[pathlib.Path, float, int, int, str]:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--jobs", type=int, default=3)
+    # Use the foreground job's reservation on guarded workstations. CI keeps its three lanes.
+    parser.add_argument("--jobs", type=int, default=int(os.environ.get("MAC_STORAGE_WORKERS", "3")))
     parser.add_argument("names", nargs="*")
     args = parser.parse_args(argv)
     started, files, failed, ran, skipped, times = time.monotonic(), test_files(args.names), [], 0, 0, []

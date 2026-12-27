@@ -217,6 +217,7 @@ def build_cycle_status(as_of: str) -> dict:
         },
         "health": health_block,
         "calibration": calibration,
+        "forecasts": daily_snapshot_prep.forecast_status(as_of, live),
         "open_human_decisions": decisions,
     }
 
@@ -250,6 +251,9 @@ def render_routing_plan(status: dict) -> str:
         "## Readiness",
         f"- New snapshot due: {'YES' if status['readiness']['snapshot_due'] else 'no'}",
         f"- Reason: {status['readiness']['reason']}",
+        "",
+        "## Forecasts",
+        *(f"- {kind.title()} `{json.dumps(row, sort_keys=True)}`" for kind, row in status.get("forecasts", {}).items()),
         "",
         "## Prep health",
     ]
@@ -418,6 +422,7 @@ def main(argv: list[str] | None = None) -> int:
     )
     parser.add_argument("--as-of", default=dt.date.today().isoformat(), help="Cycle date YYYY-MM-DD.")
     parser.add_argument("--out-dir", default=str(OUT_DIR), help="Output directory for the cycle-status artifacts.")
+    parser.add_argument("--forecast-only", action="store_true", help="Print all forecast calendars without publishing.")
     parser.add_argument("--print", action="store_true", dest="print_only", help="Print the cycle-status JSON to stdout; write nothing.")
     parser.add_argument(
         "--push-readiness",
@@ -437,6 +442,10 @@ def main(argv: list[str] | None = None) -> int:
         help="Path to the website repo's .process/ dir (default: derived from --website-public-root).",
     )
     args = parser.parse_args(argv)
+
+    if args.forecast_only:
+        print(json.dumps(daily_snapshot_prep.forecast_status(args.as_of[:10]), sort_keys=True))
+        return 0
 
     if args.push_readiness:
         state = build_push_readiness(

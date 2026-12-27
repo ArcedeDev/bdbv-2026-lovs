@@ -34041,7 +34041,7 @@
   "model_tournament": {
     "schema_version": "bdbv-model-tournament-status/v2",
     "outbreak_id": "bdbv-uga-cod-2026",
-    "evaluated_as_of": "2026-12-26",
+    "evaluated_as_of": "2026-12-27",
     "status": "active",
     "control": {
       "schema_version": "bdbv-model-tournament-control/v1",
@@ -34155,7 +34155,7 @@
       "round_id": "bdbv-2026-tournament-round-004",
       "status": "scheduled",
       "first_eligible_freeze_date": "2027-01-13",
-      "days_until_freeze": 18,
+      "days_until_freeze": 17,
       "horizon_days": 30,
       "requires_review_before_freeze": true,
       "minimum_competitors": 2,
@@ -34179,19 +34179,7 @@
           "forecast_sha256": "13720fc40b7a3deea86d5cf1de0d3d490c38ec93f1bf491082882a1e5984a559"
         }
       ],
-      "awaiting_resolution": [
-        {
-          "round_id": "bdbv-2026-tournament-round-002",
-          "status": "awaiting_resolution",
-          "window_start": "2026-11-13",
-          "window_end": "2026-12-12",
-          "horizon_days": 30,
-          "target_count": 111,
-          "model_count": 2,
-          "prediction_count": 222,
-          "forecast_sha256": "6499106a53480ece40176cf789727a785c8d956883f1e31f8e6e0622c32c6f50"
-        }
-      ],
+      "awaiting_resolution": [],
       "resolved": [],
       "evaluated": [
         {
@@ -34207,6 +34195,20 @@
           "resolution_sha256": "ab859af8b8b6e0cac5b01505f91ec267a56db3797939ede579ee5e81e4f2b28a",
           "score_sha256": "fbd2f91a8b70d863ba5fbbc3fdf30551099608f916e5f38913fbb83eeabc4096",
           "evaluated_target_count": 1
+        },
+        {
+          "round_id": "bdbv-2026-tournament-round-002",
+          "status": "evaluated",
+          "window_start": "2026-11-13",
+          "window_end": "2026-12-12",
+          "horizon_days": 30,
+          "target_count": 111,
+          "model_count": 2,
+          "prediction_count": 222,
+          "forecast_sha256": "6499106a53480ece40176cf789727a785c8d956883f1e31f8e6e0622c32c6f50",
+          "resolution_sha256": "2e667e929b1d106b836d694cc2922c83ae81da293c1f80fbbbd72b1a21bc3036",
+          "score_sha256": "78bb2af7c887afad28f28d45fb5810b743e692f2bc2bd53639cd46ac075b8fd8",
+          "evaluated_target_count": 110
         }
       ]
     },
