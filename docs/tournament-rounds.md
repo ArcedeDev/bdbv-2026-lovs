@@ -45,3 +45,21 @@ reads both outcomes from the same table. Round 001 stays resolved under v1.
 window. Two of them, Wapinda and Yakoma, are in Nord-Ubangi, a province with no
 confirmed case when the round froze, so they were outside its universe. The universe
 rule is unchanged. Round 002's universe includes Nord-Ubangi.
+
+## Round 002 resolved on 27 December 2026
+
+The frozen window ran from 13 November through 12 December inclusive.
+Independent review covered all 111 target assessments under the frozen v2
+policy using evidence available at 00:00 UTC on 27 December. The original
+forecast and target universe remain fixed.
+
+One first public detection qualified in the window. The reviewed publication
+and reconciled table evidence supports 109 negatives under the registered
+rule. One target had a detection before the window and was excluded. These
+outcomes concern published reports. They cannot establish absence of illness.
+
+The [score file](../data/model-tournament/scores/bdbv-2026-tournament-round-002.json)
+contains 110 scored targets. The probability benchmark had a Brier score of
+0.012004. The distance ranking had an ROC AUC of 0.954128. With just one
+positive, the ranking depends on one observation. A comparison across
+independent rounds is needed before drawing conclusions about performance.

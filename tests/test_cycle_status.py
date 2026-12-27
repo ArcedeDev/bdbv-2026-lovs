@@ -61,6 +61,44 @@ def _fake_resolution() -> dict:
     }
 
 
+class ForecastClockTests(unittest.TestCase):
+    def test_pending_round_survives_an_active_sibling_and_rolls_after_end(self):
+        from unittest.mock import patch
+        import daily_snapshot_prep as prep
+        live = {"model_tournament": {"status": "active", "rounds": {
+            "awaiting_resolution": [{"round_id": "older"}],
+            "active": [{"round_id": "current", "window_end": "2027-01-13"}],
+        }}}
+        with patch.object(prep, "_weekly_status", return_value={"state": "no_fetched_branch"}):
+            first = prep.forecast_status("2027-01-13", live)
+            later = prep.forecast_status("2027-01-14", live)
+        self.assertEqual(first["tournament"]["awaiting_review"], ["older"])
+        self.assertEqual(later["tournament"]["awaiting_review"], ["older", "current"])
+        self.assertEqual(first["weekly"]["state"], "no_fetched_branch")
+
+    def test_calibration_review_can_be_due_since_the_latest_snapshot(self):
+        import daily_snapshot_prep as prep
+        from unittest.mock import patch
+        with patch.object(prep, "_weekly_status", return_value={}), \
+             patch.object(prep.pathlib.Path, "is_file", return_value=True), \
+             patch.object(prep.pathlib.Path, "read_text", return_value=
+                          '{"next_resolution_date":"2027-01-14","overdue_open_commitments":[]}'):
+            self.assertFalse(prep.forecast_status("2027-01-13", {})["calibration"]["review_due"])
+            report = prep.forecast_status("2027-01-14", {})["calibration"]
+            self.assertTrue(report["review_due"])
+            self.assertEqual(report["overdue_open_commitments"], [])
+
+    def test_weekly_calendar_never_treats_an_unavailable_ref_as_registered(self):
+        import datetime
+        import daily_snapshot_prep as prep
+        from unittest.mock import patch
+        with patch.object(prep.subprocess, "check_output", return_value=""):
+            weekly = prep._weekly_status(datetime.date(2026, 12, 26))
+        self.assertEqual(weekly["state"], "no_fetched_branch")
+        self.assertEqual(weekly["expected"], "2026-12-23")
+        self.assertEqual(weekly["next"], "2026-12-30")
+
+
 class RoutingTests(unittest.TestCase):
     def test_known_classifications_route_to_nonempty_owner_action(self):
         for classification in (
