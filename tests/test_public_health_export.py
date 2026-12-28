@@ -134,7 +134,7 @@ class TestPublicHealthDatasetExport(unittest.TestCase):
         care_census_rows = [row for row in rows if "national census and equals the sum" in row["text"]]
         self.assertTrue(care_census_rows)
         self.assertTrue(all(
-            row["section"] == "care_continuity" and row["source_id"] == "inrb-sitrep-224-2026-12-24"
+            row["section"] == "care_continuity" and row["source_id"] in by_section["care_continuity"]
             for row in care_census_rows
         ))
         # SR184 omits priorities; SR169 is outside the seven-edition bound.

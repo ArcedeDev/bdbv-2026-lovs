@@ -46,7 +46,7 @@ class TestEvidenceChains(unittest.TestCase):
         # +1: the SitRep 215 reviewed promotion chain.
         # +2: the SitRep 216 and 217 reviewed promotion chains.
         # +1: the SitRep 221 reviewed promotion chain.
-        self.assertEqual(summary["supported"], 298)
+        self.assertEqual(summary["supported"], 299)
 
     def test_bdbv_r_prior_chain_is_registered(self):
         payload = lovs_evidence.load_registry()

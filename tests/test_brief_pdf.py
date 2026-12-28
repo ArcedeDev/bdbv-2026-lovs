@@ -490,8 +490,13 @@ class TestDetectionDepthText(unittest.TestCase):
             self.assertNotIn(f'transmission["{name}"]', source)
 
     def test_the_committed_snapshot_carries_the_estimate(self) -> None:
-        text = make_brief.detection_depth_sentence(make_brief.load_pipeline_output()["transmission"])
-        self.assertRegex(text, r"median of \d+ .*50% interval \d+ to \d+, 95% interval \d+ to \d+")
+        transmission = make_brief.load_pipeline_output()["transmission"]
+        estimate = transmission["silent_generations"]
+        text = make_brief.detection_depth_sentence(transmission)
+        self.assertIn(f"median of {estimate['median']:g} ", text)
+        for level in (50, 95):
+            low, high = estimate[f"ci_{level}"]
+            self.assertIn(f"{level}% interval {low:g} to {high:g}", text)
 
 
 if __name__ == "__main__":
