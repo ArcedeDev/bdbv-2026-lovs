@@ -1,50 +1,94 @@
 {
-  "schemaVersion": 1,
-  "modelVersion": "lovs_spillover_backprojection-v1.2.0",
-  "asOf": "2026-12-24",
+  "schemaVersion": 2,
+  "modelVersion": "lovs_spillover_backprojection-v2.2.0",
+  "asOf": "2026-12-25",
   "detectionAnchor": {
     "date": "2026-05-14",
     "label": "First confirmed case reported",
     "source": "INSP / WHO"
   },
-  "headline": "The outbreak began in a long, mostly-hidden undetected phase; the confirmed-case curve tracks detection, not transmission.",
+  "headline": "CDC modeled spillover before detection. The exact date remains uncertain.",
   "spillover": {
-    "windowLabel": "late January \u2013 February 2026",
-    "windowStart": "2026-01-20",
-    "windowEnd": "2026-02-28",
-    "basis": "death-anchored back-calculation (reporting-delay deconvolved, infection time) + CDC mm7522e1 time-based + hidden-burden stock converge",
+    "windowLabel": "29 January \u2013 19 February 2026",
+    "windowStart": "2026-01-29",
+    "windowEnd": "2026-02-19",
+    "basis": "CDC MMWR mm7522e1 range of median spillover dates across assumed death counts.",
     "modeled": true
   },
+  "references": {
+    "detectionDepth": {
+      "asOf": "2026-05-20",
+      "recordedOn": "2026-05-21",
+      "minimumGenerations": 6,
+      "probability": 0.927,
+      "commit": "002eecaf1bb7c4c64744806e411a247150de1a16",
+      "sourceUrl": "https://github.com/ArcedeDev/BDBV-2026-LOVS/blob/002eecaf1bb7c4c64744806e411a247150de1a16/NUMBERS_AUDIT.md#L59"
+    },
+    "historical": {
+      "status": "historical",
+      "asOf": "2026-06-27",
+      "publishedOn": "2026-06-29",
+      "modelVersion": "lovs_spillover_backprojection-v1.1.0",
+      "sourceUrl": "https://github.com/ArcedeDev/BDBV-2026-LOVS/blob/545162506f9a29005de50e52eb9b24d90e46f6fb/data/spillover-analysis.json",
+      "median": "2026-02-02",
+      "iqr": [
+        "2026-01-20",
+        "2026-02-13"
+      ],
+      "ci95": [
+        "2025-12-27",
+        "2026-03-05"
+      ],
+      "rUsed": 1.6,
+      "rCaseConfounded": 2.24,
+      "rtAtCutoff": 1.1,
+      "caseAscertainment": 0.4,
+      "detectionAnchor": "2026-05-14"
+    },
+    "genomic": {
+      "kind": "tMRCA",
+      "publishedOn": "2026-10-09",
+      "sourceUrl": "https://doi.org/10.64898/2026.10.07.26365001",
+      "period": "late",
+      "month": "2026-02",
+      "hpdi95": [
+        "2026-01-21",
+        "2026-03-25"
+      ]
+    }
+  },
   "decomposition": {
+    "rBasis": "cumulative",
+    "dataAsOf": "2026-06-27",
     "confirmedTracksDetection": true,
     "incidencePlateauPerDay": 36.0,
     "positivityEarlyPct": 41,
     "positivityRecentPct": 27,
-    "caseAscertainment": 0.5306,
-    "trueBurden": 26323,
+    "caseAscertainment": 0.5293,
+    "trueBurden": 26492,
     "rCaseConfounded": 2.24,
-    "rDeathCleaner": 1.14,
+    "rDeathCleaner": 1.6,
     "rtNowApprox": 1.1
   },
   "ascertainmentGap": {
-    "caseAscertainment": 0.5306,
+    "caseAscertainment": 0.5293,
     "hiddenCaseFraction": 0.47,
-    "confirmedCumulative": 13966,
-    "trueCumulativeCentral": 26323,
+    "confirmedCumulative": 14021,
+    "trueCumulativeCentral": 26492,
     "trueCumulativeBand": [
-      19849,
-      36301
+      19976,
+      36534
     ],
-    "unreportedCases": 12357,
-    "confirmedDeaths": 7023,
-    "trueDeathsCentral": 10819,
-    "uncountedDeaths": 3796,
-    "observedWindowMultiplier": 1.88,
+    "unreportedCases": 12471,
+    "confirmedDeaths": 7068,
+    "trueDeathsCentral": 10886,
+    "uncountedDeaths": 3818,
+    "observedWindowMultiplier": 1.89,
     "observedWindowMultiplierBand": [
       1.42,
-      2.6
+      2.61
     ],
-    "note": "Case ascertainment is the snapshot true-burden nowcast value, so the confirmed reports are the lower, always-partial slice of true incidence. The gap is largest early (near-total before surveillance engaged) and stays open to today; the observed-window multiplier scales the confirmed series to true incidence, while the cryptic-phase daily shape is not identifiable (spillover is a window)."
+    "note": "The snapshot estimates the gap in reporting at the cutoff. It cannot date the first infection."
   },
   "timeSemantics": {
     "caseDatesAre": "report / laboratory-confirmation date",
@@ -52,44 +96,43 @@
       2,
       21
     ],
-    "note": "Case and death dates are REPORT/confirmation dates, not infection or symptom-onset dates. An infection precedes its confirmation by the incubation period (2-21 d, mean ~7 d) plus the onset-to-report delay (~1-2 wk). This infection-to-observation lag is DECONVOLVED in the back-calculation (incubation + onset-to-death/report folded in), so the spillover estimate is in infection time, not report time."
+    "note": "Reports follow infection. The incubation prior has a mean of about 7 days. The growth diagnostics and Rt describe the early surveillance series through 2026-06-27. Burden and mortality refer to the snapshot cutoff."
   },
   "mortality": {
-    "confirmedDeaths": 7023,
-    "estimatedDeaths": 10819,
-    "note": "Deaths among the undetected-phase (unconfirmed) cases are sub-ascertained WITH the cases: community deaths missed before surveillance engaged, not a separate observed signal. They are part of the gap between confirmed and estimated deaths; the toll scales with the inferred low-incidence phase, not with a separate observed mortality signal."
+    "confirmedDeaths": 7068,
+    "estimatedDeaths": 10886,
+    "note": "The difference reflects estimated underreporting across the outbreak."
   },
   "estimates": {
     "deathAnchored": {
-      "median": "2025-04-22",
-      "iqr": [
-        "2025-03-26",
-        "2025-05-19"
-      ],
-      "ci95": [
-        "2025-01-31",
-        "2025-07-06"
-      ],
-      "rUsed": 1.14,
-      "note": "cleaner transmission proxy (death ascertainment 70-95%); infection time, reporting delay deconvolved"
+      "status": "withheld",
+      "withheldReason": "Cumulative death reports cannot establish the growth rate before detection.",
+      "median": null,
+      "iqr": null,
+      "ci95": null,
+      "rUsed": 1.6,
+      "note": "Historical cumulative-count diagnostic only. No date is inferred from this R."
     },
     "confirmedCurve": {
-      "median": "2026-08-31",
-      "iqr": [
-        "2026-08-20",
-        "2026-09-11"
-      ],
-      "ci95": [
-        "2026-07-25",
-        "2026-10-01"
-      ],
+      "status": "withheld",
+      "withheldReason": "Changes in case detection affect the growth of reported counts.",
+      "median": null,
+      "iqr": null,
+      "ci95": null,
       "rUsed": 2.24,
-      "reframe": "visibility/amplification marker (detection-confounded growth rate), not spillover",
-      "note": "detection-confounded R; in infection time it marks the amplification phase (~late March, near the first reported HCW infections), weeks after the death-anchored spillover"
+      "note": "Historical cumulative-count diagnostic only. No date is inferred from this R.",
+      "reframe": "Early surveillance context only."
     },
     "cdcTimeBased": {
-      "window": "January \u2013 February 2026",
-      "source": "CDC MMWR mm7522e1 (external)"
+      "window": "29 January \u2013 19 February 2026",
+      "mediansByAssumedDeaths": {
+        "50": "2026-02-19",
+        "100": "2026-02-08",
+        "200": "2026-01-29"
+      },
+      "publishedOn": "2026-06-05",
+      "source": "CDC MMWR mm7522e1",
+      "url": "https://www.cdc.gov/mmwr/volumes/75/wr/mm7522e1.htm"
     }
   },
   "series": {
@@ -504,12 +547,11 @@
       }
     ]
   },
-  "caveats": "Modeled estimate, not an established date. The pre-detection phase is unobserved (only the post-detection plateau is seen), so spillover is a WINDOW, never a precise date. The confirmed-case back-projection is detection-confounded and is shown only to locate the visibility/amplification marker. Serial interval is the LOVS interim Bundibugyo prior (no linked-pair data to fit it from this outbreak). The two methods are cited separately and never conflated.",
+  "caveats": "The window spans CDC scenario medians. It excludes uncertainty within each scenario. LOVS withholds both cumulative-count dates.",
   "citations": [
-    "Wamala JF, et al. EID 2010 (10.3201/eid1607.091525): Bundibugyo incubation median 7 d (range 2-20); its undefined 3-11 d interval is not a serial interval.",
+    "Wamala JF, et al. EID 2010 (10.3201/eid1607.091525): Bundibugyo incubation median 7 d (range 2-20).",
     "Cori A, et al. AJE 2013 (10.1093/aje/kwt133): renewal-equation Rt.",
     "Wallinga J, Lipsitch M. Proc R Soc B 2007 (10.1098/rspb.2006.3754): R from growth rate r.",
-    "CDC MMWR mm7522e1: time-based spillover back-projection (Jan-Feb 2026, external).",
-    "LOVS death-anchored level model (true burden ~3,235; case ascertainment 0.40; Rt~1 plateau)."
+    "CDC MMWR mm7522e1 (external model). https://www.cdc.gov/mmwr/volumes/75/wr/mm7522e1.htm"
   ]
 }

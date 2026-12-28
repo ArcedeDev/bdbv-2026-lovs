@@ -159,6 +159,7 @@ PUBLIC_RELEASE_PATHS = (
     "sitrep_promotion_extract.py",
     "release_snapshot.py",
     "lovs_spillover_backprojection.py",
+    "data/spillover-references.json",
     "tools/bdbv_daily_prep_cron.sh",
     "tools/refresh_local_aggregate_example.py",
     "lovs",

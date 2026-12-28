@@ -7552,20 +7552,20 @@
         "claim_id": "claim:lovs:method:bdbv-zone-attributed-corridors",
         "locator": "zone_attributed_counts, affected_zones, corridors drivers, snapshot_contract confirmed_case_partition",
         "statement": "The current corridor watchlist uses the reviewed INSP per-health-zone source-load vector, not the current headline confirmed aggregate; the headline includes Uganda's separately scoped cases, and any DRC zone residual would be source-attribution lag, not missing cases.",
-        "value": "country-scope headline confirmed total 13966 = DRC national 13946 + separately dated historical Uganda anchor 20 (INSP SitRep #224 promotion, headline clock 2026-12-24); officially zone-attributed corridor source-load total 13946 across 69 monitored INSP per-zone source zones, using the reviewed SitRep #224 vector; 0 DRC confirmed cases remain unallocated across the 619-corridor watchlist. Uganda's 20 confirmed cases are country-scoped and never assigned to DRC zones. The eight-province 69/178 footprint is not comparable with the SR119 to SR154 series: Nord-Ubangi's 11-zone roster entered the denominator at SR155 with Wapinda. The 619 corridors are 69 zones crossed with nine candidate targets, less the goma-cod and beni-cod self-edges. Nothing is redistributed onto the DRC zones that do appear. This is the corridor source-load partition and is not the current headline confirmed aggregate. SR224 retains 69 zones; SR224 adds no zone. SR192 added Kibirizi (Nord-Kivu). Named deaths 6528 and 493 unallocated deaths remain separate; revised cumulative allocations do not establish daily incidence or prospective predictive validity. Historical SR167/SR169 discrepancies remain in their own editions. SR172 remains an unavailable public edition; SR224 daily 71/43/16 belongs to 24 December alone. Current response-effect credit remains unestimated and is not established by these descriptive counts."
+        "value": "country-scope headline confirmed total 14021 = DRC national 14001 + separately dated historical Uganda anchor 20 (INSP SitRep #225 promotion, headline clock 2026-12-25); officially zone-attributed corridor source-load total 14001 across 69 monitored INSP per-zone source zones, using the reviewed SitRep #225 vector; 0 DRC confirmed cases remain unallocated across the 619-corridor watchlist. Uganda's 20 confirmed cases are country-scoped and never assigned to DRC zones. The eight-province 69/178 footprint is not comparable with the SR119 to SR154 series: Nord-Ubangi's 11-zone roster entered the denominator at SR155 with Wapinda. The 619 corridors are 69 zones crossed with nine candidate targets, less the goma-cod and beni-cod self-edges. Nothing is redistributed onto the DRC zones that do appear. This is the corridor source-load partition and is not the current headline confirmed aggregate. SR225 retains 69 zones; SR225 adds no zone. SR192 added Kibirizi (Nord-Kivu). Named deaths 6573 and 493 unallocated deaths remain separate; revised cumulative allocations do not establish daily incidence or prospective predictive validity. Historical SR167/SR169 discrepancies remain in their own editions. SR172 remains an unavailable public edition; SR225 daily 55/45/8 belongs to 25 December alone. Current response-effect credit remains unestimated and is not established by these descriptive counts."
       },
       "next_action": "Continue to update the source-load claim whenever a later reviewed SitRep republishes the per-health-zone table; leave headline-only residuals unallocated rather than smearing them across source zones.",
-      "reviewed_at": "2026-12-26T18:13:41.006829Z",
+      "reviewed_at": "2026-12-27T22:49:56.499925Z",
       "reviewer": "bdbv-snapshot-prep-manager",
       "sources": [
         {
-          "citation": "INSP DRC, SitRep N°224, report date 2026-12-24; all 13 original pages reviewed.",
+          "citation": "INSP DRC, SitRep N°225, report date 2026-12-25; all 12 original pages reviewed.",
           "finding": "All 69 named rows and separate unallocated row reviewed; health area denominator checked. Conflicting provincial care figures kept separate.",
-          "manifest_source_id": "inrb-sitrep-224-2026-12-24",
+          "manifest_source_id": "inrb-sitrep-225-2026-12-25",
           "registry_id": "insp-wordpress-sitrep-feed",
-          "source_id": "src:inrb-sitrep-224-2026-12-24",
+          "source_id": "src:inrb-sitrep-225-2026-12-25",
           "tier": "T1_PRIMARY",
-          "url": "https://insp.cd/wp-content/uploads/2026/12/SitRep_N224_24-12-2026_VF.pdf"
+          "url": "https://insp.cd/wp-content/uploads/2026/12/SitRep_N225_25-12-2026_VF-2.pdf"
         },
         {
           "citation": "WHO and Africa CDC, Uganda outbreak closeout, 27 August 2026.",
@@ -7577,7 +7577,7 @@
         },
         {
           "citation": "INRB-UMIE/BDBV2026-Data GitHub release build-2026-08-27-492d271; source-review cross-check through SitRep #102.",
-          "finding": "The processed INRB-UMIE release corroborates the footprint through SitRep #102 and is historical. Current counts and zone attribution come from the independently reviewed SitRep #224 PDF promotion.",
+          "finding": "The processed INRB-UMIE release corroborates the footprint through SitRep #102 and is historical. Current counts and zone attribution come from the independently reviewed SitRep #225 PDF promotion.",
           "registry_id": "inrb-umie-ebola-drc-2026-github",
           "source_id": "src:inrb-umie-build-2026-08-27-492d271",
           "tier": "T1_PRIMARY",
@@ -7586,7 +7586,7 @@
         {
           "artifact_path": "data/snapshot_contract.json",
           "citation": "data/snapshot_contract.json generated from data/live-bdbv-2026-output.json by lovs/snapshot_contract.py.",
-          "finding": "Contract partition is 13966 country-scope headline confirmed, 13946 DRC national confirmed, 13946 officially zone-attributed confirmed, and 0 DRC unallocated confirmed; it gates public text, dataset rows, and corridor drivers.",
+          "finding": "Contract partition is 14021 country-scope headline confirmed, 14001 DRC national confirmed, 14001 officially zone-attributed confirmed, and 0 DRC unallocated confirmed; it gates public text, dataset rows, and corridor drivers.",
           "source_id": "src:snapshot-contract-may22",
           "tier": "LOCAL_ARCHIVE",
           "url": "file:data/snapshot_contract.json"
@@ -7610,15 +7610,15 @@
       ],
       "steps": [
         {
-          "finding": "The reviewed SitRep #224 table prints 69 rows attributing exactly 13946 DRC confirmed cases; the eight-province footprint is 69 of 178.",
+          "finding": "The reviewed SitRep #225 table prints 69 rows attributing exactly 14001 DRC confirmed cases; the eight-province footprint is 69 of 178.",
           "kind": "source_quote",
-          "source_id": "src:inrb-sitrep-224-2026-12-24",
+          "source_id": "src:inrb-sitrep-225-2026-12-25",
           "step_id": "step:zone-attributed-corridors-1-source-table"
         },
         {
-          "finding": "Country scope is 13966 confirmed: 13946 DRC cases from the SitRep #224 health-zone table plus the separately sourced 20-case Uganda anchor. The DRC zone residual is 13946 - 13946 = 0; Uganda's 20 are country-scoped cross-border context, never a DRC residual to smear across zones.",
+          "finding": "Country scope is 14021 confirmed: 14001 DRC cases from the SitRep #225 health-zone table plus the separately sourced 20-case Uganda anchor. The DRC zone residual is 14001 - 14001 = 0; Uganda's 20 are country-scoped cross-border context, never a DRC residual to smear across zones.",
           "kind": "math_check",
-          "source_id": "src:inrb-sitrep-224-2026-12-24",
+          "source_id": "src:inrb-sitrep-225-2026-12-25",
           "step_id": "step:zone-attributed-corridors-2-headline-gap"
         },
         {
@@ -7628,7 +7628,7 @@
           "step_id": "step:zone-attributed-corridors-3-method-selection"
         },
         {
-          "finding": "The generated contract validates the 13966 = 13946 + 20 country partition, the DRC zone partition of 13946 national, 13946 zone-attributed and 0 unallocated, all 69 official source zones, 619 corridor rows and each source-load driver, with current adjusted-50 ranges generated from the SitRep #224 source vector.",
+          "finding": "The generated contract validates the 14021 = 14001 + 20 country partition, the DRC zone partition of 14001 national, 14001 zone-attributed and 0 unallocated, all 69 official source zones, 619 corridor rows and each source-load driver, with current adjusted-50 ranges generated from the SitRep #225 source vector.",
           "kind": "cross_check",
           "source_id": "src:snapshot-contract-may22",
           "step_id": "step:zone-attributed-corridors-4-contract-gate"
@@ -39664,6 +39664,51 @@
         }
       ],
       "verdict": "derived_supported"
+    },
+    {
+      "chain_id": "ec:lovs:data:insp-sitrep-225-visual-promotion:2026-12-25",
+      "claim": {
+        "artifact": "data/sitrep_promotions/sitrep-225-2026-12-25.json",
+        "claim_id": "claim:lovs:data:insp-sitrep-225-visual-promotion",
+        "locator": "source_id == inrb-sitrep-225-2026-12-25; figures.cumul_cas_confirmes_drc == 14001; figures.cumul_deces_parmi_confirmes_drc == 7066; downstream data/live-bdbv-2026-output.json: reported_counts.confirmed.primary_source_id == inrb-sitrep-225-2026-12-25; reported_deaths.confirmed.primary_source_id == inrb-sitrep-225-2026-12-25",
+        "statement": "Promote independently reviewed SR225 national, zone and operational observations with 493 unallocated deaths and explicit source conflicts, cohorts and clocks.",
+        "value": "DRC 14001/7066/3945; historical COD|UGA 14021/7068/3963"
+      },
+      "next_action": "Run existing cadence and release gates before production.",
+      "reviewed_at": "2026-12-27T22:49:56.499925Z",
+      "reviewer": "Independent all-12-page original visual review; all 69 named cumulative/daily zone rows and separate unallocated row; operational cohorts and UTC evidence verified",
+      "sources": [
+        {
+          "citation": "INSP DRC, SitRep N°225, report date 2026-12-25; all 12 original pages reviewed.",
+          "finding": "All 69 named rows and separate unallocated row reviewed; health area denominator checked. Conflicting provincial care figures kept separate.",
+          "manifest_source_id": "inrb-sitrep-225-2026-12-25",
+          "registry_id": "insp-wordpress-sitrep-feed",
+          "source_id": "src:inrb-sitrep-225-2026-12-25",
+          "tier": "T1_PRIMARY",
+          "url": "https://insp.cd/wp-content/uploads/2026/12/SitRep_N225_25-12-2026_VF-2.pdf"
+        }
+      ],
+      "steps": [
+        {
+          "finding": "{\"source_url\": \"https://insp.cd/wp-content/uploads/2026/12/SitRep_N225_25-12-2026_VF-2.pdf\", \"sha256\": \"8a4445e18f4b135dafbad684377dadfa849fdec448a36c74c4227287dcf5715b\", \"byte_length\": 962651, \"page_count\": 12, \"pdf_report_date\": \"2026-12-25\", \"pdf_publication_date\": \"2026-12-26\", \"edition_label_date\": \"2026-12-25\", \"post_id\": 26380, \"post_url\": \"https://insp.cd/sitrep-n225-mve-bdbv-25-12-2026/\", \"media_id\": 26381, \"media_uploaded_at\": \"2026-12-27T07:57:39Z\", \"wordpress_published_at\": \"2026-12-27T07:58:58Z\", \"wordpress_modified_at\": \"2026-12-27T07:59:11Z\", \"retrieved_at\": \"2026-12-27T13:18:16Z\", \"text_sha256\": \"50ae568ef59db918c3e69b64e9a3208371f4126fa1f9d583acd6350b7b4660b5\", \"text_extraction_method\": \"Poppler pdftotext -layout and independent review of every original rendered page\"}",
+          "kind": "source_quote",
+          "source_id": "src:inrb-sitrep-225-2026-12-25",
+          "step_id": "step:inrb-225-clocks"
+        },
+        {
+          "finding": "{\"named_zone_confirmed_sum\": 14001, \"named_zone_confirmed_deaths\": 6573, \"national_confirmed_total\": 14001, \"national_confirmed_deaths_total\": 7066, \"unventilated_confirmed_deaths\": 493, \"printed_zone_row_count\": 70, \"named_zone_row_count\": 69, \"notified_24h_confirmed\": 55, \"notified_24h_confirmed_deaths\": 45, \"province_arithmetic\": [{\"province\": \"Ituri\", \"named_zone_cases_sum\": 8830, \"named_zone_deaths_sum\": 3742, \"daily_cases_sum\": 14, \"daily_community_sum\": 7, \"daily_cte_sum\": 4, \"daily_total_sum\": 11}, {\"province\": \"Nord-Kivu\", \"named_zone_cases_sum\": 4399, \"named_zone_deaths_sum\": 2526, \"daily_cases_sum\": 41, \"daily_community_sum\": 18, \"daily_cte_sum\": 16, \"daily_total_sum\": 34}, {\"province\": \"Haut-Uele\", \"named_zone_cases_sum\": 618, \"named_zone_deaths_sum\": 256, \"daily_cases_sum\": 0, \"daily_community_sum\": 0, \"daily_cte_sum\": 0, \"daily_total_sum\": 0}, {\"province\": \"Tshopo\", \"named_zone_cases_sum\": 125, \"named_zone_deaths_sum\": 41, \"daily_cases_sum\": 0, \"daily_community_sum\": 0, \"daily_cte_sum\": 0, \"daily_total_sum\": 0}, {\"province\": \"Sud-Kivu\", \"named_zone_cases_sum\": 3, \"named_zone_deaths_sum\": 1, \"daily_cases_sum\": 0, \"daily_community_sum\": 0, \"daily_cte_sum\": 0, \"daily_total_sum\": 0}, {\"province\": \"Bas-Uele\", \"named_zone_cases_sum\": 13, \"named_zone_deaths_sum\": 4, \"daily_cases_sum\": 0, \"daily_community_sum\": 0, \"daily_cte_sum\": 0, \"daily_total_sum\": 0}, {\"province\": \"Sud-Ubangi\", \"named_zone_cases_sum\": 2, \"named_zone_deaths_sum\": 1, \"daily_cases_sum\": 0, \"daily_community_sum\": 0, \"daily_cte_sum\": 0, \"daily_total_sum\": 0}, {\"province\": \"Nord-Ubangi\", \"named_zone_cases_sum\": 11, \"named_zone_deaths_sum\": 2, \"daily_cases_sum\": 0, \"daily_community_sum\": 0, \"daily_cte_sum\": 0, \"daily_total_sum\": 0}]}",
+          "kind": "math_check",
+          "source_id": "src:inrb-sitrep-225-2026-12-25",
+          "step_id": "step:inrb-225-zones"
+        },
+        {
+          "finding": "Ituri reports 216 patients in beds. The 239 carried forward plus 45 admissions less 63 exits give 221. The report also lists five transfers between centres without reconciling the difference. The five provincial counts sum to the printed 846. Bas-Uele reports 15 samples analysed. Its breakdown by sample type lists ten blood samples and one swab. The breakdown is withheld. Nord-Kivu reported no contact follow-up figures for 25 December. The previous day included that province. Haut-Uele prints 17 patients. The 18 in SR224 plus two admissions less two recoveries would give 18. The report does not print the opening count or total exits. The cover prints the affected health-area count (249) with its denominator and percentage (3104, 8.0%), which agree. The count of 249 has stood unchanged since SR192 (the reviewed records of recent editions, SR205 among them, found the denominator only in the PDF text layer), so it is not read as a current daily footprint and no current numeric health-area footprint is promoted.",
+          "kind": "cross_check",
+          "source_id": "src:inrb-sitrep-225-2026-12-25",
+          "step_id": "step:inrb-225-conflicts"
+        }
+      ],
+      "verdict": "supported"
     }
   ],
   "schema_version": 1
