@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Write the spillover timing reference and surveillance context.
 
-The published window spans CDC scenario medians. The two cumulative-count
-fits describe the early surveillance record only. Neither identifies growth
-before detection, so neither is inverted to date the outbreak.
+The headline follows publication order. The chart window spans CDC scenario
+medians only. The two cumulative-count fits describe early surveillance.
+Neither identifies growth before detection, so neither is inverted to date
+the outbreak.
 
 The snapshot updates the burden and mortality layers. Without --snapshot the
 writer uses the original SitRep 44 example. See docs/spillover-timing.md.
@@ -114,6 +115,39 @@ def _withheld(r: float, reason: str) -> dict:
     }
 
 
+def _day(iso: str, *, year: bool = True) -> str:
+    day = date.fromisoformat(iso)
+    return f"{day.day} {day:%B}" + (f" {day.year}" if year else "")
+
+
+def _span(start: str, end: str) -> str:
+    return f"{_day(start, year=start[:4] != end[:4])} – {_day(end)}"
+
+
+def _headline(records: dict, cdc: dict) -> str:
+    """Only describe findings available by the snapshot cutoff."""
+    depth = records["detectionDepth"]
+    findings = [
+        f'{_day(depth["recordedOn"])}. Arcede LOVS estimated a {depth["probability"]:.1%} chance of '
+        f'at least {depth["minimumGenerations"]} undetected generations and gave no start date.',
+        f'{_day(cdc["publishedOn"])}. US CDC’s spillover estimates varied with assumed deaths '
+        f'(scenario medians {cdc["window"]}).',
+    ]
+    if history := records.get("historical"):
+        findings.append(
+            f'{_day(history["publishedOn"])}. Arcede LOVS estimated a median spillover date of '
+            f'{_day(history["median"])} (95% interval {_span(*history["ci95"])}).'
+        )
+    if genome := records.get("genomic"):
+        month = date.fromisoformat(genome["month"] + "-01")
+        findings.append(
+            f'{_day(genome["publishedOn"])}. A genomic preprint dated the sampled viruses’ common '
+            f'ancestor to {genome["period"]} {month:%B %Y} (95% HPDI {_span(*genome["hpdi95"])}). '
+            'Spillover may have occurred at a different time.'
+        )
+    return " ".join(findings)
+
+
 def _cdc_window(cdc: dict) -> dict:
     """Use the same range of scenario medians as the detection-depth section."""
     band = cdc["spillover_band"]
@@ -123,11 +157,8 @@ def _cdc_window(cdc: dict) -> dict:
         raise ValueError("CDC detection anchor disagrees with the surveillance record")
     if not start <= end < T0:
         raise ValueError("CDC scenario medians must be ordered and precede detection")
-    first = f"{start.day} {start:%B}"
-    if start.year != end.year:
-        first += f" {start.year}"
     return {
-        "windowLabel": f"{first} – {end.day} {end:%B} {end.year}",
+        "windowLabel": _span(start.isoformat(), end.isoformat()),
         "windowStart": start.isoformat(),
         "windowEnd": end.isoformat(),
         "basis": f'{cdc["report_id"]} range of median spillover dates across assumed death counts.',
@@ -199,6 +230,14 @@ def analyze(snapshot: dict | None = None) -> dict:
     middle = str(lovs_detection_depth_cdc.CDC_MM7522E1["spillover_median_100_death"])
     if not window["windowStart"] <= middle <= window["windowEnd"]:
         raise ValueError("CDC 100-death median must lie inside the scenario band")
+    records = _published_references(as_of)
+    cdc_estimate = {
+        "window": window["windowLabel"],
+        "mediansByAssumedDeaths": {"50": window["windowEnd"], "100": middle, "200": window["windowStart"]},
+        "publishedOn": lovs_detection_depth_cdc.CDC_MM7522E1["published_on"],
+        "source": cdc["report_id"],
+        "url": cdc["report_url"],
+    }
 
     inc = _daily_incidence(CASES)
     plateau = [v for n, v in inc if n > 28]
@@ -223,9 +262,9 @@ def analyze(snapshot: dict | None = None) -> dict:
         "modelVersion": MODEL_VERSION,
         "asOf": as_of.isoformat(),
         "detectionAnchor": {"date": T0.isoformat(), "label": "First confirmed case reported", "source": "INSP / WHO"},
-        "headline": "CDC modeled spillover before detection. The exact date remains uncertain.",
+        "headline": _headline(records, cdc_estimate),
         "spillover": window,
-        "references": _published_references(as_of),
+        "references": records,
         "decomposition": {
             "rBasis": "cumulative",
             "dataAsOf": early_end.isoformat(),
@@ -263,13 +302,7 @@ def analyze(snapshot: dict | None = None) -> dict:
                 **_withheld(case_r, "Changes in case detection affect the growth of reported counts."),
                 "reframe": "Early surveillance context only.",
             },
-            "cdcTimeBased": {
-                "window": window["windowLabel"],
-                "mediansByAssumedDeaths": {"50": window["windowEnd"], "100": middle, "200": window["windowStart"]},
-                "publishedOn": lovs_detection_depth_cdc.CDC_MM7522E1["published_on"],
-                "source": cdc["report_id"],
-                "url": cdc["report_url"],
-            },
+            "cdcTimeBased": cdc_estimate,
         },
         "series": {
             "incidence": [{"date": dt(n).isoformat(), "perDay": round(v, 1)} for n, v in inc],
@@ -291,7 +324,7 @@ def main() -> None:
     args = ap.parse_args()
     art = analyze(json.loads(args.snapshot.read_text(encoding="utf-8")) if args.snapshot else None)
     print(f"{art['modelVersion']}  as of {art['asOf']}")
-    print(f"  CDC scenario medians span {art['spillover']['windowLabel']}")
+    print(art["headline"])
     for name in ("deathAnchored", "confirmedCurve"):
         print(f"  {name} withheld. {art['estimates'][name]['withheldReason']}")
     if args.emit:
