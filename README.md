@@ -1,6 +1,6 @@
 # Bundibugyo virus, DRC, 2026: public evidence snapshot and adaptation package
 
-This repository accompanies Arcede's public-evidence methodology brief on the 2026 Ebola disease outbreak caused by Bundibugyo virus (BDBV). It publishes the public-facing evidence package for the 25 December 2026 snapshot: browser/PDF brief, visuals, citations, source manifest, public count tables, calibration-accountability artifacts, schemas, and aggregate-only adaptation examples.
+This repository accompanies Arcede's public-evidence methodology brief on the 2026 Ebola disease outbreak caused by Bundibugyo virus (BDBV). It publishes the public-facing evidence package for the 27 December 2026 snapshot: browser/PDF brief, visuals, citations, source manifest, public count tables, calibration-accountability artifacts, schemas, and aggregate-only adaptation examples.
 
 The code that builds this package is published here under Apache 2.0 (see [`LICENSES.md`](LICENSES.md)). The repo is designed to be useful to MOH, INSP, INRB, CDC, WHO, Africa CDC, ECDC, and peer analysts; private-data workflows, private source captures, and restricted publisher bytes stay outside it.
 
@@ -50,16 +50,16 @@ This is the useful public-good surface: an evidence package, not an operational 
 
 ## Current Public Snapshot
 
-The 25 December 2026 snapshot uses independently reviewed INSP SitRep #225. The PDF gives 26 December as its publication date. INSP posted it on 27 December.
+The 27 December 2026 snapshot uses independently reviewed INSP SitReps #226 and #227. The reports cover 26 and 27 December, carry publication dates of 27 and 28 December and appeared online on 29 December.
 
-- **DRC** reported 14,001 confirmed cases, 7,066 confirmed deaths and 3,945 recoveries. The daily counts of 55 confirmations, 45 deaths (25 in the community and 20 in treatment centres) and eight recoveries reconcile with SitRep #224.
-- **Geography** covers 69 named zones in eight provinces. All confirmed cases and 6,573 confirmed deaths have a zone attribution. A further 493 deaths in Ituri lack a zone assignment.
-- **Care** totals 846 people across five reported provincial counts. The movements in Ituri do not reconcile with its census. Haut-Uele reports 17 patients without an opening count or total exits, leaving a gap of one against the previous day.
-- **Contact follow-up** reached 6,502 of 7,698 listed contacts (84.5%). Nord-Kivu data were unavailable. INSP gives 83.4% for the same three provinces the previous day. The 80.2% in SitRep #224 included Nord-Kivu.
-- **Alerts** totalled 4,150 including 441 carried over. Of these, 291 were validated as suspected cases, 231 investigated and 124 transferred.
-- **Vaccination** in Haut-Uele remained at 10,077 of 10,602 people registered in advance. The report says vaccination stopped after a budget overrun and no doses remained.
+- **DRC** reported 14,141 confirmed cases, 7,139 confirmed deaths and 3,963 recoveries. The daily counts were 59 confirmations, 26 deaths (17 in the community and nine in treatment centres) and eight recoveries. The cumulative death count rose by 25.
+- **Geography** covers 69 named zones in eight provinces. A further 493 deaths in Ituri lack a zone assignment. SitRep #226 notes harmonisation in Kayna and Alimbongo. The cumulative counts rose by 81 cases and 48 deaths that day against 47 cases and 34 deaths notified.
+- **Care** totals 900 patients across five provinces. The preceding 229 excluded Nord-Kivu. Nord-Kivu prints occupancy as 454 of 562 beds without explaining how that relates to 674 patients.
+- **Contact follow-up** reached 16,400 of 23,018 contacts (71.2%). Haut-Uele resumed reporting. The previous 80.0% excluded that province.
+- **Surveillance** teams verified 3,953 alerts, validated 361, investigated 282 and transferred 180.
+- **Vaccination** in Nord-Kivu reached 14,369 cumulatively, including 598 on the day.
 
-The country-scope headline is 14021 confirmed cases. The DRC national count is 14001 confirmed cases; 14001 confirmed cases are officially zone-attributed across 69 official source zones, leaving 0 confirmed cases unallocated. The descriptive 619-corridor watchlist is not a validated current-outbreak forecast; revised source allocations do not validate prediction.
+The country-scope headline is 14161 confirmed cases. The DRC national count is 14141 confirmed cases; 14141 confirmed cases are officially zone-attributed across 69 official source zones, leaving 0 confirmed cases unallocated. The descriptive 619-corridor watchlist is not a validated current-outbreak forecast; revised source allocations do not validate prediction.
 
 Cumulative confirmed cases, confirmed active cases and current operational stocks remain separate concepts. Public reporting is not complete line-list surveillance. Registered forecasts, scoring dates and historical released snapshots remain unchanged; descriptive watchlists do not recommend deployment or forecast spread.
 
@@ -77,7 +77,7 @@ The snapshot also keeps two clocks that should not be collapsed:
 
 National totals may move faster than zone attribution. This repo records that lag instead of scaling health-zone rows up to match a headline total.
 
-For the current contract, no DRC confirmed case remains unallocated against the INSP per-health-zone table; Uganda's 20 confirmed cases are country-scoped and are never assigned to DRC zones. The 493 confirmed deaths in Ituri without a health zone are disclosed and never allocated to a named zone; INSP has printed the same number since 19 September, apart from one edition. The corridor surface remains a descriptive 619-corridor watchlist; its adjusted 50% ranges span 0.5-100.0% lower and 1.4-100.0% upper. It does not recommend deployment or forecast spread.
+For the current contract, no DRC confirmed case remains unallocated against the INSP per-health-zone table; Uganda's 20 confirmed cases are country-scoped and are never assigned to DRC zones. The 493 confirmed deaths in Ituri without a health zone are disclosed and never allocated to a named zone; INSP has printed the same number since 19 September, apart from one edition. The corridor surface remains a descriptive 619-corridor watchlist; its adjusted 50% ranges span 0.5-100.0% lower and 1.5-100.0% upper. It does not recommend deployment or forecast spread.
 
 ## Public Export Contract
 
