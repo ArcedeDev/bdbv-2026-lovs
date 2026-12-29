@@ -28,6 +28,7 @@ Primary artifacts:
 - Browser brief: [`brief/brief.html`](brief/brief.html)
 - PDF brief: [`deliverables/brief.pdf`](deliverables/brief.pdf)
 - Public snapshot data: [`data/public_snapshot.json`](data/public_snapshot.json)
+- Outbreak timing: [What Arcede LOVS, US CDC and genomic researchers reported, in publication order](docs/spillover-timing.md)
 - Public method cards: [`METHOD_CARDS_PUBLIC.md`](METHOD_CARDS_PUBLIC.md)
 - Worked snapshot review: [`WORKED_SNAPSHOT_REVIEW.md`](WORKED_SNAPSHOT_REVIEW.md)
 - Public read-only interface: [`READONLY_INTERFACE_PUBLIC.md`](READONLY_INTERFACE_PUBLIC.md)

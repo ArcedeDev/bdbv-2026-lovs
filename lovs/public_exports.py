@@ -2017,6 +2017,15 @@ Use the public artifacts for source review, situational awareness, citation, and
 
 CHANGELOG_MD = """# Changelog
 
+## 2026-12-29
+
+- **When the outbreak began.** From July through December, each release recalculated the
+  estimate Arcede LOVS published on 29 June. The median drifted from 2 February 2026 to
+  22 April 2025. The 27 December release stopped the calculation and put only the US CDC
+  range in the headline, without a changelog entry. The [dated record](docs/spillover-timing.md)
+  now puts our 21 May finding of undetected spread and our 29 June estimate alongside
+  CDC’s 5 June scenarios and the 9 October genomic finding. Both rolling dates remain withdrawn.
+
 ## 2026-12-26
 
 - **INSP SitRep 224 (data of 24 December) reviewed and added.** The report prints 43 deaths for the
