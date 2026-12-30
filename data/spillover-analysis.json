@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "modelVersion": "lovs_spillover_backprojection-v2.2.0",
-  "asOf": "2026-12-27",
+  "asOf": "2026-12-28",
   "detectionAnchor": {
     "date": "2026-05-14",
     "label": "First confirmed case reported",
@@ -64,25 +64,25 @@
     "incidencePlateauPerDay": 36.0,
     "positivityEarlyPct": 41,
     "positivityRecentPct": 27,
-    "caseAscertainment": 0.5291,
-    "trueBurden": 26765,
+    "caseAscertainment": 0.5278,
+    "trueBurden": 26934,
     "rCaseConfounded": 2.24,
     "rDeathCleaner": 1.6,
     "rtNowApprox": 1.1
   },
   "ascertainmentGap": {
-    "caseAscertainment": 0.5291,
+    "caseAscertainment": 0.5278,
     "hiddenCaseFraction": 0.47,
-    "confirmedCumulative": 14161,
-    "trueCumulativeCentral": 26765,
+    "confirmedCumulative": 14215,
+    "trueCumulativeCentral": 26934,
     "trueCumulativeBand": [
-      20183,
-      36911
+      20310,
+      37144
     ],
-    "unreportedCases": 12604,
-    "confirmedDeaths": 7141,
-    "trueDeathsCentral": 10997,
-    "uncountedDeaths": 3856,
+    "unreportedCases": 12719,
+    "confirmedDeaths": 7186,
+    "trueDeathsCentral": 11063,
+    "uncountedDeaths": 3877,
     "observedWindowMultiplier": 1.89,
     "observedWindowMultiplierBand": [
       1.43,
@@ -99,8 +99,8 @@
     "note": "Reports follow infection. The incubation prior has a mean of about 7 days. The growth diagnostics and Rt describe the early surveillance series through 2026-06-27. Burden and mortality refer to the snapshot cutoff."
   },
   "mortality": {
-    "confirmedDeaths": 7141,
-    "estimatedDeaths": 10997,
+    "confirmedDeaths": 7186,
+    "estimatedDeaths": 11063,
     "note": "The difference reflects estimated underreporting across the outbreak."
   },
   "estimates": {

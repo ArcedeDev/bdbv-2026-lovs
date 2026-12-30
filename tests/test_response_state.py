@@ -447,10 +447,10 @@ class TestResponseStateContract(unittest.TestCase):
 
 
 class TestFrozenInvariants(unittest.TestCase):
-    def test_headline_14161_7141_current(self) -> None:
+    def test_headline_14215_7186_current(self) -> None:
         live = snapshot_contract.load_json(snapshot_contract.DEFAULT_SNAPSHOT_PATH)
-        self.assertEqual(live["reported_counts"]["confirmed"]["primary"], 14161)
-        self.assertEqual(live["reported_deaths"]["confirmed"]["primary"], 7141)
+        self.assertEqual(live["reported_counts"]["confirmed"]["primary"], 14215)
+        self.assertEqual(live["reported_deaths"]["confirmed"]["primary"], 7186)
 
     def test_live_contract_is_current_and_deterministic(self) -> None:
         # The pinned on-disk contract must equal build_contract(live) exactly:
@@ -519,9 +519,9 @@ class TestGeneratedPublicSnapshotResponseState(unittest.TestCase):
         # internal-agreement gate in test_promotion_national_operational.py
         # caught it both times, which is the gate to trust; this pin only tracks
         # the shipped artifact and will agree with whatever was promoted.
-        # SR227 reports 900 people across five provincial censuses.
-        self.assertEqual(900, self.response["provinceCurrent"]["national"]["patientsInIsolation"])
-        self.assertEqual(900, self.response["provinceCurrent"]["national"]["unclassifiedInIsolation"])
+        # SR228 withholds the national census. Six provincial stocks sum to 960.
+        self.assertIsNone(self.response["provinceCurrent"]["national"]["patientsInIsolation"])
+        self.assertIsNone(self.response["provinceCurrent"]["national"]["unclassifiedInIsolation"])
         current_provinces = self.response["provinceCurrent"]["byProvince"]
         self.assertEqual(
             {"Ituri", "Nord-Kivu", "Haut-Uele", "Tshopo", "Sud-Kivu", "Bas-Uele", "Sud-Ubangi", "Nord-Ubangi"},
@@ -529,22 +529,22 @@ class TestGeneratedPublicSnapshotResponseState(unittest.TestCase):
         )
         stocks = {p: row["patientsInIsolation"] for p, row in current_provinces.items()}
         self.assertEqual(
-            {"Ituri": 209, "Nord-Kivu": 674, "Haut-Uele": 12, "Tshopo": 4, "Bas-Uele": None,
+            {"Ituri": 240, "Nord-Kivu": 681, "Haut-Uele": 8, "Tshopo": 5, "Bas-Uele": 25,
              "Sud-Kivu": None, "Sud-Ubangi": None, "Nord-Ubangi": 1},
             stocks,
         )
-        self.assertEqual(900, sum(v for v in stocks.values() if v is not None))
+        self.assertEqual(960, sum(v for v in stocks.values() if v is not None))
         # Provinces without a printed stock are never filled from the national census.
         self.assertIsNone(stocks["Sud-Kivu"])
         # Confirmed patients in treatment beds, where the province prints the split and it closes.
         self.assertEqual(
-            {"Ituri": 75, "Nord-Kivu": 205, "Haut-Uele": 5, "Tshopo": 1, "Nord-Ubangi": 0},
+            {"Ituri": 73, "Nord-Kivu": 196, "Bas-Uele": 0, "Haut-Uele": 3, "Tshopo": 1, "Nord-Ubangi": 0},
             {p: row["confirmedInIsolation"] for p, row in current_provinces.items() if row.get("confirmedInIsolation") is not None},
         )
         occupancy = {p: row["bedOccupancyPct"] for p, row in current_provinces.items()}
         self.assertEqual(
-            {"Bas-Uele": None, "Haut-Uele": 6, "Ituri": 22, "Nord-Kivu": None,
-             "Nord-Ubangi": 2.7, "Sud-Kivu": None, "Sud-Ubangi": None, "Tshopo": 8.3},
+            {"Bas-Uele": None, "Haut-Uele": 4, "Ituri": 25, "Nord-Kivu": None,
+             "Nord-Ubangi": 1, "Sud-Kivu": None, "Sud-Ubangi": None, "Tshopo": None},
             occupancy,
         )
         self.assertIn("by_zone", self.response)
@@ -597,9 +597,9 @@ class TestGeneratedPublicSnapshotResponseState(unittest.TestCase):
         # CLOCK HONESTY: the responseState block's own data_as_of is the current
         # province/national operational date, while the older per-zone response
         # table keeps its own clock.
-        self.assertEqual(self.response["data_as_of"], "2026-12-27")
+        self.assertEqual(self.response["data_as_of"], "2026-12-28")
         self.assertEqual(self.response["per_zone_data_as_of"], "2026-05-30")
-        self.assertTrue(self.snapshot["as_of"].startswith("2026-12-27"))
+        self.assertTrue(self.snapshot["as_of"].startswith("2026-12-28"))
 
     def test_generated_snapshot_province_scope_labelled(self) -> None:
         # Province roll-ups are labelled province scope (aggregations), never
