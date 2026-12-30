@@ -286,6 +286,7 @@ class TestConfirmedDeathSeries(unittest.TestCase):
                 ("2026-12-25", 7068),
                 ("2026-12-26", 7116),
                 ("2026-12-27", 7141),
+                ("2026-12-28", 7186),
             ],
             as_pairs,
         )
