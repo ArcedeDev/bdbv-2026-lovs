@@ -1,8 +1,8 @@
-# Numbers audit, snapshot series through 27 December 2026
+# Numbers audit, snapshot series through 30 December 2026
 
 Every figure that appears in the brief, the webpage, or the README traces back to one of the rows below. The intent is auditability: a reader can pick any number off any chart or paragraph and walk it back to the named source and the exact bytes that produced it.
 
-This file is the **single ground-truth registry** for the dated snapshot series through 27 December 2026. If a downstream number does not appear here, or appears with a different attribution, that is a bug. Update this file in the same commit that updates the number.
+This file is the **single ground-truth registry** for the dated snapshot series through 30 December 2026. If a downstream number does not appear here, or appears with a different attribution, that is a bug. Update this file in the same commit that updates the number.
 
 Every markdown table data row carries an audit marker. `ec:...` means the row is backed by the machine-readable evidence-chain registry; `audit_gap:...` means the row is intentionally outside the current evidence-chain scope and must not be mistaken for machine-validated claim coverage.
 
@@ -13,11 +13,17 @@ How to use this file:
 
 ## Composition disclosure standard
 
-Contract partition: headline 14161 confirmed cases. The DRC national count is 14141 confirmed cases; 14141 confirmed cases are officially zone-attributed across 69 official source zones, leaving 0 confirmed cases unallocated. Source-attribution lag is tracked separately from Uganda’s historical 20 cases.
+Contract partition: headline 14344 confirmed cases. The DRC national count is 14324 confirmed cases; 14324 confirmed cases are officially zone-attributed across 70 official source zones, leaving 0 confirmed cases unallocated. Source-attribution lag is tracked separately from Uganda’s historical 20 cases.
 
-**Current cumulative contract (SitRep #227, data 2026-12-27, printed 28 December, posted 29 December).** DRC 14141/7139/3963 and historical COD|UGA 14161/7141/3981. Notifications 59/26/8, changes 59/25/8. Preserve the death discrepancy. Five provinces reported 900 patients.
+**Current cumulative contract (SitRep #230, data 2026-12-30, printed 31 December, posted 31 December).** DRC 14324/7270/4016 and historical COD|UGA 14344/7272/4034. Notifications 65/31/17 and changes 65/31/17 agree in every zone. The cover care count of 1,027 equals the sum of the provincial counts. Nord-Kivu reporting was 93% complete, with Oicha missing.
 
-**Previous cumulative contract (SitRep #226, data 2026-12-26, printed 27 December, posted 29 December).** DRC 14082/7114/3955 and historical COD|UGA 14102/7116/3973. Notifications 47/34/10, changes 81/48/10. Kayna and Alimbongo were harmonised. The cover count of 229 excludes Nord-Kivu.
+**Previous cumulative contract (SitRep #229, data 2026-12-29, printed 30 December, posted 31 December).** DRC 14259/7239/3999 and historical COD|UGA 14279/7241/4017. Notifications 61/34/17, changes 64/55/17. INSP says harmonisation is under way in Tshopo, where Makiso-Kisangani rose by 3 cases and 12 deaths, Kabondo by 4 deaths, Bafwasende by 3 and Mangobo by 2, with none notified that day. The cover care count of 998 equals the sum of six provincial counts.
+
+**Intermediate cumulative contract (SitRep #228, data 2026-12-28, printed 29 December, posted 30 December).** DRC 14195/7184/3982 and historical COD|UGA 14215/7186/4000. Notifications 55/43/19, changes 54/45/19. Bunia added six cases against seven notified. Bunia and Nizi each added one more cumulative death than notified. The tables agree with the headline over the conflicting prose. The national census is withheld.
+
+**Intermediate cumulative contract (SitRep #227, data 2026-12-27, printed 28 December, posted 29 December).** DRC 14141/7139/3963 and historical COD|UGA 14161/7141/3981. Notifications 59/26/8, changes 59/25/8. Preserve the death discrepancy. Five provinces reported 900 patients.
+
+**Intermediate cumulative contract (SitRep #226, data 2026-12-26, printed 27 December, posted 29 December).** DRC 14082/7114/3955 and historical COD|UGA 14102/7116/3973. Notifications 47/34/10, changes 81/48/10. Kayna and Alimbongo were harmonised. The cover count of 229 excludes Nord-Kivu.
 
 **Intermediate cumulative contract (SitRep #225, data 2026-12-25, printed 26 December, posted 27 December).** DRC 14001/7066/3945 and historical COD|UGA 14021/7068/3963. The daily 55/45/8 reconciles with SR224. Of 7066 deaths, 493 in Ituri remain unallocated to zones. The five reported provincial care counts sum to 846. Ituri movements do not reconcile with the printed census. Haut-Uele has an unexplained difference of one against the previous day. Pages 5 and 6 report 4150 alerts including 441 carried over and 6502/7698 contacts seen (84.5%). Nord-Kivu is missing. INSP compares with 83.4% on the same basis, up 1.1 percentage points. Evidence chain `ec:lovs:data:insp-sitrep-225-visual-promotion:2026-12-25`.
 
@@ -291,7 +297,7 @@ The brief Inferred-trajectory paragraph and the InferredTrajectory chart both su
 
 ## Corridor risk (LOVS Module D output)
 
-The descriptive 619-corridor watchlist uses the reviewed SR193 per-zone vector of 69 zones (data 23 November, WordPress 24 November); Kibirizi entered the vector at SR192, as Watsa did at SR181. Source-load revisions reflect Ituri harmonisation as well as reported burden; they are not new geographic forecasts. Frozen commitments remain unchanged.
+The descriptive 628-corridor watchlist uses the reviewed SR230 vector of 70 zones (data 30 December, WordPress 31 December). Kamango entered at SR228, Kibirizi at SR192 and Watsa at SR181. Revisions to reported burden can change source loads. Frozen commitments remain unchanged.
 
 For prior-cycle headline context, the 26 May 2026 publication-state snapshot carried 112 confirmed cases (105 DRC + 7 Uganda per CDC 25 May), 33 confirmed cases unallocated, with a 0.6-21.8% lower-bound range and 1.8-49.4% upper-bound range across the same 76-corridor watchlist. The May-26 -> May-27 advance reflects the DRC MoH 26 May release (16 new confirmed DRC cases not yet zone-attributed), promoted via ECDC 27 May + INRB build-2026-05-27 cross-corroboration.
 

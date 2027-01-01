@@ -1,6 +1,6 @@
 # Bundibugyo virus, DRC, 2026: public evidence snapshot and adaptation package
 
-This repository accompanies Arcede's public-evidence methodology brief on the 2026 Ebola disease outbreak caused by Bundibugyo virus (BDBV). It publishes the public-facing evidence package for the 27 December 2026 snapshot: browser/PDF brief, visuals, citations, source manifest, public count tables, calibration-accountability artifacts, schemas, and aggregate-only adaptation examples.
+This repository accompanies Arcede's public-evidence methodology brief on the 2026 Ebola disease outbreak caused by Bundibugyo virus (BDBV). It publishes the public-facing evidence package for the 30 December 2026 snapshot: browser/PDF brief, visuals, citations, source manifest, public count tables, calibration-accountability artifacts, schemas, and aggregate-only adaptation examples.
 
 The code that builds this package is published here under Apache 2.0 (see [`LICENSES.md`](LICENSES.md)). The repo is designed to be useful to MOH, INSP, INRB, CDC, WHO, Africa CDC, ECDC, and peer analysts; private-data workflows, private source captures, and restricted publisher bytes stay outside it.
 
@@ -50,16 +50,17 @@ This is the useful public-good surface: an evidence package, not an operational 
 
 ## Current Public Snapshot
 
-The 27 December 2026 snapshot uses independently reviewed INSP SitReps #226 and #227. The reports cover 26 and 27 December, carry publication dates of 27 and 28 December and appeared online on 29 December.
+The 30 December 2026 snapshot uses independently reviewed INSP SitReps #229 and #230. The reports cover 29 and 30 December, carry publication dates of 30 and 31 December and appeared online on 31 December.
 
-- **DRC** reported 14,141 confirmed cases, 7,139 confirmed deaths and 3,963 recoveries. The daily counts were 59 confirmations, 26 deaths (17 in the community and nine in treatment centres) and eight recoveries. The cumulative death count rose by 25.
-- **Geography** covers 69 named zones in eight provinces. A further 493 deaths in Ituri lack a zone assignment. SitRep #226 notes harmonisation in Kayna and Alimbongo. The cumulative counts rose by 81 cases and 48 deaths that day against 47 cases and 34 deaths notified.
-- **Care** totals 900 patients across five provinces. The preceding 229 excluded Nord-Kivu. Nord-Kivu prints occupancy as 454 of 562 beds without explaining how that relates to 674 patients.
-- **Contact follow-up** reached 16,400 of 23,018 contacts (71.2%). Haut-Uele resumed reporting. The previous 80.0% excluded that province.
-- **Surveillance** teams verified 3,953 alerts, validated 361, investigated 282 and transferred 180.
-- **Vaccination** in Nord-Kivu reached 14,369 cumulatively, including 598 on the day.
+- **DRC** reported 14,324 confirmed cases, 7,270 confirmed deaths and 4,016 recoveries. The daily counts for 30 December were 65 confirmations, 31 deaths (19 in the community and 12 in treatment centres) and 17 recoveries. Cumulative totals rose by the same amounts.
+- **Revision on 29 December.** SitRep #229 notified 61 cases and 34 deaths, but cumulative totals rose by 64 cases and 55 deaths. The difference of three cases and 21 deaths is in four Tshopo zones, where INSP is harmonising data. None is reported as a new event of that day.
+- **Geography** covers 70 named zones in eight provinces. A further 493 deaths in Ituri lack a zone assignment.
+- **Care** totals 1,027 patients, the sum of the provincial counts. Nord-Kivu reporting was 93% complete, with Oicha missing. The report does not say how patients in Oicha are counted.
+- **Contact follow-up** reached 20,237 of 24,470 contacts (82.7%). Mandima and Rwampara sent no data. The 82.0% for 29 December excluded Nord-Kivu.
+- **Surveillance** teams handled 6,095 alerts, including 171 carried over, and verified all but seven. They validated 525, investigated 444 and transferred 291.
+- **Vaccination** in Nord-Kivu reached 14,772 cumulatively after 184 vaccinations on the day. SitRep #229 recorded new doses, after SitRep #228 had reported no stock left. Vaccination in Haut-Uele remained stopped.
 
-The country-scope headline is 14161 confirmed cases. The DRC national count is 14141 confirmed cases; 14141 confirmed cases are officially zone-attributed across 69 official source zones, leaving 0 confirmed cases unallocated. The descriptive 619-corridor watchlist is not a validated current-outbreak forecast; revised source allocations do not validate prediction.
+The country-scope headline is 14344 confirmed cases. The DRC national count is 14324 confirmed cases; 14324 confirmed cases are officially zone-attributed across 70 official source zones, leaving 0 confirmed cases unallocated. The descriptive 628-corridor watchlist is not a validated current-outbreak forecast; revised source allocations do not validate prediction.
 
 Cumulative confirmed cases, confirmed active cases and current operational stocks remain separate concepts. Public reporting is not complete line-list surveillance. Registered forecasts, scoring dates and historical released snapshots remain unchanged; descriptive watchlists do not recommend deployment or forecast spread.
 
@@ -77,7 +78,7 @@ The snapshot also keeps two clocks that should not be collapsed:
 
 National totals may move faster than zone attribution. This repo records that lag instead of scaling health-zone rows up to match a headline total.
 
-For the current contract, no DRC confirmed case remains unallocated against the INSP per-health-zone table; Uganda's 20 confirmed cases are country-scoped and are never assigned to DRC zones. The 493 confirmed deaths in Ituri without a health zone are disclosed and never allocated to a named zone; INSP has printed the same number since 19 September, apart from one edition. The corridor surface remains a descriptive 619-corridor watchlist; its adjusted 50% ranges span 0.5-100.0% lower and 1.5-100.0% upper. It does not recommend deployment or forecast spread.
+For the current contract, no DRC confirmed case remains unallocated against the INSP per-health-zone table; Uganda's 20 confirmed cases are country-scoped and are never assigned to DRC zones. The 493 confirmed deaths in Ituri without a health zone are disclosed and never allocated to a named zone; INSP has printed the same number since 19 September, apart from one edition. The corridor surface remains a descriptive 628-corridor watchlist; its adjusted 50% ranges span 0.5-100.0% lower and 1.5-100.0% upper. It does not recommend deployment or forecast spread.
 
 ## Public Export Contract
 

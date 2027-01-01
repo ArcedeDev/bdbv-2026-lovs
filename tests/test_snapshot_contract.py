@@ -62,11 +62,11 @@ class TestSnapshotContract(unittest.TestCase):
     def test_stale_combined_residual_prose_fails_the_narrative_gate(self):
         contract = snapshot_contract.build_contract(self._snapshot())
         fragments = contract["narrative_required_fragments"]["headline_zone_unallocated"]
-        self.assertIn("DRC national count is 14141 confirmed cases", fragments)
+        self.assertIn("DRC national count is 14324 confirmed cases", fragments)
         current = (
             "There is no DRC confirmed-case source-attribution lag in this cut. The "
-            "headline is 14161 confirmed cases; the DRC national count is 14141 confirmed "
-            "cases. Corridor risk uses 14141 confirmed cases that are officially "
+            "headline is 14344 confirmed cases; the DRC national count is 14324 confirmed "
+            "cases. Corridor risk uses 14324 confirmed cases that are officially "
             "zone-attributed. The DRC residual is 0 confirmed cases, so none is unallocated."
         )
         tail = " ".join(f for f in fragments if "confirmed cases" not in f)
@@ -82,15 +82,15 @@ class TestSnapshotContract(unittest.TestCase):
     def test_contract_captures_current_partition(self):
         contract = snapshot_contract.build_contract(self._snapshot())
 
-        self.assertEqual(14161, contract["confirmed_case_partition"]["headline_confirmed_total"])
-        self.assertEqual(14141, contract["confirmed_case_partition"]["drc_confirmed_total"])
-        self.assertEqual(14141, contract["confirmed_case_partition"]["zone_attributed_confirmed_total"])
+        self.assertEqual(14344, contract["confirmed_case_partition"]["headline_confirmed_total"])
+        self.assertEqual(14324, contract["confirmed_case_partition"]["drc_confirmed_total"])
+        self.assertEqual(14324, contract["confirmed_case_partition"]["zone_attributed_confirmed_total"])
         self.assertEqual(0, contract["confirmed_case_partition"]["unallocated_confirmed_total"])
-        self.assertEqual(69, contract["corridor_watchlist"]["source_zone_count"])
+        self.assertEqual(70, contract["corridor_watchlist"]["source_zone_count"])
         # Biena and Manguredjipa, registered by SitRep 104, widen the reviewed
         # source vector to 60 source zones. Crossing 60 sources with nine
         # targets and excluding the Goma/Beni self-edges yields 538.
-        self.assertEqual(619, contract["corridor_watchlist"]["corridor_count"])
+        self.assertEqual(628, contract["corridor_watchlist"]["corridor_count"])
         # Zero-confirmed INSP-monitored zones are excluded from corridor
         # generation, so the descriptive watchlist no longer carries degenerate
         # [0,0] rows: the adjusted-50 lower-bound floor is now strictly positive.
@@ -126,21 +126,21 @@ class TestSnapshotContract(unittest.TestCase):
             ],
         )
         self.assertEqual(
-            {"total": 14161, "drc": 14141, "uganda": 20},
+            {"total": 14344, "drc": 14324, "uganda": 20},
             {
                 key: contract["country_scope_composition"]["confirmed"][key]
                 for key in ("total", "drc", "uganda")
             },
         )
         self.assertEqual(
-            {"total": 7141, "drc": 7139, "uganda": 2},
+            {"total": 7272, "drc": 7270, "uganda": 2},
             {
                 key: contract["country_scope_composition"]["confirmed_deaths"][key]
                 for key in ("total", "drc", "uganda")
             },
         )
         self.assertEqual(
-            {"total": 3981, "drc": 3963, "uganda": 18},
+            {"total": 4034, "drc": 4016, "uganda": 18},
             {
                 key: contract["country_scope_composition"]["recovered"][key]
                 for key in ("total", "drc", "uganda")
