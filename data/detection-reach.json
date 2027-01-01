@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-28",
+ "as_of": "2026-12-30",
  "caveats": [
   "These indicators describe how far detection reaches. None of them measures how long anything took: no edition prints the time from symptom onset to isolation.",
   "Neither the alert counts nor the shares are trends in transmission: the provinces reporting alerts and the alert table's definition changed over time, and each edition's figures cover the provinces in its own table.",
@@ -3623,9 +3623,41 @@
    "validated_as_suspect": 532,
    "validated_suspect_share": 0.0876,
    "verified_24h_share": 1.0
+  },
+  {
+   "alerts_reported": 6441,
+   "alerts_verified_24h": 6441,
+   "data_as_of": "2026-12-29",
+   "deaths_in_treatment_centers": 9,
+   "deaths_outside_treatment_centers": 25,
+   "deaths_outside_treatment_centers_share": 0.7353,
+   "gaps": {},
+   "new_confirmed": 61,
+   "new_confirmed_days_covered": 1,
+   "sitrep": 229,
+   "source_id": "inrb-sitrep-229-2026-12-29",
+   "validated_as_suspect": 681,
+   "validated_suspect_share": 0.1057,
+   "verified_24h_share": 1.0
+  },
+  {
+   "alerts_reported": 6095,
+   "alerts_verified_24h": 6088,
+   "data_as_of": "2026-12-30",
+   "deaths_in_treatment_centers": 12,
+   "deaths_outside_treatment_centers": 19,
+   "deaths_outside_treatment_centers_share": 0.6129,
+   "gaps": {},
+   "new_confirmed": 65,
+   "new_confirmed_days_covered": 1,
+   "sitrep": 230,
+   "source_id": "inrb-sitrep-230-2026-12-30",
+   "validated_as_suspect": 525,
+   "validated_suspect_share": 0.0861,
+   "verified_24h_share": 0.9989
   }
  ],
- "latest_sitrep": 228,
+ "latest_sitrep": 230,
  "months": [
   {
    "alerts_per_day": null,
@@ -3825,35 +3857,35 @@
    "verified_24h_share": 0.9966
   },
   {
-   "alerts_per_day": 5050,
+   "alerts_per_day": 5131,
    "closes_on": "2026-12-31",
-   "deaths_outside_treatment_centers_share": 0.6209,
-   "editions": 28,
+   "deaths_outside_treatment_centers_share": 0.6242,
+   "editions": 30,
    "editions_with": {
-    "alerts_reported": 28,
-    "deaths_outside_treatment_centers_share": 28,
-    "new_confirmed": 28,
-    "validated_suspect_share": 27,
-    "verified_24h_share": 26
+    "alerts_reported": 30,
+    "deaths_outside_treatment_centers_share": 30,
+    "new_confirmed": 30,
+    "validated_suspect_share": 29,
+    "verified_24h_share": 28
    },
    "month": "2026-12",
    "new_confirmed_per_day": 62.0,
    "partial": true,
    "pooled": {
     "deaths_outside_treatment_centers_share": [
-     647,
-     1042
+     691,
+     1107
     ],
     "validated_suspect_share": [
-     12744,
-     135443
+     13950,
+     147979
     ],
     "verified_24h_share": [
-     130656,
-     130656
+     143185,
+     143192
     ]
    },
-   "validated_suspect_share": 0.0941,
+   "validated_suspect_share": 0.0943,
    "verified_24h_share": 1.0
   }
  ],

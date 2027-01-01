@@ -1,6 +1,6 @@
 row_id,clock_type,date_value,timestamp_value,source_id,source_role,source_tier,status,note
-snapshot:analytic_as_of,analytic_as_of,2026-12-28,2026-12-28T23:59:59Z,,model_cutoff,,recorded,Analytic cutoff used by the generated model outputs.
-snapshot:publication_cutoff,snapshot_date,2026-12-30,,,knowledge_state_cutoff,,derived_from_manifest,Latest source-publication date admitted to this working snapshot state.
+snapshot:analytic_as_of,analytic_as_of,2026-12-30,2026-12-30T23:59:59Z,,model_cutoff,,recorded,Analytic cutoff used by the generated model outputs.
+snapshot:publication_cutoff,snapshot_date,2026-12-31,,,knowledge_state_cutoff,,derived_from_manifest,Latest source-publication date admitted to this working snapshot state.
 snapshot:generated_at,generated_at,,,,artifact_generation,,not_recorded,The current pinned pipeline output does not record an artifact-generation timestamp.
 source_data_report_date:who-don602-2026-05-15-live,source_data_report_date,2026-05-15,,who-don602-2026-05-15-live,,official_who,recorded,Data/report date the source says the observation describes.
 source_publication_date:who-don602-2026-05-15-live,source_publication_date,2026-05-15,,who-don602-2026-05-15-live,,official_who,recorded,Date the source made the observation available.
@@ -1013,3 +1013,9 @@ source_retrieval_date:inrb-sitrep-227-2026-12-27,source_retrieval_date,2026-12-2
 source_data_report_date:inrb-sitrep-228-2026-12-28,source_data_report_date,2026-12-28,,inrb-sitrep-228-2026-12-28,,national_moh,recorded,Data/report date the source says the observation describes.
 source_publication_date:inrb-sitrep-228-2026-12-28,source_publication_date,2026-12-30,,inrb-sitrep-228-2026-12-28,,national_moh,recorded,Date the source made the observation available.
 source_retrieval_date:inrb-sitrep-228-2026-12-28,source_retrieval_date,2026-12-30,2026-12-30T13:18:11Z,inrb-sitrep-228-2026-12-28,,national_moh,recorded,Archive capture timestamp for this source edition.
+source_data_report_date:inrb-sitrep-229-2026-12-29,source_data_report_date,2026-12-29,,inrb-sitrep-229-2026-12-29,,national_moh,recorded,Data/report date the source says the observation describes.
+source_publication_date:inrb-sitrep-229-2026-12-29,source_publication_date,2026-12-31,,inrb-sitrep-229-2026-12-29,,national_moh,recorded,Date the source made the observation available.
+source_retrieval_date:inrb-sitrep-229-2026-12-29,source_retrieval_date,2026-12-31,2026-12-31T23:15:43Z,inrb-sitrep-229-2026-12-29,,national_moh,recorded,Archive capture timestamp for this source edition.
+source_data_report_date:inrb-sitrep-230-2026-12-30,source_data_report_date,2026-12-30,,inrb-sitrep-230-2026-12-30,,national_moh,recorded,Data/report date the source says the observation describes.
+source_publication_date:inrb-sitrep-230-2026-12-30,source_publication_date,2026-12-31,,inrb-sitrep-230-2026-12-30,,national_moh,recorded,Date the source made the observation available.
+source_retrieval_date:inrb-sitrep-230-2026-12-30,source_retrieval_date,2026-12-31,2026-12-31T23:15:43Z,inrb-sitrep-230-2026-12-30,,national_moh,recorded,Archive capture timestamp for this source edition.
