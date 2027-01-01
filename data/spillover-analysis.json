@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "modelVersion": "lovs_spillover_backprojection-v2.2.0",
-  "asOf": "2026-12-28",
+  "asOf": "2026-12-30",
   "detectionAnchor": {
     "date": "2026-05-14",
     "label": "First confirmed case reported",
@@ -64,29 +64,29 @@
     "incidencePlateauPerDay": 36.0,
     "positivityEarlyPct": 41,
     "positivityRecentPct": 27,
-    "caseAscertainment": 0.5278,
-    "trueBurden": 26934,
+    "caseAscertainment": 0.5263,
+    "trueBurden": 27256,
     "rCaseConfounded": 2.24,
     "rDeathCleaner": 1.6,
     "rtNowApprox": 1.1
   },
   "ascertainmentGap": {
-    "caseAscertainment": 0.5278,
+    "caseAscertainment": 0.5263,
     "hiddenCaseFraction": 0.47,
-    "confirmedCumulative": 14215,
-    "trueCumulativeCentral": 26934,
+    "confirmedCumulative": 14344,
+    "trueCumulativeCentral": 27256,
     "trueCumulativeBand": [
-      20310,
-      37144
+      20553,
+      37588
     ],
-    "unreportedCases": 12719,
-    "confirmedDeaths": 7186,
-    "trueDeathsCentral": 11063,
-    "uncountedDeaths": 3877,
-    "observedWindowMultiplier": 1.89,
+    "unreportedCases": 12912,
+    "confirmedDeaths": 7272,
+    "trueDeathsCentral": 11200,
+    "uncountedDeaths": 3928,
+    "observedWindowMultiplier": 1.9,
     "observedWindowMultiplierBand": [
       1.43,
-      2.61
+      2.62
     ],
     "note": "The snapshot estimates the gap in reporting at the cutoff. It cannot date the first infection."
   },
@@ -99,8 +99,8 @@
     "note": "Reports follow infection. The incubation prior has a mean of about 7 days. The growth diagnostics and Rt describe the early surveillance series through 2026-06-27. Burden and mortality refer to the snapshot cutoff."
   },
   "mortality": {
-    "confirmedDeaths": 7186,
-    "estimatedDeaths": 11063,
+    "confirmedDeaths": 7272,
+    "estimatedDeaths": 11200,
     "note": "The difference reflects estimated underreporting across the outbreak."
   },
   "estimates": {
